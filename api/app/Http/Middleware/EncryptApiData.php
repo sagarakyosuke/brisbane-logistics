@@ -36,6 +36,29 @@ class EncryptApiData
 
         // 3. Decrypt incoming request payload.
         if ($request->exists('payload')) {
+            $payload = $request->input('payload');
+
+            // Reject invalid payload types.
+            if (!is_string($payload) || $payload === '') {
+                return $this->errorResponse(
+                    'Invalid encrypted payload.',
+                    400
+                );
+            }
+
+            // Enforce the maximum encrypted payload size.
+            $maxPayloadSize = (int) config(
+                'api-encryption.max_payload_size',
+                1048576
+            );
+
+            if (strlen($payload) > $maxPayloadSize) {
+                return $this->errorResponse(
+                    'Encrypted payload exceeds the maximum allowed size.',
+                    413
+                );
+            }
+
             $decryptionError = $this->decryptRequest($request);
 
             if ($decryptionError !== null) {
@@ -61,35 +84,36 @@ class EncryptApiData
     }
 
     /**
-     * Decrypt the incoming payload and replace the request data.
+     * Decrypt the incoming request payload and replace the request data.
      * Returns a Response on failure, or null on success.
      */
     private function decryptRequest(Request $request): ?Response
     {
         $payload = $request->input('payload');
 
-        if (!is_string($payload) || $payload === '') {
-            return $this->errorResponse('Invalid encrypted payload.', 400);
-        }
-
         try {
             $decrypted = $this->encryptionService->decrypt($payload);
 
             if ($decrypted === null || $decrypted === false) {
-                return $this->errorResponse('Invalid encrypted payload.', 400);
+                return $this->errorResponse(
+                    'Invalid encrypted payload.',
+                    400
+                );
             }
 
             $request->replace($this->normalizePayload($decrypted));
 
-            return null; // Success
+            return null;
 
         } catch (Throwable $exception) {
-            return $this->errorResponse('Unable to decrypt request payload.', 400);
+            return $this->errorResponse(
+                'Unable to decrypt request payload.',
+                400
+            );
         }
     }
 
     /* ── Response Helpers ─────────────────────────────────────────────── */
-
 
     /**
      * Encrypt successful JSON responses while preserving
@@ -136,7 +160,6 @@ class EncryptApiData
         }
     }
 
-
     /**
      * Determine if the response is a 2xx JSON response.
      */
@@ -157,7 +180,9 @@ class EncryptApiData
      */
     private function normalizePayload(mixed $decrypted): array
     {
-        return is_array($decrypted) ? $decrypted : ['payload' => $decrypted];
+        return is_array($decrypted)
+            ? $decrypted
+            : ['payload' => $decrypted];
     }
 
     /**
@@ -165,6 +190,9 @@ class EncryptApiData
      */
     private function errorResponse(string $message, int $statusCode): Response
     {
-        return response()->json(['error' => $message], $statusCode);
+        return response()->json(
+            ['error' => $message],
+            $statusCode
+        );
     }
 }

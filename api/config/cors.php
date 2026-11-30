@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'paths' => ['api/*', 'sanctum/csrf-cookie'],
+    'paths' => ['api/*', 'invoke/csrf', 'sanctum/csrf-cookie'],
 
     'allowed_methods' => ['*'],
     

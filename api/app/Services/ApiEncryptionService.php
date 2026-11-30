@@ -16,6 +16,8 @@ class ApiEncryptionService
 
     private int $tagLength;
 
+    private int $maxPayloadSize;
+
     /**
      * Initialize encryption configuration.
      */
@@ -28,6 +30,11 @@ class ApiEncryptionService
         $this->nonceLength = (int) config('api-encryption.nonce_length', 12);
 
         $this->tagLength = (int) config('api-encryption.tag_length', 16);
+
+        $this->maxPayloadSize = (int) config(
+            'api-encryption.max_payload_size',
+            1048576
+        );
 
         if ($this->cipher !== 'aes-256-gcm') {
             throw new RuntimeException('Unsupported API encryption cipher.');
@@ -47,6 +54,10 @@ class ApiEncryptionService
 
         if ($this->nonceLength !== 12 || $this->tagLength !== 16) {
             throw new RuntimeException('Invalid AES-256-GCM configuration.');
+        }
+
+        if ($this->maxPayloadSize <= 0) {
+            throw new RuntimeException('Invalid API encryption payload size.');
         }
 
         $this->key = $decodedKey;
@@ -110,6 +121,11 @@ class ApiEncryptionService
             throw new InvalidArgumentException('Encrypted payload is empty.');
         }
 
+        // Enforce the maximum encrypted payload size.
+        if (strlen($payload) > $this->maxPayloadSize) {
+            throw new InvalidArgumentException('Encrypted payload is too large.');
+        }
+
         // Decode the outer Base64 payload.
         $decoded = base64_decode($payload, true);
 
@@ -132,6 +148,7 @@ class ApiEncryptionService
             );
         }
 
+        // Validate the encrypted envelope.
         if (
             !is_array($envelope) ||
             ($envelope['version'] ?? null) !== 1 ||

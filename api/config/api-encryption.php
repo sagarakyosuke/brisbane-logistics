@@ -43,4 +43,19 @@ return [
 
     'tag_length' => 16,
 
+    /*
+    |--------------------------------------------------------------------------
+    | Maximum Encrypted Payload Size
+    |--------------------------------------------------------------------------
+    |
+    | Maximum accepted encrypted payload size in bytes.
+    | Default: 1 MB (1,048,576 bytes).
+    |
+    */
+
+    'max_payload_size' => (int) env(
+        'API_ENCRYPTION_MAX_PAYLOAD_SIZE',
+        1048576
+    ),
+
 ];
