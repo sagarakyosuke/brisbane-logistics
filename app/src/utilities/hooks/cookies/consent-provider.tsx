@@ -1,4 +1,3 @@
-
 import {
   createContext,
   useCallback,
@@ -77,16 +76,13 @@ interface MetaPixelWindow extends Window {
 // Context
 // ============================================================================
 
-const CookieConsentContext =
-  createContext<CookieConsentContextValue | null>(null);
+const CookieConsentContext = createContext<CookieConsentContextValue | null>(null);
 
 // ============================================================================
 // Helpers
 // ============================================================================
 
-const toRequest = (
-  preferences: CookiePreferences,
-): SaveCookiePreferencesRequest => ({
+const toRequest = (preferences: CookiePreferences): SaveCookiePreferencesRequest => ({
   analytics: preferences.analytics,
   marketing: preferences.marketing,
   functional: preferences.functional,
@@ -96,37 +92,30 @@ const toRequest = (
 // Provider
 // ============================================================================
 
-export const CookieConsentProvider = ({
-  children,
-}: CookieConsentProviderProps) => {
-  const {
-    data,
-    isSuccess,
-    isError,
-  } = useGetCookieConsentQuery();
+export const CookieConsentProvider = ({ children }: CookieConsentProviderProps) => {
+  const { data, isSuccess, isError } = useGetCookieConsentQuery();
 
-  const [saveConsent, { isLoading: isSavingNew }] =
-    useSaveCookieConsentMutation();
+  const [saveConsent, { isLoading: isSavingNew }] = useSaveCookieConsentMutation();
 
-  const [updateConsent, { isLoading: isUpdating }] =
-    useUpdateCookieConsentMutation();
+  const [updateConsent, { isLoading: isUpdating }] = useUpdateCookieConsentMutation();
 
-  const [withdrawConsent, { isLoading: isWithdrawing }] =
-    useWithdrawCookieConsentMutation();
+  const [withdrawConsent, { isLoading: isWithdrawing }] = useWithdrawCookieConsentMutation();
 
   // ========================================================================
   // Local consent state
   // ========================================================================
 
-  const [localPreferences, setLocalPreferences] =
-    useState<CookiePreferences>(DEFAULT_COOKIE_PREFERENCES);
+  const [localPreferences, setLocalPreferences] = useState<CookiePreferences>(
+    DEFAULT_COOKIE_PREFERENCES,
+  );
 
   const [localHasConsent, setLocalHasConsent] = useState(false);
   const [hasLocalUpdate, setHasLocalUpdate] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
 
-  const [draftPreferences, setDraftPreferences] =
-    useState<CookiePreferences>(DEFAULT_COOKIE_PREFERENCES);
+  const [draftPreferences, setDraftPreferences] = useState<CookiePreferences>(
+    DEFAULT_COOKIE_PREFERENCES,
+  );
 
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -135,11 +124,9 @@ export const CookieConsentProvider = ({
 
   const preferences = hasLocalUpdate
     ? localPreferences
-    : data?.consent?.preferences ?? DEFAULT_COOKIE_PREFERENCES;
+    : (data?.consent?.preferences ?? DEFAULT_COOKIE_PREFERENCES);
 
-  const hasConsent = hasLocalUpdate
-    ? localHasConsent
-    : data?.hasConsent ?? false;
+  const hasConsent = hasLocalUpdate ? localHasConsent : (data?.hasConsent ?? false);
 
   // ========================================================================
   // Save preferences
@@ -169,9 +156,7 @@ export const CookieConsentProvider = ({
       } catch (error) {
         console.error('Unable to save cookie preferences:', error);
 
-        setErrorMessage(
-          'We could not save your cookie preferences. Please try again.',
-        );
+        setErrorMessage('We could not save your cookie preferences. Please try again.');
 
         throw error;
       }
@@ -218,9 +203,7 @@ export const CookieConsentProvider = ({
     } catch (error) {
       console.error('Unable to withdraw cookie consent:', error);
 
-      setErrorMessage(
-        'We could not withdraw your consent. Please try again.',
-      );
+      setErrorMessage('We could not withdraw your consent. Please try again.');
 
       throw error;
     }
@@ -249,13 +232,9 @@ export const CookieConsentProvider = ({
   useEffect(() => {
     if (!isSuccess) return;
 
-    const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID as
-      | string
-      | undefined;
+    const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
 
-    const metaPixelId = import.meta.env.VITE_META_PIXEL_ID as
-      | string
-      | undefined;
+    const metaPixelId = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
 
     const analyticsAllowed = preferences.analytics;
     const marketingAllowed = preferences.marketing;
@@ -423,18 +402,13 @@ export const CookieConsentProvider = ({
             }}
           >
             <Box sx={{ flex: 1 }}>
-              <Typography
-                variant="h6"
-                gutterBottom
-                sx={{ fontWeight: 700 }}
-              >
+              <Typography variant="h6" gutterBottom sx={{ fontWeight: 700 }}>
                 Your privacy matters
               </Typography>
 
               <Typography variant="body2" color="text.secondary">
-                We use necessary cookies to make this website work.
-                With your permission, we also use optional cookies to
-                improve your experience, understand website usage, and
+                We use necessary cookies to make this website work. With your permission, we also
+                use optional cookies to improve your experience, understand website usage, and
                 support our marketing activities.
               </Typography>
 
@@ -453,19 +427,13 @@ export const CookieConsentProvider = ({
                 alignItems: 'center',
               }}
             >
-              <Button
-                variant="outlined"
-                onClick={openPreferences}
-                disabled={isSaving}
-              >
+              <Button variant="outlined" onClick={openPreferences} disabled={isSaving}>
                 Customize
               </Button>
 
               <Button
                 variant="outlined"
-                onClick={() =>
-                  void rejectOptional().catch(() => undefined)
-                }
+                onClick={() => void rejectOptional().catch(() => undefined)}
                 disabled={isSaving}
               >
                 Reject optional
@@ -473,9 +441,7 @@ export const CookieConsentProvider = ({
 
               <Button
                 variant="contained"
-                onClick={() =>
-                  void acceptAll().catch(() => undefined)
-                }
+                onClick={() => void acceptAll().catch(() => undefined)}
                 disabled={isSaving}
               >
                 {isSaving ? 'Saving...' : 'Accept all'}
@@ -487,23 +453,13 @@ export const CookieConsentProvider = ({
 
       {/* Cookie preferences dialog */}
 
-      <Dialog
-        open={preferencesOpen}
-        onClose={closePreferences}
-        fullWidth
-        maxWidth="sm"
-      >
+      <Dialog open={preferencesOpen} onClose={closePreferences} fullWidth maxWidth="sm">
         <DialogTitle>Cookie preferences</DialogTitle>
 
         <DialogContent dividers>
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            sx={{ mb: 2 }}
-          >
-            Choose which optional cookies you allow. Necessary cookies
-            are always enabled because they are required for the website
-            to function.
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            Choose which optional cookies you allow. Necessary cookies are always enabled because
+            they are required for the website to function.
           </Typography>
 
           {/* Necessary */}
@@ -513,9 +469,7 @@ export const CookieConsentProvider = ({
               control={<Switch checked disabled />}
               label={
                 <Box>
-                  <Typography sx={{ fontWeight: 600 }}>
-                    Necessary cookies
-                  </Typography>
+                  <Typography sx={{ fontWeight: 600 }}>Necessary cookies</Typography>
 
                   <Typography variant="body2" color="text.secondary">
                     Required for essential website functionality.
@@ -542,9 +496,7 @@ export const CookieConsentProvider = ({
               }
               label={
                 <Box>
-                  <Typography sx={{ fontWeight: 600 }}>
-                    Functional cookies
-                  </Typography>
+                  <Typography sx={{ fontWeight: 600 }}>Functional cookies</Typography>
 
                   <Typography variant="body2" color="text.secondary">
                     Enable optional features and personalization.
@@ -571,9 +523,7 @@ export const CookieConsentProvider = ({
               }
               label={
                 <Box>
-                  <Typography sx={{ fontWeight: 600 }}>
-                    Analytics cookies
-                  </Typography>
+                  <Typography sx={{ fontWeight: 600 }}>Analytics cookies</Typography>
 
                   <Typography variant="body2" color="text.secondary">
                     Help us understand how visitors use our website.
@@ -600,9 +550,7 @@ export const CookieConsentProvider = ({
               }
               label={
                 <Box>
-                  <Typography sx={{ fontWeight: 600 }}>
-                    Marketing cookies
-                  </Typography>
+                  <Typography sx={{ fontWeight: 600 }}>Marketing cookies</Typography>
 
                   <Typography variant="body2" color="text.secondary">
                     Support relevant advertising and campaign measurement.
@@ -624,9 +572,7 @@ export const CookieConsentProvider = ({
             <Button
               color="error"
               disabled={isSaving}
-              onClick={() =>
-                void revokeConsent().catch(() => undefined)
-              }
+              onClick={() => void revokeConsent().catch(() => undefined)}
             >
               Withdraw consent
             </Button>
@@ -641,11 +587,7 @@ export const CookieConsentProvider = ({
           <Button
             variant="contained"
             disabled={isSaving}
-            onClick={() =>
-              void savePreferences(draftPreferences).catch(
-                () => undefined,
-              )
-            }
+            onClick={() => void savePreferences(draftPreferences).catch(() => undefined)}
           >
             {isSaving ? 'Saving...' : 'Save preferences'}
           </Button>
@@ -666,9 +608,7 @@ export const useCookieConsent = () => {
   const context = useContext(CookieConsentContext);
 
   if (!context) {
-    throw new Error(
-      'useCookieConsent must be used inside CookieConsentProvider.',
-    );
+    throw new Error('useCookieConsent must be used inside CookieConsentProvider.');
   }
 
   return context;

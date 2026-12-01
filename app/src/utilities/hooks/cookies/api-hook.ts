@@ -40,10 +40,7 @@ export const cookieApi = apiSlice.injectEndpoints({
       invalidatesTags: ['Cookies'],
     }),
 
-    withdrawCookieConsent: builder.mutation<
-      SaveCookiePreferencesResponse,
-      void
-    >({
+    withdrawCookieConsent: builder.mutation<SaveCookiePreferencesResponse, void>({
       query: () => ({
         url: '/cookies/consent',
         method: 'DELETE',

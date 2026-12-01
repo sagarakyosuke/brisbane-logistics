@@ -185,12 +185,6 @@ const baseQueryWithDecryption: BaseQueryFn<
 export const apiSlice = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithDecryption,
-  tagTypes: [
-    'CaseStudies',
-    'NewsBlogs',
-    'Faqs',
-    'AboutUs',
-    'Cookies',
-  ],
+  tagTypes: ['CaseStudies', 'NewsBlogs', 'Faqs', 'AboutUs', 'Cookies'],
   endpoints: () => ({}),
 });

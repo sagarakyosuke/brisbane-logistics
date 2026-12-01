@@ -5,8 +5,6 @@ export { apiSlice } from '@/utilities/hooks/api/slice';
 export {
   useGetLatestCaseStudiesQuery,
   useGetPreviousCaseStudiesQuery,
-  type LatestResponse,
-  type PreviousResponse,
 } from '@/pages/case-studies/sections/api-hook';
 
 export {
