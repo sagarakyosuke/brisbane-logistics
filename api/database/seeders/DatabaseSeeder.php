@@ -16,8 +16,9 @@ class DatabaseSeeder extends Seeder
          * Toggle true/false to choose which seeders run.
          * ===================================================================== */
 
-        $seedUser               = true;
+        $seedUser               = false;
         $seedCaseStudies        = false;
+        $seedCaseStudyResults   = false;
         $seedArticles           = false;
         $seedCompanyUpdates     = false;
         $seedGuideTips          = false;
@@ -30,8 +31,7 @@ class DatabaseSeeder extends Seeder
         $seedKeyMoments         = false;
         $seedTeamMembers        = false;
         $seedTeamVideos         = false;
-        $seedWarehouseGalleries = false;
-        $seedCaseStudyResults   = false;
+        $seedWarehouseGalleries = false;        
 
 
         /* =====================================================================
@@ -66,6 +66,10 @@ class DatabaseSeeder extends Seeder
 
         if ($seedCaseStudies) {
             $this->call(CaseStudiesSectionSeeder::class);
+        }
+
+        if ($seedCaseStudyResults) {
+            $this->call(CaseStudyResultSeeder::class);
         }
 
         if ($seedArticles) {
@@ -118,10 +122,6 @@ class DatabaseSeeder extends Seeder
 
         if ($seedWarehouseGalleries) {
             $this->call(WarehouseGallerySeeder::class);
-        }
-
-        if ($seedCaseStudyResults) {
-            $this->call(CaseStudyResultSeeder::class);
         }
     }
 }

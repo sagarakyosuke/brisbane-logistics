@@ -21,12 +21,24 @@ use App\Models\CaseStudies\WhyClientValue;
 
 class CaseStudiesController extends Controller
 {
+    // public function latestCaseStudies(): JsonResponse
+    // {
+    //     $latest = CaseStudy::with('points')->where('status', 'published')->first();
+
+    //     return response()->json([
+    //         'latest' => $latest ? new CaseStudyResource($latest) : null,
+    //     ]);
+    // }
+
     public function latestCaseStudies(): JsonResponse
     {
-        $latest = CaseStudy::with('points')->where('status', 'published')->first();
+        $latest = CaseStudy::with('points')
+            ->where('status', 'published')
+            ->latest()
+            ->get();
 
         return response()->json([
-            'latest' => $latest ? new CaseStudyResource($latest) : null,
+            'latest' => CaseStudyResource::collection($latest),
         ]);
     }
 
