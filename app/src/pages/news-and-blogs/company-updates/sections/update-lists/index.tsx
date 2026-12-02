@@ -1,29 +1,47 @@
-import { useState, useMemo, type ElementType } from 'react';
-import { Box, Typography, type SxProps, type Theme } from '@mui/material';
+
+import { useState } from 'react';
+
+import {
+  Box,
+  Typography,
+  Button,
+  Skeleton,
+  type SxProps,
+  type Theme,
+} from '@mui/material';
+
 import {
   ArrowForward,
   Image as ImageIcon,
   Groups,
   LocalShipping,
   MenuBook,
+  Refresh,
+  CampaignOutlined,
 } from '@mui/icons-material';
+
 import { Link } from 'react-router';
+
 import { Section, SectionWrap } from '@/components/sections';
 import { palette, shadows } from '@/utilities/themes';
-import { useGetCompanyUpdatesQuery } from '@/pages/news-and-blogs/company-updates/sections/api-hook';
-import type { UpdateItem } from '@/utilities/data/news-and-blogs/company-updates/company-updates';
+
+import {
+  useGetCompanyUpdatesQuery,
+  type ApiCompanyUpdate,
+} from '@/utilities/hooks/api';
 
 /* =====================================================================
  * Icon Mapping
  * ===================================================================== */
 
-const ICONS: Record<string, ElementType> = {
+const ICONS = {
   groups: Groups,
   local_shipping: LocalShipping,
   menu_book: MenuBook,
 };
 
-const getIcon = (key: string) => ICONS[key] || Groups;
+const getIcon = (key: string) =>
+  ICONS[key as keyof typeof ICONS] || Groups;
 
 /* =====================================================================
  * Static styles
@@ -37,7 +55,10 @@ const LIST_WRAPPER_SX: SxProps<Theme> = {
 
 const UPDATE_CARD_SX: SxProps<Theme> = {
   display: 'grid',
-  gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1fr) minmax(0, 1.2fr)' },
+  gridTemplateColumns: {
+    xs: '1fr',
+    md: 'minmax(0, 1fr) minmax(0, 1.2fr)',
+  },
   bgcolor: palette.white,
   borderRadius: '20px',
   overflow: 'hidden',
@@ -47,9 +68,15 @@ const UPDATE_CARD_SX: SxProps<Theme> = {
   '&:hover': {
     transform: 'translateY(-4px)',
     boxShadow: shadows.base,
-    '& .read-more': { color: palette.orange },
-    '& .arrow-icon': { transform: 'translateX(4px)' },
-    '& .update-img': { transform: 'scale(1.25)' },
+    '& .read-more': {
+      color: palette.orange,
+    },
+    '& .arrow-icon': {
+      transform: 'translateX(4px)',
+    },
+    '& .update-img': {
+      transform: 'scale(1.25)',
+    },
   },
 };
 
@@ -133,9 +160,11 @@ const ARROW_SX: SxProps<Theme> = {
   transition: 'transform 0.2s',
 };
 
-/* ── Fallback Styles ──────────────────────────────────────────────── */
+/* =====================================================================
+ * Image Fallback Styles
+ * ===================================================================== */
 
-const FALLBACK_WRAP_SX: SxProps<Theme> = {
+const IMAGE_FALLBACK_WRAP_SX: SxProps<Theme> = {
   width: '100%',
   height: '100%',
   display: 'flex',
@@ -146,10 +175,86 @@ const FALLBACK_WRAP_SX: SxProps<Theme> = {
   color: palette.white,
 };
 
-const FALLBACK_ICON_SX: SxProps<Theme> = {
+const IMAGE_FALLBACK_ICON_SX: SxProps<Theme> = {
   fontSize: 48,
   opacity: 0.7,
   mb: 1,
+};
+
+/* =====================================================================
+ * Loading & Content Fallback Styles
+ * ===================================================================== */
+
+const FALLBACK_CARD_SX: SxProps<Theme> = {
+  position: 'relative',
+  bgcolor: palette.white,
+  border: `1px solid ${palette.line}`,
+  borderLeft: `4px solid ${palette.orange}`,
+  borderRadius: '16px',
+  p: { xs: 4, md: 6 },
+  boxShadow: '0 20px 40px -20px rgba(18,26,87,0.08)',
+  overflow: 'hidden',
+  minHeight: 300,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  textAlign: 'center',
+  gap: 2,
+};
+
+const FALLBACK_ICON_SX: SxProps<Theme> = {
+  width: 68,
+  height: 68,
+  borderRadius: '50%',
+  bgcolor: palette.mist,
+  color: palette.navy,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  mb: 1,
+};
+
+const FALLBACK_TITLE_SX: SxProps<Theme> = {
+  fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)',
+  fontWeight: 800,
+  color: palette.navy,
+};
+
+const FALLBACK_DESCRIPTION_SX: SxProps<Theme> = {
+  color: palette.muted,
+  fontSize: '1rem',
+  lineHeight: 1.7,
+  maxWidth: 480,
+};
+
+const FALLBACK_LABEL_SX: SxProps<Theme> = {
+  mt: 1,
+  color: palette.muted,
+  fontSize: '0.8rem',
+  fontWeight: 700,
+  letterSpacing: '0.08em',
+  textTransform: 'uppercase',
+};
+
+const LOADING_CARD_SX: SxProps<Theme> = {
+  ...UPDATE_CARD_SX,
+  minHeight: { xs: 'auto', md: 300 },
+  pointerEvents: 'none',
+};
+
+const LOADING_IMAGE_SX: SxProps<Theme> = {
+  height: { xs: 220, md: '100%' },
+  minHeight: 220,
+  bgcolor: palette.mist,
+};
+
+const LOADING_CONTENT_SX: SxProps<Theme> = {
+  p: { xs: 3, md: 5 },
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'center',
+  gap: 1,
 };
 
 /* =====================================================================
@@ -171,8 +276,15 @@ const SafeImage = ({
 
   if (!src || hasError) {
     return (
-      <Box sx={{ position: 'absolute', inset: 0, ...FALLBACK_WRAP_SX }}>
-        <ImageIcon sx={FALLBACK_ICON_SX} />
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          ...IMAGE_FALLBACK_WRAP_SX,
+        }}
+      >
+        <ImageIcon sx={IMAGE_FALLBACK_ICON_SX} />
+
         <Typography
           sx={{
             fontSize: '0.75rem',
@@ -201,60 +313,185 @@ const SafeImage = ({
 };
 
 /* =====================================================================
+ * Loading State
+ * ===================================================================== */
+
+const CompanyUpdatesLoading = () => (
+  <Box sx={LOADING_CARD_SX}>
+    <Box sx={LOADING_IMAGE_SX}>
+      <Skeleton
+        variant="rectangular"
+        width="100%"
+        height="100%"
+        sx={{ minHeight: 220 }}
+      />
+    </Box>
+
+    <Box sx={LOADING_CONTENT_SX}>
+      <Skeleton variant="text" width={150} height={24} />
+
+      <Skeleton variant="text" width="90%" height={38} />
+
+      <Skeleton variant="text" width="75%" height={38} />
+
+      <Skeleton variant="text" width="100%" height={24} />
+
+      <Skeleton variant="text" width="85%" height={24} />
+
+      <Skeleton
+        variant="text"
+        width={120}
+        height={28}
+        sx={{ mt: 2 }}
+      />
+    </Box>
+  </Box>
+);
+
+/* =====================================================================
  * Component
  * ===================================================================== */
 
 export const CompanyUpdatesSection = () => {
-  const { data } = useGetCompanyUpdatesQuery();
+  const {
+    data,
+    isLoading,
+    isError,
+    refetch,
+  } = useGetCompanyUpdatesQuery();
 
-  const updates = useMemo(() => {
-    return (data?.updates || []) as unknown as UpdateItem[];
-  }, [data?.updates]);
-
-  if (updates.length === 0) return null;
+  const updates: ApiCompanyUpdate[] = data?.updates ?? [];
 
   return (
     <Section skipAlternate={false}>
       <SectionWrap>
-        <Box sx={LIST_WRAPPER_SX}>
-          {updates.map((update) => {
-            const Icon = getIcon((update as unknown as { iconKey: string }).iconKey);
 
-            return (
-              <Box key={update.id} component={Link} to={update.linkPath} sx={UPDATE_CARD_SX}>
-                {/* Image Column */}
-                <Box sx={IMAGE_WRAP_SX}>
-                  <SafeImage
-                    src={update.image}
-                    alt={update.title}
-                    className="update-img"
-                    sx={IMAGE_SX}
-                  />
-                </Box>
+        {/* Loading State */}
 
-                {/* Content Column */}
-                <Box sx={CONTENT_SX}>
-                  <Box sx={CAT_ROW_SX}>
-                    <Box sx={ICON_BOX_SX}>
-                      <Icon sx={{ fontSize: 18 }} />
+        {isLoading && (
+          <Box sx={LIST_WRAPPER_SX}>
+            <CompanyUpdatesLoading />
+          </Box>
+        )}
+
+        {/* Error State */}
+
+        {!isLoading && isError && (
+          <Box sx={FALLBACK_CARD_SX}>
+            <Box sx={FALLBACK_ICON_SX}>
+              <Refresh sx={{ fontSize: 34 }} />
+            </Box>
+
+            <Typography component="h3" sx={FALLBACK_TITLE_SX}>
+              Unable to load company updates.
+            </Typography>
+
+            <Typography sx={FALLBACK_DESCRIPTION_SX}>
+              We couldn't retrieve the latest company news and
+              announcements right now. Please try again.
+            </Typography>
+
+            <Button
+              variant="outlined"
+              color="primary"
+              startIcon={<Refresh />}
+              onClick={() => refetch()}
+              sx={{
+                mt: 1,
+                textTransform: 'none',
+                fontWeight: 700,
+              }}
+            >
+              Try Again
+            </Button>
+          </Box>
+        )}
+
+        {/* Empty State */}
+
+        {!isLoading && !isError && updates.length === 0 && (
+          <Box sx={FALLBACK_CARD_SX}>
+            <Box sx={FALLBACK_ICON_SX}>
+              <CampaignOutlined sx={{ fontSize: 36 }} />
+            </Box>
+
+            <Typography component="h3" sx={FALLBACK_TITLE_SX}>
+              Company updates are coming soon.
+            </Typography>
+
+            <Typography sx={FALLBACK_DESCRIPTION_SX}>
+              We're preparing the latest company news,
+              announcements, and updates to share with you.
+            </Typography>
+
+            <Typography sx={FALLBACK_LABEL_SX}>
+              Company Updates
+            </Typography>
+          </Box>
+        )}
+
+        {/* Company Updates List */}
+
+        {!isLoading && !isError && updates.length > 0 && (
+          <Box sx={LIST_WRAPPER_SX}>
+            {updates.map((update) => {
+              const Icon = getIcon(update.iconKey);
+
+              return (
+                <Box
+                  key={update.id}
+                  component={Link}
+                  to={update.linkPath}
+                  sx={UPDATE_CARD_SX}
+                >
+                  {/* Image Column */}
+
+                  <Box sx={IMAGE_WRAP_SX}>
+                    <SafeImage
+                      key={`${update.id}-${update.image ?? ''}`}
+                      src={update.image}
+                      alt={update.title}
+                      className="update-img"
+                      sx={IMAGE_SX}
+                    />
+                  </Box>
+
+                  {/* Content Column */}
+
+                  <Box sx={CONTENT_SX}>
+                    <Box sx={CAT_ROW_SX}>
+                      <Box sx={ICON_BOX_SX}>
+                        <Icon sx={{ fontSize: 18 }} />
+                      </Box>
+
+                      <Typography sx={CAT_SX}>
+                        Company update · {update.category}
+                      </Typography>
                     </Box>
-                    <Typography sx={CAT_SX}>Company update · {update.category}</Typography>
-                  </Box>
 
-                  <Typography component="h3" sx={TITLE_SX}>
-                    {update.title}
-                  </Typography>
-                  <Typography sx={DESC_SX}>{update.desc}</Typography>
+                    <Typography component="h3" sx={TITLE_SX}>
+                      {update.title}
+                    </Typography>
 
-                  <Box className="read-more" sx={READ_MORE_SX}>
-                    {update.linkLabel}
-                    <ArrowForward className="arrow-icon" sx={ARROW_SX} />
+                    <Typography sx={DESC_SX}>
+                      {update.desc}
+                    </Typography>
+
+                    <Box className="read-more" sx={READ_MORE_SX}>
+                      {update.linkLabel}
+
+                      <ArrowForward
+                        className="arrow-icon"
+                        sx={ARROW_SX}
+                      />
+                    </Box>
                   </Box>
                 </Box>
-              </Box>
-            );
-          })}
-        </Box>
+              );
+            })}
+          </Box>
+        )}
+
       </SectionWrap>
     </Section>
   );

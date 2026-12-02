@@ -1,23 +1,8 @@
+
 import { apiSlice } from '@/utilities/hooks/api/slice';
+import type { TheResultResponse } from '@/utilities/data/case-studies/urgent-delivery/the-result';
 
-export interface ResultStep {
-  step: string;
-  title: string;
-  desc: string;
-}
-
-export interface TheResultResponse {
-  challenge: { title: string; desc: string };
-  response: { title: string; steps: ResultStep[] };
-  result: {
-    eyebrow: string;
-    iconKey: string;
-    title: string;
-    subtitle: string;
-    points: string[];
-  };
-  images: { main: string | null; topRight: string | null; bottomRight: string | null };
-}
+export type { TheResultResponse } from '@/utilities/data/case-studies/urgent-delivery/the-result';
 
 export const theResultApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({

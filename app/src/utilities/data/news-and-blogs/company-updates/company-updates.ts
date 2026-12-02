@@ -1,5 +1,3 @@
-import type { ElementType } from 'react';
-
 export interface UpdateItem {
   id: string;
   category: string;
@@ -7,6 +5,6 @@ export interface UpdateItem {
   desc: string;
   linkLabel: string;
   linkPath: string;
-  image?: string;
-  icon: ElementType;
+  image: string | null;
+  iconKey: string;
 }

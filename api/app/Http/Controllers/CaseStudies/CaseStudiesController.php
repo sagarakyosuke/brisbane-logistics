@@ -51,16 +51,29 @@ class CaseStudiesController extends Controller
         ]);
     }
 
+    // public function theResult(): JsonResponse
+    // {
+    //     $study = CaseStudy::with(['points', 'result'])
+    //         ->where('key', 'urgent-delivery')
+    //         ->where('status', 'published')
+    //         ->firstOrFail();
+
+    //     abort_if(!$study->result, 404, 'Case study result not found.');
+
+    //     return response()->json(new TheResultResource($study));
+    // }
+    
     public function theResult(): JsonResponse
     {
-        $study = CaseStudy::with(['points', 'result'])
-            ->where('key', 'urgent-delivery')
+        $results = CaseStudy::with('result')
             ->where('status', 'published')
-            ->firstOrFail();
+            ->whereHas('result')
+            ->latest()
+            ->get();
 
-        abort_if(!$study->result, 404, 'Case study result not found.');
-
-        return response()->json(new TheResultResource($study));
+        return response()->json([
+            'results' => TheResultResource::collection($results),
+        ]);
     }
 
     public function clientFeedbacks(): JsonResponse

@@ -11,7 +11,18 @@ class TheResultResource extends JsonResource
     {
         $result = $this->result;
 
+        $responseSteps = collect($result->response_steps ?? [])
+            ->values()
+            ->map(fn ($step, $index) => [
+                'step' => (string) ($step['step'] ?? $index + 1),
+                'title' => $step['title'] ?? '',
+                'desc' => $step['desc'] ?? '',
+            ]);
+
         return [
+            'id' => (string) $this->id,
+            'key' => $this->key,
+
             'challenge' => [
                 'title' => $result->challenge_title,
                 'desc' => $result->challenge_description,
@@ -19,11 +30,7 @@ class TheResultResource extends JsonResource
 
             'response' => [
                 'title' => $result->response_title,
-                'steps' => $this->points->values()->map(fn ($p, $i) => [
-                    'step' => (string) ($i + 1),
-                    'title' => $p->label,
-                    'desc' => $p->desc,
-                ]),
+                'steps' => $responseSteps,
             ],
 
             'result' => [
@@ -31,7 +38,7 @@ class TheResultResource extends JsonResource
                 'iconKey' => $result->result_icon_key,
                 'title' => $result->result_title,
                 'subtitle' => $result->result_subtitle,
-                'points' => $result->result_points,
+                'points' => $result->result_points ?? [],
             ],
 
             'images' => [

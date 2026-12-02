@@ -7,11 +7,19 @@ use Illuminate\Database\Eloquent\Model;
 class CompanyUpdates extends Model
 {
     protected $primaryKey = 'id';
-    public $incrementing = false;
-    protected $keyType = 'string';
+
+    public $incrementing = true;
+
+    protected $keyType = 'int';
 
     protected $fillable = [
-        'id', 'category', 'title', 'desc',
-        'link_label', 'link_path', 'image', 'icon_key',
+        'key',
+        'category',
+        'title',
+        'desc',
+        'link_label',
+        'link_path',
+        'image',
+        'icon_key',
     ];
 }

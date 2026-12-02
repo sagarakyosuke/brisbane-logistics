@@ -1,4 +1,3 @@
-import type { ElementType } from 'react';
 
 /* =====================================================================
  * Types
@@ -9,18 +8,9 @@ export interface WhyClientValue {
   key: string;
   title: string;
   description: string;
-  icon: ElementType;
+  iconKey: string;
 }
 
 export interface WhyClientsStayData {
-  eyebrow: string;
-  title: string;
   values: WhyClientValue[];
-  cta: {
-    title: string;
-    description: string;
-    linkLabel: string;
-    linkHref: string;
-    icon: ElementType;
-  };
 }

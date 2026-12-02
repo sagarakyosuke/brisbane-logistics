@@ -24,11 +24,13 @@ export {
 export {
   useGetArticlesQuery,
   type ArticlesResponse,
+  type ApiArticle,
 } from '@/pages/news-and-blogs/sections/api-hook';
 
 export {
   useGetCompanyUpdatesQuery,
   type CompanyUpdatesResponse,
+  type ApiCompanyUpdate,
 } from '@/pages/news-and-blogs/company-updates/sections/api-hook';
 
 export {

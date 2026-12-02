@@ -1,19 +1,26 @@
+
 import { useState, useMemo } from 'react';
+
 import {
   Box,
   Typography,
-  TextField,
-  InputAdornment,
   IconButton,
+  CircularProgress,
+  Alert,
   type SxProps,
   type Theme,
 } from '@mui/material';
+
 import { Search, Close, ArrowForward, Image as ImageIcon } from '@mui/icons-material';
+
 import { Section, SectionWrap } from '@/components/sections';
 import { Modal } from '@/components/dialogs/modals';
 import { palette, shadows } from '@/utilities/themes';
-import { useGetArticlesQuery } from '@/pages/news-and-blogs/sections/api-hook';
-import type { ArticleItem } from '@/utilities/data/news-and-blogs/articles';
+
+import {
+  useGetArticlesQuery,
+  type ApiArticle,
+} from '@/utilities/hooks/api';
 
 /* =====================================================================
  * Static styles
@@ -127,7 +134,11 @@ const CAT_TAG_SX: SxProps<Theme> = {
 
 const GRID_SX: SxProps<Theme> = {
   display: 'grid',
-  gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' },
+  gridTemplateColumns: {
+    xs: '1fr',
+    sm: 'repeat(2, 1fr)',
+    lg: 'repeat(3, 1fr)',
+  },
   gap: 3,
 };
 
@@ -281,6 +292,7 @@ const SafeImage = ({
     return (
       <Box sx={{ position: 'absolute', inset: 0, ...FALLBACK_WRAP_SX }}>
         <ImageIcon sx={FALLBACK_ICON_SX} />
+
         <Typography
           sx={{
             fontSize: '0.75rem',
@@ -313,57 +325,173 @@ const SafeImage = ({
  * ===================================================================== */
 
 export const ArticlesSection = () => {
-  const { data } = useGetArticlesQuery();
+  const {
+    data,
+    isLoading,
+    isError,
+    refetch,
+  } = useGetArticlesQuery();
 
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
-  const [selectedArticle, setSelectedArticle] = useState<ArticleItem | null>(null);
+  const [selectedArticle, setSelectedArticle] = useState<ApiArticle | null>(null);
 
   const articles = useMemo(() => {
-    return (data?.articles || []) as unknown as ArticleItem[];
+    return data?.articles ?? [];
   }, [data?.articles]);
 
-  const categories = ['All', 'Warehousing', 'Fulfilment', 'Systems', 'Business Insights'];
+  const categories = [
+    'All',
+    'Warehousing',
+    'Fulfilment',
+    'Systems',
+    'Business Insights',
+  ];
 
   const filteredArticles = useMemo(() => {
+    const normalizedSearch = search.trim().toLowerCase();
+
     return articles.filter((article) => {
-      const matchesCategory = activeCategory === 'All' || article.category === activeCategory;
+      const matchesCategory =
+        activeCategory === 'All' || article.category === activeCategory;
+
       const matchesSearch =
-        article.title.toLowerCase().includes(search.toLowerCase()) ||
-        article.description.toLowerCase().includes(search.toLowerCase());
+        article.title.toLowerCase().includes(normalizedSearch) ||
+        article.description.toLowerCase().includes(normalizedSearch);
+
       return matchesCategory && matchesSearch;
     });
   }, [articles, search, activeCategory]);
 
-  const featured = filteredArticles.find((a) => a.isFeatured);
-  const list = filteredArticles.filter((a) => !a.isFeatured);
+  const featured = filteredArticles.find((article) => article.isFeatured);
+  const list = filteredArticles.filter((article) => !article.isFeatured);
 
   const handleCloseModal = () => setSelectedArticle(null);
 
-  if (articles.length === 0) return null;
+  /* Loading fallback */
+
+  if (isLoading) {
+    return (
+      <Section tone="mist" skipAlternate>
+        <SectionWrap>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              py: 8,
+              gap: 2,
+            }}
+          >
+            <CircularProgress sx={{ color: palette.navy }} />
+
+            <Typography sx={{ color: palette.muted }}>
+              Loading articles...
+            </Typography>
+          </Box>
+        </SectionWrap>
+      </Section>
+    );
+  }
+
+  /* API error fallback */
+
+  if (isError) {
+    return (
+      <Section tone="mist" skipAlternate>
+        <SectionWrap>
+          <Alert
+            severity="error"
+            sx={{ borderRadius: 2 }}
+            action={
+              <Box
+                component="button"
+                type="button"
+                onClick={() => refetch()}
+                sx={{
+                  border: 0,
+                  bgcolor: 'transparent',
+                  color: 'inherit',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Try Again
+              </Box>
+            }
+          >
+            Unable to load articles. Please try again.
+          </Alert>
+        </SectionWrap>
+      </Section>
+    );
+  }
+
+  /* Empty API response fallback */
+
+  if (articles.length === 0) {
+    return (
+      <Section tone="mist" skipAlternate>
+        <SectionWrap>
+          <Alert severity="info" sx={{ borderRadius: 2 }}>
+            There are currently no articles available. Please check back soon.
+          </Alert>
+        </SectionWrap>
+      </Section>
+    );
+  }
 
   return (
     <>
       <Section tone="mist" skipAlternate>
         <SectionWrap>
           {/* Search & Filter Row */}
+
           <Box sx={SEARCH_ROW_SX}>
-            <TextField
-              placeholder="Search articles..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              sx={SEARCH_INPUT_SX}
-              size="small"
-              slotProps={{
-                input: {
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <Search sx={{ color: palette.muted }} />
-                    </InputAdornment>
-                  ),
+            <Box
+              sx={{
+                ...SEARCH_INPUT_SX,
+                display: 'flex',
+                alignItems: 'center',
+                border: `1px solid ${palette.line}`,
+                borderRadius: '999px',
+                bgcolor: palette.white,
+                px: 2,
+                '&:hover': {
+                  borderColor: palette.navy,
+                },
+                '&:focus-within': {
+                  borderColor: palette.navy,
                 },
               }}
-            />
+            >
+              <Search sx={{ color: palette.muted, mr: 1 }} />
+
+              <Box
+                component="input"
+                type="text"
+                placeholder="Search articles..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                aria-label="Search articles"
+                sx={{
+                  width: '100%',
+                  minWidth: 0,
+                  border: 0,
+                  outline: 0,
+                  bgcolor: 'transparent',
+                  color: palette.navy,
+                  fontSize: '0.875rem',
+                  fontFamily: 'inherit',
+                  py: 1.25,
+                  '&::placeholder': {
+                    color: palette.muted,
+                    opacity: 1,
+                  },
+                }}
+              />
+            </Box>
 
             <Box sx={PILLS_SX}>
               {categories.map((cat) => (
@@ -381,8 +509,12 @@ export const ArticlesSection = () => {
           </Box>
 
           {/* Featured Post */}
+
           {featured && (
-            <Box onClick={() => setSelectedArticle(featured)} sx={FEATURED_POST_SX}>
+            <Box
+              onClick={() => setSelectedArticle(featured)}
+              sx={FEATURED_POST_SX}
+            >
               <Box sx={FEATURED_IMG_WRAP_SX}>
                 <SafeImage
                   className="featured-img"
@@ -391,15 +523,25 @@ export const ArticlesSection = () => {
                   sx={FEATURED_IMG_SX}
                 />
               </Box>
+
               <Box sx={FEATURED_CONTENT_SX}>
                 <Box sx={CAT_TAG_SX}>Featured Blog</Box>
+
                 <Typography
                   component="h3"
-                  sx={{ fontSize: { xs: '1.4rem', md: '2rem' }, fontWeight: 800, mb: 2 }}
+                  sx={{
+                    fontSize: { xs: '1.4rem', md: '2rem' },
+                    fontWeight: 800,
+                    mb: 2,
+                  }}
                 >
                   {featured.title}
                 </Typography>
-                <Typography sx={{ color: '#d4d8f3', mb: 3 }}>{featured.description}</Typography>
+
+                <Typography sx={{ color: '#d4d8f3', mb: 3 }}>
+                  {featured.description}
+                </Typography>
+
                 <Box
                   sx={{
                     display: 'flex',
@@ -409,17 +551,23 @@ export const ArticlesSection = () => {
                     fontSize: '0.9rem',
                   }}
                 >
-                  Read blog <ArrowForward sx={{ fontSize: 16, color: palette.orange }} />
+                  Read blog
+                  <ArrowForward sx={{ fontSize: 16, color: palette.orange }} />
                 </Box>
               </Box>
             </Box>
           )}
 
           {/* Article Grid */}
+
           {list.length > 0 ? (
             <Box sx={GRID_SX}>
               {list.map((article) => (
-                <Box key={article.id} onClick={() => setSelectedArticle(article)} sx={CARD_SX}>
+                <Box
+                  key={article.id}
+                  onClick={() => setSelectedArticle(article)}
+                  sx={CARD_SX}
+                >
                   <Box sx={THUMB_WRAP_SX}>
                     <SafeImage
                       className="thumb-img"
@@ -428,12 +576,20 @@ export const ArticlesSection = () => {
                       sx={THUMB_IMG_SX}
                     />
                   </Box>
+
                   <Box sx={CARD_BODY_SX}>
-                    <Typography sx={CARD_CAT_SX}>{article.category}</Typography>
+                    <Typography sx={CARD_CAT_SX}>
+                      {article.category}
+                    </Typography>
+
                     <Typography component="h4" sx={CARD_TITLE_SX}>
                       {article.title}
                     </Typography>
-                    <Typography sx={CARD_DESC_SX}>{article.description}</Typography>
+
+                    <Typography sx={CARD_DESC_SX}>
+                      {article.description}
+                    </Typography>
+
                     <Box
                       sx={{
                         display: 'flex',
@@ -444,23 +600,27 @@ export const ArticlesSection = () => {
                         color: palette.navy,
                       }}
                     >
-                      Read blog <ArrowForward sx={{ fontSize: 14, color: palette.orange }} />
+                      Read blog
+                      <ArrowForward
+                        sx={{ fontSize: 14, color: palette.orange }}
+                      />
                     </Box>
                   </Box>
                 </Box>
               ))}
             </Box>
-          ) : (
+          ) : filteredArticles.length === 0 ? (
             <Box sx={{ textAlign: 'center', py: 8 }}>
               <Typography sx={{ color: palette.muted }}>
                 No articles match that search. Try another word or category.
               </Typography>
             </Box>
-          )}
+          ) : null}
         </SectionWrap>
       </Section>
 
       {/* Custom Modal */}
+
       <Modal
         open={!!selectedArticle}
         onClose={handleCloseModal}
@@ -470,7 +630,11 @@ export const ArticlesSection = () => {
       >
         {selectedArticle && (
           <>
-            <IconButton onClick={handleCloseModal} sx={MODAL_CLOSE_SX} aria-label="Close">
+            <IconButton
+              onClick={handleCloseModal}
+              sx={MODAL_CLOSE_SX}
+              aria-label="Close"
+            >
               <Close />
             </IconButton>
 
@@ -480,10 +644,20 @@ export const ArticlesSection = () => {
                 alt={selectedArticle.title}
                 sx={MODAL_HERO_IMG_SX}
               />
+
               <Box sx={MODAL_HERO_OVERLAY_SX} />
 
-              <Box sx={{ position: 'relative', zIndex: 2, maxWidth: 600 }}>
-                <Box sx={{ ...CAT_TAG_SX, mb: 2 }}>{selectedArticle.category}</Box>
+              <Box
+                sx={{
+                  position: 'relative',
+                  zIndex: 2,
+                  maxWidth: 600,
+                }}
+              >
+                <Box sx={{ ...CAT_TAG_SX, mb: 2 }}>
+                  {selectedArticle.category}
+                </Box>
+
                 <Typography
                   component="h2"
                   sx={{
@@ -510,6 +684,7 @@ export const ArticlesSection = () => {
               >
                 {selectedArticle.description}
               </Typography>
+
               <Typography
                 sx={{
                   fontSize: '1rem',
