@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -11,10 +12,17 @@ return new class extends Migration
         Schema::create('useful_guides', function (Blueprint $table) {
             $table->id();
             $table->string('key')->unique();
+
+            // Section content
+            $table->string('eyebrow')->nullable();
+            $table->string('section_title')->nullable();
+
+            // Guide content
             $table->string('title');
             $table->string('desc');
             $table->string('icon_key');
             $table->string('path');
+
             $table->timestamps();
         });
     }

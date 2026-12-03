@@ -29,7 +29,7 @@ class BrowseTopicSeeder extends Seeder
                 'title' => 'Systems & stock',
                 'desc' => 'Stock visibility and integration questions.',
                 'icon_key' => 'bar_chart',
-                'path' => '/news/company',
+                'path' => '/home/integration-partners',
             ],
             [
                 'key' => 'freight',
@@ -38,6 +38,7 @@ class BrowseTopicSeeder extends Seeder
                 'icon_key' => 'local_shipping',
                 'path' => '/services/transport',
             ],
+
         ];
 
         foreach ($topics as $topic) {

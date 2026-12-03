@@ -15,7 +15,7 @@ class UsefulGuideSeeder extends Seeder
                 'title' => 'Choosing a 3PL partner',
                 'desc' => 'Key considerations when comparing a 3PL for your business.',
                 'icon_key' => 'description',
-                'path' => '/news/guides',
+                'path' => '/news-and-blogs/guides',
             ],
             [
                 'key' => 'cross-docking',
@@ -34,7 +34,10 @@ class UsefulGuideSeeder extends Seeder
         ];
 
         foreach ($guides as $guide) {
-            UsefulGuide::updateOrCreate(['key' => $guide['key']], $guide);
+            UsefulGuide::updateOrCreate(
+                ['key' => $guide['key']],
+                $guide
+            );
         }
     }
 }

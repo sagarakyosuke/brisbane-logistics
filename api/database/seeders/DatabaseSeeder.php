@@ -16,45 +16,45 @@ class DatabaseSeeder extends Seeder
          * Toggle true/false to choose which seeders run.
          * ===================================================================== */
 
-        $seedUser               = false;
-        $seedCaseStudies        = false;
-        $seedCaseStudyResults   = false;
-        $seedArticles           = false;
-        $seedCompanyUpdates     = false;
-        $seedGuideTips          = false;
-        $seedBrowseTopics       = false;
-        $seedPracticalGuides    = false;
-        $seedFaqs               = false;
-        $seedOverview           = false;
-        $seedOurPerspective     = false;
-        $seedOurBeginnings      = false;
-        $seedKeyMoments         = false;
-        $seedTeamMembers        = false;
-        $seedTeamVideos         = false;
-        $seedWarehouseGalleries = false;        
-
+        // $seedUser               = false;
+        // $seedCaseStudies        = false;
+        // $seedCaseStudyResults   = false;
+        // $seedArticles           = false;
+        // $seedCompanyUpdates     = false;
+        // $seedGuideTips          = false;
+        // $seedBrowseTopics       = false;
+        // $seedPracticalGuides    = false;
+        // $seedFaqs               = false;
+        // $seedUsefulGuides       = false;
+        // $seedOverview           = false;
+        // $seedOurPerspective     = false;
+        // $seedOurBeginnings      = false;
+        // $seedKeyMoments         = false;
+        // $seedTeamMembers        = false;
+        // $seedTeamVideos         = false;
+        // $seedWarehouseGalleries = false;
 
         /* =====================================================================
          * Fresh Seeder
          * ===================================================================== */
 
-        // $seedUser               = true;
-        // $seedCaseStudies        = true;
-        // $seedArticles           = true;
-        // $seedCompanyUpdates     = true;
-        // $seedGuideTips          = true;
-        // $seedBrowseTopics       = true;
-        // $seedPracticalGuides    = true;
-        // $seedFaqs               = true;
-        // $seedOverview           = true;
-        // $seedOurPerspective     = true;
-        // $seedOurBeginnings      = true;
-        // $seedKeyMoments         = true;
-        // $seedTeamMembers        = true;
-        // $seedTeamVideos         = true;
-        // $seedWarehouseGalleries = true;
-        // $seedCaseStudyResults   = true;
-
+        $seedUser               = true;
+        $seedCaseStudies        = true;
+        $seedCaseStudyResults   = true;
+        $seedArticles           = true;
+        $seedCompanyUpdates     = true;
+        $seedGuideTips          = true;
+        $seedBrowseTopics       = true;
+        $seedPracticalGuides    = true;
+        $seedFaqs               = true;
+        $seedUsefulGuides       = true;
+        $seedOverview           = true;
+        $seedOurPerspective     = true;
+        $seedOurBeginnings      = true;
+        $seedKeyMoments         = true;
+        $seedTeamMembers        = true;
+        $seedTeamVideos         = true;
+        $seedWarehouseGalleries = true;
 
         /* =====================================================================
          * Execution
@@ -94,6 +94,10 @@ class DatabaseSeeder extends Seeder
 
         if ($seedFaqs) {
             $this->call(FaqSeeder::class);
+        }
+
+        if ($seedUsefulGuides) {
+            $this->call(UsefulGuideSeeder::class);
         }
 
         if ($seedOverview) {

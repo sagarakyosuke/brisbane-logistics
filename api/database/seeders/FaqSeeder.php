@@ -148,11 +148,23 @@ class FaqSeeder extends Seeder
             ],
         ];
 
-        foreach ($faqs as $faq) {
-            Faq::updateOrCreate(
-                ['category_id' => $faq['category_id'], 'question' => $faq['question']],
-                $faq
-            );
-        }
+        Faq::upsert(
+            array_map(
+                fn ($faq) => array_merge($faq, [
+                    'eyebrow' => 'What do you need answers about?',
+                    'section_title' => 'Eight topics. Pick one or search above.',
+                ]),
+                $faqs
+            ),
+            ['category_id', 'question'],
+            [
+                'category_title',
+                'category_desc',
+                'icon_key',
+                'eyebrow',
+                'section_title',
+                'answer',
+            ]
+        );
     }
 }

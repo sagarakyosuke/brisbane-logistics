@@ -14,7 +14,7 @@ class UsefulGuideResource extends JsonResource
             'title' => $this->title,
             'desc' => $this->desc,
             'iconKey' => $this->icon_key,
-            'path' => $this->path,
+            'path' => $this->link,
         ];
     }
 }

@@ -14,9 +14,12 @@ use App\Http\Resources\Faqs\UsefulGuideResource;
 
 class FaqsController extends Controller
 {
+    
     public function whatDoYouNeed(): JsonResponse
     {
         $faqs = Faq::all();
+
+        $firstFaq = $faqs->first();
 
         $topics = $faqs->groupBy('category_id')->map(function ($group) {
             $first = $group->first();
@@ -36,18 +39,23 @@ class FaqsController extends Controller
         })->values();
 
         return response()->json([
-            'title' => 'What do you need answers about?',
-            'subtitle' => 'Eight topics. Pick one or search above.',
+            'title' => $firstFaq?->section_title,
+            'subtitle' => $firstFaq?->section_subtitle,
             'topics' => $topics,
         ]);
     }
 
+
     public function usefulGuide(): JsonResponse
     {
+        $guides = UsefulGuide::orderBy('id')->get();
+
+        $firstGuide = $guides->first();
+
         return response()->json([
-            'eyebrow' => 'Useful guides',
-            'title' => 'A little more detail, if you need it.',
-            'guides' => UsefulGuideResource::collection(UsefulGuide::all()),
+            'eyebrow' => $firstGuide?->section_eyebrow,
+            'title' => $firstGuide?->section_title,
+            'guides' => UsefulGuideResource::collection($guides),
         ]);
     }
 }
