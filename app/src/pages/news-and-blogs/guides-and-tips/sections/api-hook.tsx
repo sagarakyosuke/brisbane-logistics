@@ -1,4 +1,9 @@
+
 import { apiSlice } from '@/utilities/hooks/api/slice';
+
+/* =====================================================================
+ * API Interfaces
+ * ===================================================================== */
 
 export interface ApiQuoteServiceOption {
   id: string;
@@ -37,6 +42,10 @@ export interface ApiPracticalGuide {
   answer: string;
 }
 
+/* =====================================================================
+ * API Response Interfaces
+ * ===================================================================== */
+
 export interface FeaturedGuideResponse {
   guide: ApiFeaturedGuide | null;
 }
@@ -51,16 +60,22 @@ export interface PracticalGuidesResponse {
   items: ApiPracticalGuide[];
 }
 
+/* =====================================================================
+ * API Endpoints
+ * ===================================================================== */
+
 export const guidesAndTipsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getFeaturedGuide: builder.query<FeaturedGuideResponse, void>({
       query: () => '/news-and-blogs/featured-guide',
       providesTags: ['NewsBlogs'],
     }),
+
     getBrowseByTopic: builder.query<BrowseByTopicResponse, void>({
       query: () => '/news-and-blogs/browse-by-topic',
       providesTags: ['NewsBlogs'],
     }),
+
     getPracticalGuides: builder.query<PracticalGuidesResponse, void>({
       query: () => '/news-and-blogs/practical-guides',
       providesTags: ['NewsBlogs'],
@@ -68,5 +83,12 @@ export const guidesAndTipsApi = apiSlice.injectEndpoints({
   }),
 });
 
-export const { useGetFeaturedGuideQuery, useGetBrowseByTopicQuery, useGetPracticalGuidesQuery } =
-  guidesAndTipsApi;
+/* =====================================================================
+ * API Hooks
+ * ===================================================================== */
+
+export const {
+  useGetFeaturedGuideQuery,
+  useGetBrowseByTopicQuery,
+  useGetPracticalGuidesQuery,
+} = guidesAndTipsApi;

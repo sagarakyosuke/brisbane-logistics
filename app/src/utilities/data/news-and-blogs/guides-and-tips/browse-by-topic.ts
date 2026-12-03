@@ -1,11 +1,10 @@
-import type { ElementType } from 'react';
 
 export interface TopicItem {
   id: number;
   key: string;
   title: string;
   desc: string;
-  icon: ElementType;
+  iconKey: string;
   path: string;
 }
 

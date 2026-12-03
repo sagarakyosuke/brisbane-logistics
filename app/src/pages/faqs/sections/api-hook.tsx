@@ -28,8 +28,6 @@ export interface ApiUsefulGuideItem {
 }
 
 export interface UsefulGuideResponse {
-  eyebrow: string;
-  title: string;
   guides: ApiUsefulGuideItem[];
 }
 

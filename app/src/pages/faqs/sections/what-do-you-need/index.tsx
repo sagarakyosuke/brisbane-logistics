@@ -1,5 +1,12 @@
-import { useState, useRef, useMemo, createElement, type ElementType } from 'react';
-import { Box, Typography, type SxProps, type Theme } from '@mui/material';
+
+import { useState, useRef, createElement, type ElementType } from 'react';
+import {
+  Box,
+  Typography,
+  Skeleton,
+  type SxProps,
+  type Theme,
+} from '@mui/material';
 import {
   Add,
   Close,
@@ -12,12 +19,28 @@ import {
   Settings,
   Description,
   Headset,
+  Refresh,
 } from '@mui/icons-material';
+
 import { Section, SectionWrap } from '@/components/sections';
 import { AppButton } from '@/components/buttons';
 import { palette, shadows } from '@/utilities/themes';
-import { useGetWhatDoYouNeedQuery } from '@/pages/faqs/sections/api-hook';
-import type { TopicItem } from '@/utilities/data/faqs/what-do-you-need';
+import { useGetWhatDoYouNeedQuery } from '@/utilities/hooks/api';
+
+/* =====================================================================
+ * Fixed FAQ Topic IDs
+ * ===================================================================== */
+
+const TOPIC_IDS = [
+  'getting-to-know-us',
+  'warehousing',
+  'pick-pack',
+  'delivery',
+  'containers',
+  'systems',
+  'quotes',
+  'getting-started',
+];
 
 /* =====================================================================
  * Icon Mapping
@@ -34,7 +57,13 @@ const ICONS: Record<string, ElementType> = {
   headset: Headset,
 };
 
-const DynamicIcon = ({ iconKey, sx }: { iconKey: string; sx?: SxProps<Theme> }) => {
+const DynamicIcon = ({
+  iconKey,
+  sx,
+}: {
+  iconKey: string;
+  sx?: SxProps<Theme>;
+}) => {
   const Icon = ICONS[iconKey] || Business;
   return createElement(Icon, { sx });
 };
@@ -119,7 +148,7 @@ const COUNT_BADGE_SX = (isActive: boolean): SxProps<Theme> => ({
   alignItems: 'center',
   fontSize: '0.75rem',
   fontWeight: 700,
-  color: isActive ? palette.navy : palette.navy,
+  color: palette.navy,
   bgcolor: isActive ? palette.white : palette.peach,
   px: 1.5,
   py: 0.5,
@@ -228,43 +257,234 @@ const SCROLL_ANCHOR_SX: SxProps<Theme> = {
 };
 
 /* =====================================================================
+ * Fallback styles
+ * ===================================================================== */
+
+const FALLBACK_CARD_SX: SxProps<Theme> = {
+  minHeight: 300,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  textAlign: 'center',
+  p: { xs: 3, md: 5 },
+  bgcolor: palette.white,
+  border: `1px solid ${palette.line}`,
+  borderLeft: `4px solid ${palette.orange}`,
+  borderRadius: '16px',
+  boxShadow: shadows.base,
+  gap: 2,
+};
+
+const FALLBACK_ICON_SX: SxProps<Theme> = {
+  width: 68,
+  height: 68,
+  display: 'grid',
+  placeItems: 'center',
+  borderRadius: '50%',
+  bgcolor: palette.mist,
+  color: palette.navy,
+  mb: 1,
+};
+
+const FALLBACK_TITLE_SX: SxProps<Theme> = {
+  fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)',
+  fontWeight: 800,
+  color: palette.navy,
+};
+
+const FALLBACK_DESCRIPTION_SX: SxProps<Theme> = {
+  color: palette.muted,
+  fontSize: '1rem',
+  lineHeight: 1.7,
+  maxWidth: 480,
+};
+
+const FALLBACK_LABEL_SX: SxProps<Theme> = {
+  color: palette.orange,
+  fontSize: '0.75rem',
+  fontWeight: 800,
+  letterSpacing: '0.12em',
+  textTransform: 'uppercase',
+};
+
+const LOADING_CARD_SX: SxProps<Theme> = {
+  minHeight: 190,
+  borderRadius: '16px',
+  bgcolor: palette.white,
+  border: `1px solid ${palette.line}`,
+  p: 3,
+};
+
+/* =====================================================================
  * Component
  * ===================================================================== */
 
 export const WhatDoYouNeedSection = () => {
-  const { data } = useGetWhatDoYouNeedQuery();
+  const {
+    data,
+    isLoading,
+    isError,
+    refetch,
+  } = useGetWhatDoYouNeedQuery();
 
-  const faqsData = useMemo(() => {
-    if (!data) return null;
-    return data as unknown as {
-      title: string;
-      subtitle: string;
-      topics: (TopicItem & { iconKey: string })[];
-    };
-  }, [data]);
+  const [activeTopicId, setActiveTopicId] = useState<string>(
+    'getting-to-know-us',
+  );
 
-  const [activeTopicId, setActiveTopicId] = useState<string>('getting-to-know-us');
   const [openAccordions, setOpenAccordions] = useState<number[]>([0]);
 
   const accordionRef = useRef<HTMLDivElement>(null);
 
-  if (!faqsData || faqsData.topics.length === 0) return null;
+  /* -------------------------------------------------------------------
+   * API data
+   * ------------------------------------------------------------------- */
 
-  const activeTopic = faqsData.topics.find((t) => t.id === activeTopicId) || faqsData.topics[0];
+  const topics = data?.topics ?? [];
 
-  const toggleAccordion = (index: number) => {
-    setOpenAccordions((prev) =>
-      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index],
+  const getTopic = (topicId: string) =>
+    topics.find((topic) => topic.id === topicId);
+
+  const firstAvailableTopic = TOPIC_IDS
+    .map((topicId) => getTopic(topicId))
+    .find((topic) => topic !== undefined);
+
+  /* -------------------------------------------------------------------
+   * Loading fallback
+   * ------------------------------------------------------------------- */
+
+  if (isLoading) {
+    return (
+      <>
+        <Section>
+          <SectionWrap>
+            <Box sx={HEADER_WRAP_SX}>
+              <Skeleton
+                variant="text"
+                sx={{ width: { xs: '80%', md: '50%' }, height: 55 }}
+              />
+              <Skeleton
+                variant="text"
+                sx={{ width: { xs: '95%', md: '65%' }, height: 30 }}
+              />
+            </Box>
+
+            <Box sx={GRID_SX}>
+              {Array.from({ length: 8 }).map((_, index) => (
+                <Box key={index} sx={LOADING_CARD_SX}>
+                  <Skeleton variant="rounded" width={44} height={44} />
+                  <Skeleton variant="text" width="85%" height={28} />
+                  <Skeleton variant="text" width="100%" height={22} />
+                  <Skeleton variant="rounded" width={100} height={24} />
+                </Box>
+              ))}
+            </Box>
+          </SectionWrap>
+        </Section>
+
+        <Section>
+          <SectionWrap>
+            <Box sx={{ mb: 4 }}>
+              <Skeleton variant="text" width="45%" height={42} />
+              <Skeleton variant="text" width="65%" height={26} />
+            </Box>
+
+            <Box sx={LIST_WRAP_SX}>
+              {Array.from({ length: 3 }).map((_, index) => (
+                <Skeleton
+                  key={index}
+                  variant="rounded"
+                  height={76}
+                  sx={{ borderRadius: '12px' }}
+                />
+              ))}
+            </Box>
+          </SectionWrap>
+        </Section>
+      </>
     );
-  };
+  }
 
-  const expandAll = () => {
-    setOpenAccordions(activeTopic.questions.map((_, i) => i));
-  };
+  /* -------------------------------------------------------------------
+   * Error fallback
+   * ------------------------------------------------------------------- */
 
-  const collapseAll = () => {
-    setOpenAccordions([]);
-  };
+  if (!isLoading && isError) {
+    return (
+      <>
+        <Section>
+          <SectionWrap>
+            <Box sx={FALLBACK_CARD_SX}>
+              <Box sx={FALLBACK_ICON_SX}>
+                <Refresh sx={{ fontSize: 34 }} />
+              </Box>
+
+              <Typography sx={FALLBACK_LABEL_SX}>FAQs</Typography>
+
+              <Typography component="h2" sx={FALLBACK_TITLE_SX}>
+                Unable to load FAQs
+              </Typography>
+
+              <Typography sx={FALLBACK_DESCRIPTION_SX}>
+                We couldn't retrieve the frequently asked questions right now.
+                Please try again.
+              </Typography>
+
+              <AppButton
+                color="outline"
+                size="small"
+                startIcon={<Refresh />}
+                onClick={() => refetch()}
+              >
+                Try again
+              </AppButton>
+            </Box>
+          </SectionWrap>
+        </Section>
+      </>
+    );
+  }
+
+  /* -------------------------------------------------------------------
+   * Empty fallback
+   * ------------------------------------------------------------------- */
+
+  if (!data || !firstAvailableTopic) {
+    return (
+      <>
+        <Section>
+          <SectionWrap>
+            <Box sx={FALLBACK_CARD_SX}>
+              <Box sx={FALLBACK_ICON_SX}>
+                <Business sx={{ fontSize: 34 }} />
+              </Box>
+
+              <Typography sx={FALLBACK_LABEL_SX}>FAQs</Typography>
+
+              <Typography component="h2" sx={FALLBACK_TITLE_SX}>
+                FAQs are coming soon
+              </Typography>
+
+              <Typography sx={FALLBACK_DESCRIPTION_SX}>
+                We're preparing answers to help you learn more about our
+                services. Please check back soon.
+              </Typography>
+            </Box>
+          </SectionWrap>
+        </Section>
+      </>
+    );
+  }
+
+  /* -------------------------------------------------------------------
+   * Active topic
+   * ------------------------------------------------------------------- */
+
+  const activeTopic = getTopic(activeTopicId) ?? firstAvailableTopic;
+
+  /* -------------------------------------------------------------------
+   * Scroll helper
+   * ------------------------------------------------------------------- */
 
   const scrollToAccordion = () => {
     setTimeout(() => {
@@ -275,74 +495,167 @@ export const WhatDoYouNeedSection = () => {
     }, 150);
   };
 
-  const handleNextTopic = () => {
-    const currentIndex = faqsData.topics.findIndex((t) => t.id === activeTopicId);
-    const nextIndex = (currentIndex + 1) % faqsData.topics.length;
-    setActiveTopicId(faqsData.topics[nextIndex].id);
-    setOpenAccordions([0]);
-
-    scrollToAccordion();
-  };
+  /* -------------------------------------------------------------------
+   * Topic selection
+   * ------------------------------------------------------------------- */
 
   const handleTopicClick = (topicId: string) => {
     setActiveTopicId(topicId);
     setOpenAccordions([0]);
-
     scrollToAccordion();
   };
 
+  /* -------------------------------------------------------------------
+   * Accordion actions
+   * ------------------------------------------------------------------- */
+
+  const toggleAccordion = (index: number) => {
+    setOpenAccordions((prev) =>
+      prev.includes(index)
+        ? prev.filter((i) => i !== index)
+        : [...prev, index],
+    );
+  };
+
+  const expandAll = () => {
+    setOpenAccordions(
+      activeTopic.questions.map((_, index) => index),
+    );
+  };
+
+  const collapseAll = () => {
+    setOpenAccordions([]);
+  };
+
+  /* -------------------------------------------------------------------
+   * Next topic
+   * ------------------------------------------------------------------- */
+
+  const availableTopicIds = TOPIC_IDS.filter((topicId) =>
+    getTopic(topicId),
+  );
+
+  const currentIndex = availableTopicIds.indexOf(activeTopic.id);
+
+  const nextTopicId =
+    availableTopicIds[
+      (currentIndex + 1) % availableTopicIds.length
+    ];
+
+  const nextTopic = getTopic(nextTopicId);
+
+  const handleNextTopic = () => {
+    if (!nextTopic) return;
+
+    setActiveTopicId(nextTopic.id);
+    setOpenAccordions([0]);
+    scrollToAccordion();
+  };
+
+  /* -------------------------------------------------------------------
+   * Topic card renderer
+   *
+   * Only the eight fixed topic IDs are rendered.
+   * New API topic records will not create additional cards.
+   * ------------------------------------------------------------------- */
+
+  const renderTopicCard = (topicId: string) => {
+    const topic = getTopic(topicId);
+
+    if (!topic) return null;
+
+    const isActive = activeTopic.id === topic.id;
+
+    return (
+      <Box
+        key={topic.id}
+        onClick={() => handleTopicClick(topic.id)}
+        sx={cardSx(isActive)}
+      >
+        <Box sx={ICON_BOX_SX(isActive)}>
+          <DynamicIcon
+            iconKey={topic.iconKey}
+            sx={{ fontSize: 24 }}
+          />
+        </Box>
+
+        <Typography component="h3" sx={TITLE_CARD_SX(isActive)}>
+          {topic.title}
+        </Typography>
+
+        <Typography sx={DESC_CARD_SX(isActive)}>
+          {topic.desc}
+        </Typography>
+
+        <Box sx={COUNT_BADGE_SX(isActive)}>
+          {topic.questions.length} questions
+        </Box>
+      </Box>
+    );
+  };
+
+  /* -------------------------------------------------------------------
+   * Main content
+   * ------------------------------------------------------------------- */
+
   return (
     <>
-      <Section skipAlternate={false}>
+      {/* FAQ topic cards section */}
+      <Section>
         <SectionWrap>
           <Box sx={HEADER_WRAP_SX}>
             <Typography component="h2" sx={TITLE_SX}>
-              {faqsData.title}
+              {data.title}
             </Typography>
-            <Typography sx={SUBTITLE_SX}>{faqsData.subtitle}</Typography>
+
+            <Typography sx={SUBTITLE_SX}>
+              {data.subtitle}
+            </Typography>
           </Box>
 
           <Box sx={GRID_SX}>
-            {faqsData.topics.map((topic) => {
-              const isActive = activeTopicId === topic.id;
-
-              return (
-                <Box
-                  key={topic.id}
-                  onClick={() => handleTopicClick(topic.id)}
-                  sx={cardSx(isActive)}
-                >
-                  <Box sx={ICON_BOX_SX(isActive)}>
-                    <DynamicIcon iconKey={topic.iconKey} sx={{ fontSize: 24 }} />
-                  </Box>
-                  <Typography component="h3" sx={TITLE_CARD_SX(isActive)}>
-                    {topic.title}
-                  </Typography>
-                  <Typography sx={DESC_CARD_SX(isActive)}>{topic.desc}</Typography>
-                  <Box sx={COUNT_BADGE_SX(isActive)}>{topic.questions.length} questions</Box>
-                </Box>
-              );
-            })}
+            {renderTopicCard('getting-to-know-us')}
+            {renderTopicCard('warehousing')}
+            {renderTopicCard('pick-pack')}
+            {renderTopicCard('delivery')}
+            {renderTopicCard('containers')}
+            {renderTopicCard('systems')}
+            {renderTopicCard('quotes')}
+            {renderTopicCard('getting-started')}
           </Box>
         </SectionWrap>
       </Section>
 
-      <Box ref={accordionRef} sx={SCROLL_ANCHOR_SX}>
-        <Section skipAlternate={false} sx={{ pt: 0 }}>
-          <SectionWrap>
+      {/* FAQ accordion section - direct sibling of the topic section */}
+      <Section>
+        <SectionWrap>
+          <Box ref={accordionRef} sx={SCROLL_ANCHOR_SX}>
             <Box sx={ACC_HEADER_ROW_SX}>
               <Box>
                 <Typography component="h3" sx={ACC_TITLE_SX}>
                   {activeTopic.title}
                 </Typography>
-                <Typography sx={ACC_SUBTITLE_SX}>{activeTopic.desc}</Typography>
+
+                <Typography sx={ACC_SUBTITLE_SX}>
+                  {activeTopic.desc}
+                </Typography>
               </Box>
 
               <Box sx={ACTIONS_SX}>
-                <AppButton color="outline" size="small" startIcon={<Add />} onClick={expandAll}>
+                <AppButton
+                  color="outline"
+                  size="small"
+                  startIcon={<Add />}
+                  onClick={expandAll}
+                >
                   Expand all
                 </AppButton>
-                <AppButton color="outline" size="small" onClick={collapseAll}>
+
+                <AppButton
+                  color="outline"
+                  size="small"
+                  onClick={collapseAll}
+                >
                   Collapse all
                 </AppButton>
               </Box>
@@ -353,35 +666,54 @@ export const WhatDoYouNeedSection = () => {
                 const isOpen = openAccordions.includes(index);
 
                 return (
-                  <Box key={index} sx={accItemSx(isOpen)}>
-                    <Box onClick={() => toggleAccordion(index)} sx={ACC_HEADER_SX}>
-                      <Typography sx={ACC_Q_SX}>{q.question}</Typography>
+                  <Box
+                    key={`${activeTopic.id}-${index}`}
+                    sx={accItemSx(isOpen)}
+                  >
+                    <Box
+                      onClick={() => toggleAccordion(index)}
+                      sx={ACC_HEADER_SX}
+                    >
+                      <Typography sx={ACC_Q_SX}>
+                        {q.question}
+                      </Typography>
+
                       <Box sx={iconBtnSx(isOpen)}>
-                        {isOpen ? <Close fontSize="small" /> : <Add fontSize="small" />}
+                        {isOpen ? (
+                          <Close fontSize="small" />
+                        ) : (
+                          <Add fontSize="small" />
+                        )}
                       </Box>
                     </Box>
 
-                    {isOpen && <Box sx={ACC_BODY_SX}>{q.answer}</Box>}
+                    {isOpen && (
+                      <Box sx={ACC_BODY_SX}>
+                        {q.answer}
+                      </Box>
+                    )}
                   </Box>
                 );
               })}
             </Box>
 
-            <Box sx={NEXT_TOPIC_WRAP_SX}>
-              <Box onClick={handleNextTopic} sx={NEXT_TOPIC_LINK_SX}>
-                Next topic:{' '}
-                {
-                  faqsData.topics[
-                    (faqsData.topics.findIndex((t) => t.id === activeTopicId) + 1) %
-                      faqsData.topics.length
-                  ].title
-                }
-                <ArrowForward sx={{ fontSize: 18, color: palette.orange }} />
+            {nextTopic && (
+              <Box sx={NEXT_TOPIC_WRAP_SX}>
+                <Box
+                  onClick={handleNextTopic}
+                  sx={NEXT_TOPIC_LINK_SX}
+                >
+                  Next topic: {nextTopic.title}
+
+                  <ArrowForward
+                    sx={{ fontSize: 18, color: palette.orange }}
+                  />
+                </Box>
               </Box>
-            </Box>
-          </SectionWrap>
-        </Section>
-      </Box>
+            )}
+          </Box>
+        </SectionWrap>
+      </Section>
     </>
   );
 };

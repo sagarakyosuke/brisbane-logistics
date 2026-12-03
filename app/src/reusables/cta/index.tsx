@@ -67,7 +67,7 @@ const getCtaContent = (
       title: "Let's find the right solution for your business.",
       subtitle: 'Talk to our team about your warehousing, logistics and delivery requirements.',
     };
-  if (pathname.includes('/faqs'))
+  if (pathname.includes('/news-and-blogs/guides'))
     return {
       title: 'Still have a question?',
       subtitle: 'Talk to our Brisbane team about your storage, fulfilment or delivery needs.',

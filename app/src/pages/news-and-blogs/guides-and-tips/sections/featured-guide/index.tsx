@@ -50,7 +50,13 @@ const ICONS: Record<string, ElementType> = {
 
 const getIcon = (key: string) => ICONS[key] || MenuBook;
 
-const DynamicIcon = ({ iconKey, sx }: { iconKey: string; sx?: SxProps<Theme> }) => {
+const DynamicIcon = ({
+  iconKey,
+  sx,
+}: {
+  iconKey: string;
+  sx?: SxProps<Theme>;
+}) => {
   return createElement(getIcon(iconKey), { sx });
 };
 
@@ -167,6 +173,49 @@ const CHECK_TEXT_SX: SxProps<Theme> = {
   fontWeight: 600,
   color: palette.navy,
   lineHeight: 1.5,
+};
+
+/* ── Empty Fallback Styles ───────────────────────────────────────── */
+
+const FALLBACK_CARD_SX: SxProps<Theme> = {
+  minHeight: 320,
+  width: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  textAlign: 'center',
+  bgcolor: palette.white,
+  border: `1px solid ${palette.line}`,
+  borderLeft: `4px solid ${palette.orange}`,
+  borderRadius: '16px',
+  p: { xs: 4, md: 6 },
+  boxShadow: '0 20px 40px -20px rgba(18,26,87,0.08)',
+};
+
+const FALLBACK_ICON_SX: SxProps<Theme> = {
+  width: 68,
+  height: 68,
+  borderRadius: '50%',
+  bgcolor: palette.mist,
+  color: palette.navy,
+  display: 'grid',
+  placeItems: 'center',
+  mb: 1,
+};
+
+const FALLBACK_TITLE_SX: SxProps<Theme> = {
+  fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)',
+  fontWeight: 800,
+  color: palette.navy,
+  mb: 1,
+};
+
+const FALLBACK_DESCRIPTION_SX: SxProps<Theme> = {
+  color: palette.muted,
+  fontSize: '1rem',
+  lineHeight: 1.7,
+  maxWidth: 480,
 };
 
 /* ── Modal Styles ─────────────────────────────────────────────────── */
@@ -291,13 +340,14 @@ export const FeaturedGuideSection = () => {
 
   const guideData = useMemo(() => {
     if (!data?.guide) return null;
+
     return data.guide as unknown as FeaturedGuideData & {
       iconKey: string;
       modal: { services: ApiQuoteServiceOption[] };
     };
   }, [data?.guide]);
 
-  const [checkedItems, setCheckedItems] = useState<boolean[]>([]);
+  const [checkedItems, setCheckedItems] = useState<number[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalStep, setModalStep] = useState(0);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
@@ -307,25 +357,46 @@ export const FeaturedGuideSection = () => {
   const [startTime, setStartTime] = useState('As soon as possible');
   const [notes, setNotes] = useState('');
 
-  useMemo(() => {
-    if (guideData?.checklist) {
-      setCheckedItems(new Array(guideData.checklist.length).fill(false));
-    }
-  }, [guideData?.checklist]);
+  /*
+   * Empty / null database response.
+   *
+   * Keep the Featured Guide section in the page, but do not render
+   * the guide layout or modal when there is no guide data.
+   */
+  if (!guideData) {
+    return (
+      <Section tone="default" skipAlternate>
+        <SectionWrap>
+          <Box sx={FALLBACK_CARD_SX}>
+            <Box sx={FALLBACK_ICON_SX}>
+              <MenuBook sx={{ fontSize: 34 }} />
+            </Box>
 
-  if (!guideData) return null;
+            <Typography component="h2" sx={FALLBACK_TITLE_SX}>
+              Featured guide coming soon
+            </Typography>
+
+            <Typography sx={FALLBACK_DESCRIPTION_SX}>
+              We’re preparing helpful guides and tips to support your warehousing
+              and logistics decisions. Please check back soon.
+            </Typography>
+          </Box>
+        </SectionWrap>
+      </Section>
+    );
+  }
 
   const { modal } = guideData;
 
   const total = guideData.checklist.length;
-  const readyCount = checkedItems.filter(Boolean).length;
+  const readyCount = checkedItems.length;
 
   const toggleCheck = (index: number) => {
-    setCheckedItems((prev) => {
-      const next = [...prev];
-      next[index] = !next[index];
-      return next;
-    });
+    setCheckedItems((prev) =>
+      prev.includes(index)
+        ? prev.filter((item) => item !== index)
+        : [...prev, index],
+    );
   };
 
   const toggleService = (id: string) => {
@@ -356,11 +427,15 @@ export const FeaturedGuideSection = () => {
       <Typography component="h2" sx={MODAL_TITLE_SX}>
         {modal.title}
       </Typography>
-      <Typography sx={MODAL_SUBTITLE_SX}>{modal.subtitle}</Typography>
+
+      <Typography sx={MODAL_SUBTITLE_SX}>
+        {modal.subtitle}
+      </Typography>
 
       <Box sx={SERVICES_GRID_SX}>
         {modal.services.map((service: ApiQuoteServiceOption) => {
           const isSelected = selectedServices.includes(service.id);
+
           return (
             <Box
               key={service.id}
@@ -387,6 +462,7 @@ export const FeaturedGuideSection = () => {
       <Box sx={{ mt: 4 }}>
         <Box sx={FIELD_SX}>
           <Typography sx={LABEL_SX}>Business type</Typography>
+
           <TextField
             select
             fullWidth
@@ -395,18 +471,31 @@ export const FeaturedGuideSection = () => {
             onChange={(e) => setBusinessType(e.target.value)}
             sx={INPUT_SX}
           >
-            <MenuItem value="Online store or dropshipper">Online store or dropshipper</MenuItem>
-            <MenuItem value="Importer or wholesaler">Importer or wholesaler</MenuItem>
+            <MenuItem value="Online store or dropshipper">
+              Online store or dropshipper
+            </MenuItem>
+            <MenuItem value="Importer or wholesaler">
+              Importer or wholesaler
+            </MenuItem>
             <MenuItem value="Retailer">Retailer</MenuItem>
             <MenuItem value="Manufacturer">Manufacturer</MenuItem>
-            <MenuItem value="Small business or sole trader">Small business or sole trader</MenuItem>
+            <MenuItem value="Small business or sole trader">
+              Small business or sole trader
+            </MenuItem>
             <MenuItem value="Other">Other</MenuItem>
           </TextField>
         </Box>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+            gap: 2,
+          }}
+        >
           <Box sx={FIELD_SX}>
             <Typography sx={LABEL_SX}>Approximate stock</Typography>
+
             <TextField
               select
               fullWidth
@@ -415,16 +504,25 @@ export const FeaturedGuideSection = () => {
               onChange={(e) => setStockSize(e.target.value)}
               sx={INPUT_SX}
             >
-              <MenuItem value="Under 10 pallets">Under 10 pallets</MenuItem>
-              <MenuItem value="10 to 50 pallets">10 to 50 pallets</MenuItem>
-              <MenuItem value="50 to 200 pallets">50 to 200 pallets</MenuItem>
+              <MenuItem value="Under 10 pallets">
+                Under 10 pallets
+              </MenuItem>
+              <MenuItem value="10 to 50 pallets">
+                10 to 50 pallets
+              </MenuItem>
+              <MenuItem value="50 to 200 pallets">
+                50 to 200 pallets
+              </MenuItem>
               <MenuItem value="200+ pallets">200+ pallets</MenuItem>
               <MenuItem value="Not sure">Not sure</MenuItem>
             </TextField>
           </Box>
 
           <Box sx={FIELD_SX}>
-            <Typography sx={LABEL_SX}>When do you need to start?</Typography>
+            <Typography sx={LABEL_SX}>
+              When do you need to start?
+            </Typography>
+
             <TextField
               select
               fullWidth
@@ -433,16 +531,27 @@ export const FeaturedGuideSection = () => {
               onChange={(e) => setStartTime(e.target.value)}
               sx={INPUT_SX}
             >
-              <MenuItem value="As soon as possible">As soon as possible</MenuItem>
-              <MenuItem value="Within 1 to 3 months">Within 1 to 3 months</MenuItem>
-              <MenuItem value="3 months or later">3 months or later</MenuItem>
-              <MenuItem value="Just exploring">Just exploring</MenuItem>
+              <MenuItem value="As soon as possible">
+                As soon as possible
+              </MenuItem>
+              <MenuItem value="Within 1 to 3 months">
+                Within 1 to 3 months
+              </MenuItem>
+              <MenuItem value="3 months or later">
+                3 months or later
+              </MenuItem>
+              <MenuItem value="Just exploring">
+                Just exploring
+              </MenuItem>
             </TextField>
           </Box>
         </Box>
 
         <Box sx={FIELD_SX}>
-          <Typography sx={LABEL_SX}>Anything else we should know?</Typography>
+          <Typography sx={LABEL_SX}>
+            Anything else we should know?
+          </Typography>
+
           <TextField
             multiline
             rows={3}
@@ -465,25 +574,49 @@ export const FeaturedGuideSection = () => {
       </Typography>
 
       <Box sx={{ mt: 4 }}>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+            gap: 2,
+          }}
+        >
           <Box sx={FIELD_SX}>
             <Typography sx={LABEL_SX}>Your name</Typography>
             <TextField fullWidth size="small" sx={INPUT_SX} />
           </Box>
+
           <Box sx={FIELD_SX}>
             <Typography sx={LABEL_SX}>Company</Typography>
             <TextField fullWidth size="small" sx={INPUT_SX} />
           </Box>
         </Box>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+            gap: 2,
+          }}
+        >
           <Box sx={FIELD_SX}>
             <Typography sx={LABEL_SX}>Email</Typography>
-            <TextField fullWidth size="small" type="email" sx={INPUT_SX} />
+            <TextField
+              fullWidth
+              size="small"
+              type="email"
+              sx={INPUT_SX}
+            />
           </Box>
+
           <Box sx={FIELD_SX}>
             <Typography sx={LABEL_SX}>Phone</Typography>
-            <TextField fullWidth size="small" type="tel" sx={INPUT_SX} />
+            <TextField
+              fullWidth
+              size="small"
+              type="tel"
+              sx={INPUT_SX}
+            />
           </Box>
         </Box>
       </Box>
@@ -495,14 +628,28 @@ export const FeaturedGuideSection = () => {
       <Box sx={DONE_ICON_SX}>
         <Check fontSize="large" />
       </Box>
+
       <Typography component="h2" sx={MODAL_TITLE_SX}>
         Thanks, your enquiry is ready.
       </Typography>
-      <Typography sx={{ color: palette.muted, maxWidth: '44ch', mb: 3 }}>
-        On the live website this goes straight to sales@brisbanelogistics.com.au and our team will
-        be in touch. This prototype doesn't send anything.
+
+      <Typography
+        sx={{
+          color: palette.muted,
+          maxWidth: '44ch',
+          mb: 3,
+        }}
+      >
+        On the live website this goes straight to
+        sales@brisbanelogistics.com.au and our team will be in touch. This
+        prototype doesn't send anything.
       </Typography>
-      <AppButton color="primary" size="large" onClick={resetModal}>
+
+      <AppButton
+        color="primary"
+        size="large"
+        onClick={resetModal}
+      >
         Back to the website
       </AppButton>
     </Box>
@@ -516,24 +663,39 @@ export const FeaturedGuideSection = () => {
             {/* Left Column */}
             <Box sx={LEFT_COLUMN_SX}>
               <Box sx={ICON_BOX_SX}>
-                <DynamicIcon iconKey={guideData.iconKey} sx={{ fontSize: 'large' }} />
+                <DynamicIcon
+                  iconKey={guideData.iconKey}
+                  sx={{ fontSize: 'large' }}
+                />
               </Box>
 
-              <SectionEyebrow>{guideData.eyebrow}</SectionEyebrow>
+              <SectionEyebrow>
+                {guideData.eyebrow}
+              </SectionEyebrow>
 
-              <Typography component="h2" sx={{ ...TITLE_SX, mt: 2 }}>
+              <Typography
+                component="h2"
+                sx={{ ...TITLE_SX, mt: 2 }}
+              >
                 {guideData.title}
               </Typography>
 
-              <Typography sx={DESC_SX}>{guideData.desc}</Typography>
+              <Typography sx={DESC_SX}>
+                {guideData.desc}
+              </Typography>
 
               <Typography sx={PROGRESS_TEXT_SX}>
                 {readyCount} of {total} ready
               </Typography>
 
               <Box sx={METER_WRAP_SX}>
-                {checkedItems.map((isChecked, i) => (
-                  <Box key={i} sx={meterBarSx(isChecked)} />
+                {guideData.checklist.map((_, index) => (
+                  <Box
+                    key={index}
+                    sx={meterBarSx(
+                      checkedItems.includes(index),
+                    )}
+                  />
                 ))}
               </Box>
             </Box>
@@ -541,12 +703,17 @@ export const FeaturedGuideSection = () => {
             {/* Right Column */}
             <Box sx={CHECKLIST_SX}>
               {guideData.checklist.map((question, index) => {
-                const isChecked = checkedItems[index];
+                const isChecked = checkedItems.includes(index);
+
                 return (
                   <Box
                     key={index}
                     onClick={() => toggleCheck(index)}
-                    sx={isChecked ? CHECK_ITEM_ACTIVE_SX : CHECK_ITEM_SX}
+                    sx={
+                      isChecked
+                        ? CHECK_ITEM_ACTIVE_SX
+                        : CHECK_ITEM_SX
+                    }
                   >
                     <Checkbox
                       checked={isChecked}
@@ -554,7 +721,10 @@ export const FeaturedGuideSection = () => {
                       sx={CHECKBOX_SX}
                       disableRipple
                     />
-                    <Typography sx={CHECK_TEXT_SX}>{question}</Typography>
+
+                    <Typography sx={CHECK_TEXT_SX}>
+                      {question}
+                    </Typography>
                   </Box>
                 );
               })}
@@ -575,9 +745,18 @@ export const FeaturedGuideSection = () => {
       </Section>
 
       {/* Integrated Multi-Step Modal */}
-      <Modal open={isModalOpen} onClose={resetModal} size="md" hideHeader paperSx={MODAL_PAPER_SX}>
+      <Modal
+        open={isModalOpen}
+        onClose={resetModal}
+        size="md"
+        hideHeader
+        paperSx={MODAL_PAPER_SX}
+      >
         {modalStep < 3 && (
-          <IconButton onClick={resetModal} sx={CLOSE_BTN_SX}>
+          <IconButton
+            onClick={resetModal}
+            sx={CLOSE_BTN_SX}
+          >
             <Close fontSize="small" />
           </IconButton>
         )}
@@ -591,7 +770,11 @@ export const FeaturedGuideSection = () => {
           </Box>
         )}
 
-        {modalStep < 3 && <SectionEyebrow>Step {modalStep + 1} of 3</SectionEyebrow>}
+        {modalStep < 3 && (
+          <SectionEyebrow>
+            Step {modalStep + 1} of 3
+          </SectionEyebrow>
+        )}
 
         <Box sx={{ mt: 2 }}>
           {modalStep === 0 && renderStepOne()}
@@ -602,7 +785,13 @@ export const FeaturedGuideSection = () => {
 
         {/* Actions (Hidden on success step) */}
         {modalStep < 3 && (
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 4 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              mt: 4,
+            }}
+          >
             {modalStep > 0 ? (
               <AppButton
                 color="outline"
@@ -619,11 +808,18 @@ export const FeaturedGuideSection = () => {
             <AppButton
               color="primary"
               size="large"
-              endIcon={modalStep === 2 ? <Check /> : <ArrowForward />}
+              endIcon={
+                modalStep === 2 ? <Check /> : <ArrowForward />
+              }
               onClick={handleNext}
-              disabled={modalStep === 0 && selectedServices.length === 0}
+              disabled={
+                modalStep === 0 &&
+                selectedServices.length === 0
+              }
             >
-              {modalStep === 2 ? 'Request my quote' : 'Continue'}
+              {modalStep === 2
+                ? 'Request my quote'
+                : 'Continue'}
             </AppButton>
           </Box>
         )}
