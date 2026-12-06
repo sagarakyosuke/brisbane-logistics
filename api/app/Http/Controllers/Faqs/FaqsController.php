@@ -53,7 +53,7 @@ class FaqsController extends Controller
         $firstGuide = $guides->first();
 
         return response()->json([
-            'eyebrow' => $firstGuide?->section_eyebrow,
+            'eyebrow' => $firstGuide?->eyebrow,
             'title' => $firstGuide?->section_title,
             'guides' => UsefulGuideResource::collection($guides),
         ]);

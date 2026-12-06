@@ -12,6 +12,8 @@ class UsefulGuideSeeder extends Seeder
         $guides = [
             [
                 'key' => 'choosing-3pl',
+                'eyebrow' => 'Useful Guides',
+                'section_title' => 'Explore Our Logistics Guides',
                 'title' => 'Choosing a 3PL partner',
                 'desc' => 'Key considerations when comparing a 3PL for your business.',
                 'icon_key' => 'description',
@@ -19,6 +21,8 @@ class UsefulGuideSeeder extends Seeder
             ],
             [
                 'key' => 'cross-docking',
+                'eyebrow' => 'Useful Guides',
+                'section_title' => 'Explore Our Logistics Guides',
                 'title' => 'Cross docking vs warehousing',
                 'desc' => 'Understand the difference and when to use each.',
                 'icon_key' => 'inventory',
@@ -26,6 +30,8 @@ class UsefulGuideSeeder extends Seeder
             ],
             [
                 'key' => 'ecommerce',
+                'eyebrow' => 'Useful Guides',
+                'section_title' => 'Explore Our Logistics Guides',
                 'title' => 'E-commerce fulfilment',
                 'desc' => 'How we support online stores from storage to delivery.',
                 'icon_key' => 'shopping_cart',

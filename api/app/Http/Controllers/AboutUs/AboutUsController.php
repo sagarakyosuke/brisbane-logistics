@@ -33,10 +33,10 @@ class AboutUsController extends Controller
 {
     public function overview(): JsonResponse
     {
-        $overview = Overview::where('key', 'main')->first();
+        $overview = Overview::orderBy('id')->get();
 
         return response()->json([
-            'overview' => $overview ? new OverviewResource($overview) : null,
+            'overview' => OverviewResource::collection($overview),
         ]);
     }
 

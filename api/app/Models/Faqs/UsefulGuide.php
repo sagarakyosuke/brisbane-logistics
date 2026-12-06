@@ -8,9 +8,11 @@ class UsefulGuide extends Model
 {
     protected $fillable = [
         'key',
+        'eyebrow',
+        'section_title',
         'title',
         'desc',
         'icon_key',
-        'link',
+        'path',
     ];
 }

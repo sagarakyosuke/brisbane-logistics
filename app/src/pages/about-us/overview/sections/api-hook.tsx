@@ -12,7 +12,7 @@ export interface ApiOverview {
 }
 
 export interface OverviewResponse {
-  overview: ApiOverview | null;
+  overview: ApiOverview[];
 }
 
 export interface ApiWhatWeHandleItem {

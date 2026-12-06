@@ -1,10 +1,11 @@
+
 import { useState } from 'react';
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward, Image as ImageIcon } from '@mui/icons-material';
 import { Link } from 'react-router';
 import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
 import { palette, shadows } from '@/utilities/themes';
-import { useGetOverviewQuery } from '@/pages/about-us/overview/sections/api-hook';
+import { useGetOverviewQuery } from '@/utilities/hooks/api';
 
 /* =====================================================================
  * Static styles
@@ -105,7 +106,15 @@ const FALLBACK_ICON_SX: SxProps<Theme> = {
  * Sub-components
  * ===================================================================== */
 
-const SafeImage = ({ src, alt, sx }: { src?: string | null; alt: string; sx?: SxProps<Theme> }) => {
+const SafeImage = ({
+  src,
+  alt,
+  sx,
+}: {
+  src?: string | null;
+  alt: string;
+  sx?: SxProps<Theme>;
+}) => {
   const [hasError, setHasError] = useState(false);
 
   if (!src || hasError) {
@@ -127,7 +136,15 @@ const SafeImage = ({ src, alt, sx }: { src?: string | null; alt: string; sx?: Sx
     );
   }
 
-  return <Box component="img" src={src} alt={alt} onError={() => setHasError(true)} sx={sx} />;
+  return (
+    <Box
+      component="img"
+      src={src}
+      alt={alt}
+      onError={() => setHasError(true)}
+      sx={sx}
+    />
+  );
 };
 
 /* =====================================================================
@@ -137,36 +154,46 @@ const SafeImage = ({ src, alt, sx }: { src?: string | null; alt: string; sx?: Sx
 export const TailoredWarehousingSection = () => {
   const { data } = useGetOverviewQuery();
 
-  const overview = data?.overview;
+  const overviewSections = data?.overview ?? [];
 
-  if (!overview) return null;
+  if (overviewSections.length === 0) return null;
 
   return (
-    <Section skipAlternate={false}>
-      <SectionWrap>
-        <Box sx={GRID_SX}>
-          <Box sx={TEXT_COLUMN_SX}>
-            <SectionEyebrow>{overview.eyebrow}</SectionEyebrow>
+    <>
+      {overviewSections.map((overview) => (
+        <Section key={overview.id} skipAlternate={false}>
+          <SectionWrap>
+            <Box sx={GRID_SX}>
+              <Box sx={TEXT_COLUMN_SX}>
+                <SectionEyebrow>{overview.eyebrow}</SectionEyebrow>
 
-            <Typography component="h2" sx={TITLE_SX}>
-              {overview.title}
-            </Typography>
+                <Typography component="h2" sx={TITLE_SX}>
+                  {overview.title}
+                </Typography>
 
-            <Typography sx={DESCRIPTION_SX}>{overview.description}</Typography>
+                <Typography sx={DESCRIPTION_SX}>
+                  {overview.description}
+                </Typography>
 
-            <Box component={Link} to={overview.ctaPath} sx={LINK_SX}>
-              {overview.ctaLabel}
-              <ArrowForward className="arrow-icon" sx={ARROW_SX} />
+                <Box component={Link} to={overview.ctaPath} sx={LINK_SX}>
+                  {overview.ctaLabel}
+                  <ArrowForward className="arrow-icon" sx={ARROW_SX} />
+                </Box>
+              </Box>
+
+              <Box sx={IMAGE_COLUMN_SX}>
+                <Box sx={IMAGE_WRAPPER_SX}>
+                  <SafeImage
+                    src={overview.image}
+                    alt={overview.imageAlt}
+                    sx={IMAGE_SX}
+                  />
+                </Box>
+              </Box>
             </Box>
-          </Box>
-
-          <Box sx={IMAGE_COLUMN_SX}>
-            <Box sx={IMAGE_WRAPPER_SX}>
-              <SafeImage src={overview.image} alt={overview.imageAlt} sx={IMAGE_SX} />
-            </Box>
-          </Box>
-        </Box>
-      </SectionWrap>
-    </Section>
+          </SectionWrap>
+        </Section>
+      ))}
+    </>
   );
 };

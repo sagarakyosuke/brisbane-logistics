@@ -1,3 +1,4 @@
+
 import { Handshake, Groups, Image } from '@mui/icons-material';
 import type { ElementType } from 'react';
 
@@ -28,21 +29,21 @@ export const exploreData: ExploreData = {
       title: 'Our Story',
       desc: 'The people and the journey behind the business.',
       icon: Handshake,
-      path: '/about/our-story',
+      path: '/about-us/our-story',
     },
     {
       id: 'our-team',
       title: 'Our Team',
       desc: 'Meet the people supporting your logistics.',
       icon: Groups,
-      path: '/about/team',
+      path: '/about-us/team',
     },
     {
       id: 'gallery',
       title: 'Warehouse Gallery',
       desc: 'Take a look at our warehouse spaces.',
       icon: Image,
-      path: '/about/gallery',
+      path: '/about-us/gallery',
     },
   ],
 };

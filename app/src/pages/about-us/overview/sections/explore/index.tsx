@@ -1,5 +1,6 @@
+
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
-import { ArrowForward } from '@mui/icons-material';
+import { ArrowForward, Explore } from '@mui/icons-material';
 import { Link } from 'react-router';
 import { Section, SectionWrap } from '@/components/sections';
 import { palette } from '@/utilities/themes';
@@ -85,38 +86,109 @@ const ARROW_SX: SxProps<Theme> = {
 };
 
 /* =====================================================================
+ * Fallback styles
+ * ===================================================================== */
+
+const FALLBACK_CARD_SX: SxProps<Theme> = {
+  minHeight: 300,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  textAlign: 'center',
+  bgcolor: palette.white,
+  border: `1px solid ${palette.line}`,
+  borderLeft: `4px solid ${palette.orange}`,
+  borderRadius: '16px',
+  p: { xs: 4, md: 6 },
+};
+
+const FALLBACK_ICON_WRAP_SX: SxProps<Theme> = {
+  width: 64,
+  height: 64,
+  borderRadius: '50%',
+  bgcolor: palette.peach,
+  color: palette.orange,
+  display: 'grid',
+  placeItems: 'center',
+  mb: 2.5,
+};
+
+const FALLBACK_TITLE_SX: SxProps<Theme> = {
+  fontSize: '1.35rem',
+  fontWeight: 800,
+  color: palette.navy,
+  mb: 1,
+};
+
+const FALLBACK_DESC_SX: SxProps<Theme> = {
+  fontSize: '0.95rem',
+  color: palette.muted,
+  lineHeight: 1.6,
+  maxWidth: 440,
+};
+
+/* =====================================================================
+ * Empty State
+ * ===================================================================== */
+
+const EmptyState = () => (
+  <Box sx={FALLBACK_CARD_SX}>
+    <Box sx={FALLBACK_ICON_WRAP_SX}>
+      <Explore sx={{ fontSize: 32 }} />
+    </Box>
+
+    <Typography component="h3" sx={FALLBACK_TITLE_SX}>
+      More to explore, coming soon.
+    </Typography>
+
+    <Typography sx={FALLBACK_DESC_SX}>
+      We are preparing more information about Brisbane Logistics.
+      Check back soon to discover more about us.
+    </Typography>
+  </Box>
+);
+
+/* =====================================================================
  * Component
  * ===================================================================== */
 
 export const ExploreSection = () => {
+  const items = exploreData?.items ?? [];
+
   return (
-    // Uses the Section component's odd/even logic
     <Section skipAlternate={false}>
       <SectionWrap>
-        <Box sx={GRID_SX}>
-          {exploreData.items.map((item: ExploreItem) => {
-            const Icon = item.icon;
+        {items.length > 0 ? (
+          <Box sx={GRID_SX}>
+            {items.map((item: ExploreItem) => {
+              const Icon = item.icon;
 
-            return (
-              <Box key={item.id} component={Link} to={item.path} sx={CARD_SX}>
-                <Box className="icon-box" sx={ICON_BOX_SX}>
-                  <Icon fontSize="medium" />
+              return (
+                <Box key={item.id} component={Link} to={item.path} sx={CARD_SX}>
+                  <Box className="icon-box" sx={ICON_BOX_SX}>
+                    <Icon fontSize="medium" />
+                  </Box>
+
+                  <Typography component="h3" sx={CARD_TITLE_SX}>
+                    {item.title}
+                  </Typography>
+
+                  <Typography sx={CARD_DESC_SX}>
+                    {item.desc}
+                  </Typography>
+
+                  <Box sx={LINK_SX}>
+                    View
+                    <ArrowForward className="arrow-icon" sx={ARROW_SX} />
+                  </Box>
                 </Box>
-
-                <Typography component="h3" sx={CARD_TITLE_SX}>
-                  {item.title}
-                </Typography>
-
-                <Typography sx={CARD_DESC_SX}>{item.desc}</Typography>
-
-                <Box sx={LINK_SX}>
-                  View
-                  <ArrowForward className="arrow-icon" sx={ARROW_SX} />
-                </Box>
-              </Box>
-            );
-          })}
-        </Box>
+              );
+            })}
+          </Box>
+        ) : (
+          <EmptyState />
+        )}
       </SectionWrap>
     </Section>
   );
