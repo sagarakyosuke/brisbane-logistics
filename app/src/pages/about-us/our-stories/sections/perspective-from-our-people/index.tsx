@@ -1,5 +1,5 @@
-import { Box, Typography, type SxProps, type Theme } from '@mui/material';
-import { FormatQuote } from '@mui/icons-material';
+import { Box, Button, Skeleton, Typography, type SxProps, type Theme } from '@mui/material';
+import { FormatQuote, MessageOutlined, Refresh } from '@mui/icons-material';
 import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
 import { palette } from '@/utilities/themes';
 import { useGetOurPerspectiveQuery } from '@/utilities/hooks/api';
@@ -7,6 +7,8 @@ import { useGetOurPerspectiveQuery } from '@/utilities/hooks/api';
 /* =====================================================================
  * Static styles
  * ===================================================================== */
+
+/* ── Main Layout ──────────────────────────────────────────────────── */
 
 const LAYOUT_SX: SxProps<Theme> = {
   display: 'grid',
@@ -115,57 +117,221 @@ const AUTHOR_ROLE_SX: SxProps<Theme> = {
   color: palette.muted,
 };
 
+/* ── Fallback Card ────────────────────────────────────────────────── */
+
+const FALLBACK_CARD_SX: SxProps<Theme> = {
+  width: '100%',
+  maxWidth: 680,
+  mx: 'auto',
+  bgcolor: '#fff',
+  border: `1px solid ${palette.line}`,
+  borderLeft: `4px solid ${palette.orange}`,
+  borderRadius: '16px',
+  p: { xs: 4, md: 6 },
+  boxShadow: '0 20px 40px -20px rgba(18,26,87,0.08)',
+  minHeight: 300,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  textAlign: 'center',
+  gap: 2,
+};
+
+const FALLBACK_ICON_SX: SxProps<Theme> = {
+  width: 68,
+  height: 68,
+  borderRadius: '50%',
+  bgcolor: palette.mist,
+  color: palette.navy,
+  display: 'grid',
+  placeItems: 'center',
+  mb: 1,
+};
+
+const FALLBACK_TITLE_SX: SxProps<Theme> = {
+  fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)',
+  fontWeight: 800,
+  color: palette.navy,
+};
+
+const FALLBACK_DESCRIPTION_SX: SxProps<Theme> = {
+  color: palette.muted,
+  fontSize: '1rem',
+  lineHeight: 1.7,
+  maxWidth: 480,
+};
+
+const FALLBACK_LABEL_SX: SxProps<Theme> = {
+  color: palette.muted,
+  fontSize: '0.8rem',
+  fontWeight: 700,
+  letterSpacing: '0.08em',
+  textTransform: 'uppercase',
+};
+
+const RETRY_BUTTON_SX: SxProps<Theme> = {
+  mt: 1,
+  textTransform: 'none',
+  fontWeight: 700,
+};
+
+/* =====================================================================
+ * Loading State
+ * ===================================================================== */
+
+const PerspectiveLoading = () => (
+  <Box sx={LAYOUT_SX}>
+    {/* Image Skeleton */}
+    <Skeleton
+      variant="rounded"
+      animation="wave"
+      sx={{
+        width: '100%',
+        maxWidth: 420,
+        aspectRatio: '4 / 5',
+        borderRadius: '24px',
+        mx: { xs: 'auto', md: 0 },
+      }}
+    />
+
+    {/* Text Skeleton */}
+    <Box sx={{ width: '100%' }}>
+      <Skeleton variant="text" width={130} height={24} animation="wave" />
+
+      <Skeleton variant="text" width="85%" height={58} animation="wave" sx={{ mt: 2 }} />
+
+      <Skeleton variant="text" width="65%" height={58} animation="wave" />
+
+      <Skeleton variant="circular" width={48} height={48} animation="wave" sx={{ mt: 2, mb: 2 }} />
+
+      <Skeleton variant="text" width="100%" height={38} animation="wave" />
+
+      <Skeleton variant="text" width="90%" height={38} animation="wave" sx={{ mb: 3 }} />
+
+      <Skeleton variant="text" width={180} height={26} animation="wave" />
+      <Skeleton variant="text" width={140} height={24} animation="wave" />
+    </Box>
+  </Box>
+);
+
+/* =====================================================================
+ * Error State
+ * ===================================================================== */
+
+const PerspectiveError = ({ onRetry }: { onRetry: () => void }) => (
+  <Box sx={FALLBACK_CARD_SX}>
+    <Box sx={FALLBACK_ICON_SX}>
+      <Refresh sx={{ fontSize: 34 }} />
+    </Box>
+
+    <Typography component="h3" sx={FALLBACK_TITLE_SX}>
+      Unable to load our people&apos;s perspective.
+    </Typography>
+
+    <Typography sx={FALLBACK_DESCRIPTION_SX}>
+      We couldn&apos;t retrieve this content right now. Please try again in a moment.
+    </Typography>
+
+    <Button
+      variant="outlined"
+      color="primary"
+      startIcon={<Refresh />}
+      onClick={onRetry}
+      sx={RETRY_BUTTON_SX}
+    >
+      Try Again
+    </Button>
+  </Box>
+);
+
+/* =====================================================================
+ * Empty State
+ * ===================================================================== */
+
+const PerspectiveEmpty = () => (
+  <Box sx={FALLBACK_CARD_SX}>
+    <Box sx={FALLBACK_ICON_SX}>
+      <MessageOutlined sx={{ fontSize: 36 }} />
+    </Box>
+
+    <Typography component="h3" sx={FALLBACK_TITLE_SX}>
+      Our people&apos;s stories are coming soon.
+    </Typography>
+
+    <Typography sx={FALLBACK_DESCRIPTION_SX}>
+      We&apos;re preparing a perspective from our team to share the people and experiences behind
+      Brisbane Logistics.
+    </Typography>
+
+    <Typography sx={FALLBACK_LABEL_SX}>Perspective From Our People</Typography>
+  </Box>
+);
+
+/* =====================================================================
+ * Content
+ * ===================================================================== */
+
+const PerspectiveContent = ({
+  perspective,
+}: {
+  perspective: NonNullable<ReturnType<typeof useGetOurPerspectiveQuery>['data']>['perspective'];
+}) => (
+  <Box sx={LAYOUT_SX}>
+    {/* Left Column — Image or Placeholder */}
+    <Box sx={MEDIA_WRAP_SX}>
+      {perspective.image ? (
+        <Box component="img" src={perspective.image} alt={perspective.authorName} sx={IMAGE_SX} />
+      ) : (
+        <>
+          <Box sx={INITIALS_CIRCLE_SX}>{perspective.initials}</Box>
+          <Box sx={PHOTO_BADGE_SX}>Photo to be supplied</Box>
+        </>
+      )}
+    </Box>
+
+    {/* Right Column — Text */}
+    <Box sx={TEXT_COLUMN_SX}>
+      <SectionEyebrow>{perspective.eyebrow}</SectionEyebrow>
+
+      <Typography component="h2" sx={TITLE_SX}>
+        {perspective.title}
+      </Typography>
+
+      <FormatQuote sx={QUOTE_ICON_SX} />
+
+      <Typography sx={QUOTE_TEXT_SX}>{perspective.quote}</Typography>
+
+      <Typography sx={AUTHOR_NAME_SX}>{perspective.authorName}</Typography>
+
+      <Typography sx={AUTHOR_ROLE_SX}>{perspective.authorRole}</Typography>
+    </Box>
+  </Box>
+);
+
 /* =====================================================================
  * Component
  * ===================================================================== */
 
 export const PerspectiveFromOurPeopleSection = () => {
-  const { data } = useGetOurPerspectiveQuery();
+  const { data, isLoading, isError, refetch } = useGetOurPerspectiveQuery();
 
   const perspective = data?.perspective;
-
-  if (!perspective) {
-    return null;
-  }
 
   return (
     <Section skipAlternate={false}>
       <SectionWrap>
-        <Box sx={LAYOUT_SX}>
-          {/* Left Column — Image or Placeholder */}
-          <Box sx={MEDIA_WRAP_SX}>
-            {perspective.image ? (
-              <Box
-                component="img"
-                src={perspective.image}
-                alt={perspective.authorName}
-                sx={IMAGE_SX}
-              />
-            ) : (
-              <>
-                <Box sx={INITIALS_CIRCLE_SX}>{perspective.initials}</Box>
-                <Box sx={PHOTO_BADGE_SX}>Photo to be supplied</Box>
-              </>
-            )}
-          </Box>
+        {/* Loading State */}
+        {isLoading && <PerspectiveLoading />}
 
-          {/* Right Column — Text */}
-          <Box sx={TEXT_COLUMN_SX}>
-            <SectionEyebrow>{perspective.eyebrow}</SectionEyebrow>
+        {/* Error State */}
+        {!isLoading && isError && <PerspectiveError onRetry={() => refetch()} />}
 
-            <Typography component="h2" sx={TITLE_SX}>
-              {perspective.title}
-            </Typography>
+        {/* Empty State */}
+        {!isLoading && !isError && !perspective && <PerspectiveEmpty />}
 
-            <FormatQuote sx={QUOTE_ICON_SX} />
-
-            <Typography sx={QUOTE_TEXT_SX}>{perspective.quote}</Typography>
-
-            <Typography sx={AUTHOR_NAME_SX}>{perspective.authorName}</Typography>
-
-            <Typography sx={AUTHOR_ROLE_SX}>{perspective.authorRole}</Typography>
-          </Box>
-        </Box>
+        {/* Content */}
+        {!isLoading && !isError && perspective && <PerspectiveContent perspective={perspective} />}
       </SectionWrap>
     </Section>
   );

@@ -1,5 +1,15 @@
 import { apiSlice } from '@/utilities/hooks/api/slice';
 
+/* =====================================================================
+ * Types
+ * ===================================================================== */
+
+export interface ApiTeamIntro {
+  id: number;
+  eyebrow: string;
+  title: string;
+}
+
 export interface ApiTeamMember {
   id: string;
   name: string;
@@ -10,8 +20,7 @@ export interface ApiTeamMember {
 }
 
 export interface MeetOurTeamResponse {
-  eyebrow: string;
-  title: string;
+  intro: ApiTeamIntro | null;
   members: ApiTeamMember[];
 }
 
@@ -27,12 +36,17 @@ export interface SeeTheTeamResponse {
   videos: ApiTeamVideo[];
 }
 
+/* =====================================================================
+ * API
+ * ===================================================================== */
+
 export const aboutUsTeamsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getMeetOurTeam: builder.query<MeetOurTeamResponse, void>({
       query: () => '/about-us/meet-our-team',
       providesTags: ['AboutUs'],
     }),
+
     getSeeTheTeam: builder.query<SeeTheTeamResponse, void>({
       query: () => '/about-us/see-the-team',
       providesTags: ['AboutUs'],

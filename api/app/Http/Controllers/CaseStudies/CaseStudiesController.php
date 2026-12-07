@@ -21,15 +21,6 @@ use App\Models\CaseStudies\WhyClientValue;
 
 class CaseStudiesController extends Controller
 {
-    // public function latestCaseStudies(): JsonResponse
-    // {
-    //     $latest = CaseStudy::with('points')->where('status', 'published')->first();
-
-    //     return response()->json([
-    //         'latest' => $latest ? new CaseStudyResource($latest) : null,
-    //     ]);
-    // }
-
     public function latestCaseStudies(): JsonResponse
     {
         $latest = CaseStudy::with('points')
@@ -50,18 +41,6 @@ class CaseStudiesController extends Controller
             'previous' => PreviousCaseStudyResource::collection($previous),
         ]);
     }
-
-    // public function theResult(): JsonResponse
-    // {
-    //     $study = CaseStudy::with(['points', 'result'])
-    //         ->where('key', 'urgent-delivery')
-    //         ->where('status', 'published')
-    //         ->firstOrFail();
-
-    //     abort_if(!$study->result, 404, 'Case study result not found.');
-
-    //     return response()->json(new TheResultResource($study));
-    // }
     
     public function theResult(): JsonResponse
     {

@@ -1,4 +1,3 @@
-
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward, Explore } from '@mui/icons-material';
 import { Link } from 'react-router';
@@ -143,8 +142,8 @@ const EmptyState = () => (
     </Typography>
 
     <Typography sx={FALLBACK_DESC_SX}>
-      We are preparing more information about Brisbane Logistics.
-      Check back soon to discover more about us.
+      We are preparing more information about Brisbane Logistics. Check back soon to discover more
+      about us.
     </Typography>
   </Box>
 );
@@ -174,9 +173,7 @@ export const ExploreSection = () => {
                     {item.title}
                   </Typography>
 
-                  <Typography sx={CARD_DESC_SX}>
-                    {item.desc}
-                  </Typography>
+                  <Typography sx={CARD_DESC_SX}>{item.desc}</Typography>
 
                   <Box sx={LINK_SX}>
                     View

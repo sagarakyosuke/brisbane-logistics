@@ -1,4 +1,3 @@
-
 import { Handshake, Groups, Image } from '@mui/icons-material';
 import type { ElementType } from 'react';
 

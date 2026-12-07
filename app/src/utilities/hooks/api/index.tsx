@@ -63,6 +63,8 @@ export {
   useGetKeyMomentsQuery,
   useGetOurPerspectiveQuery,
   type OurBeginningsResponse,
+  type ApiOurBeginningIntro,
+  type ApiOurBeginningItem,
   type KeyMomentsResponse,
 } from '@/pages/about-us/our-stories/sections/api-hook';
 

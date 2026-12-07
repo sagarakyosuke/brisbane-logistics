@@ -1,12 +1,5 @@
-
 import { useState, useRef, createElement, type ElementType } from 'react';
-import {
-  Box,
-  Typography,
-  Skeleton,
-  type SxProps,
-  type Theme,
-} from '@mui/material';
+import { Box, Typography, Skeleton, type SxProps, type Theme } from '@mui/material';
 import {
   Add,
   Close,
@@ -57,13 +50,7 @@ const ICONS: Record<string, ElementType> = {
   headset: Headset,
 };
 
-const DynamicIcon = ({
-  iconKey,
-  sx,
-}: {
-  iconKey: string;
-  sx?: SxProps<Theme>;
-}) => {
+const DynamicIcon = ({ iconKey, sx }: { iconKey: string; sx?: SxProps<Theme> }) => {
   const Icon = ICONS[iconKey] || Business;
   return createElement(Icon, { sx });
 };
@@ -321,16 +308,9 @@ const LOADING_CARD_SX: SxProps<Theme> = {
  * ===================================================================== */
 
 export const WhatDoYouNeedSection = () => {
-  const {
-    data,
-    isLoading,
-    isError,
-    refetch,
-  } = useGetWhatDoYouNeedQuery();
+  const { data, isLoading, isError, refetch } = useGetWhatDoYouNeedQuery();
 
-  const [activeTopicId, setActiveTopicId] = useState<string>(
-    'getting-to-know-us',
-  );
+  const [activeTopicId, setActiveTopicId] = useState<string>('getting-to-know-us');
 
   const [openAccordions, setOpenAccordions] = useState<number[]>([0]);
 
@@ -342,12 +322,11 @@ export const WhatDoYouNeedSection = () => {
 
   const topics = data?.topics ?? [];
 
-  const getTopic = (topicId: string) =>
-    topics.find((topic) => topic.id === topicId);
+  const getTopic = (topicId: string) => topics.find((topic) => topic.id === topicId);
 
-  const firstAvailableTopic = TOPIC_IDS
-    .map((topicId) => getTopic(topicId))
-    .find((topic) => topic !== undefined);
+  const firstAvailableTopic = TOPIC_IDS.map((topicId) => getTopic(topicId)).find(
+    (topic) => topic !== undefined,
+  );
 
   /* -------------------------------------------------------------------
    * Loading fallback
@@ -359,14 +338,8 @@ export const WhatDoYouNeedSection = () => {
         <Section>
           <SectionWrap>
             <Box sx={HEADER_WRAP_SX}>
-              <Skeleton
-                variant="text"
-                sx={{ width: { xs: '80%', md: '50%' }, height: 55 }}
-              />
-              <Skeleton
-                variant="text"
-                sx={{ width: { xs: '95%', md: '65%' }, height: 30 }}
-              />
+              <Skeleton variant="text" sx={{ width: { xs: '80%', md: '50%' }, height: 55 }} />
+              <Skeleton variant="text" sx={{ width: { xs: '95%', md: '65%' }, height: 30 }} />
             </Box>
 
             <Box sx={GRID_SX}>
@@ -391,12 +364,7 @@ export const WhatDoYouNeedSection = () => {
 
             <Box sx={LIST_WRAP_SX}>
               {Array.from({ length: 3 }).map((_, index) => (
-                <Skeleton
-                  key={index}
-                  variant="rounded"
-                  height={76}
-                  sx={{ borderRadius: '12px' }}
-                />
+                <Skeleton key={index} variant="rounded" height={76} sx={{ borderRadius: '12px' }} />
               ))}
             </Box>
           </SectionWrap>
@@ -426,8 +394,7 @@ export const WhatDoYouNeedSection = () => {
               </Typography>
 
               <Typography sx={FALLBACK_DESCRIPTION_SX}>
-                We couldn't retrieve the frequently asked questions right now.
-                Please try again.
+                We couldn't retrieve the frequently asked questions right now. Please try again.
               </Typography>
 
               <AppButton
@@ -466,8 +433,8 @@ export const WhatDoYouNeedSection = () => {
               </Typography>
 
               <Typography sx={FALLBACK_DESCRIPTION_SX}>
-                We're preparing answers to help you learn more about our
-                services. Please check back soon.
+                We're preparing answers to help you learn more about our services. Please check back
+                soon.
               </Typography>
             </Box>
           </SectionWrap>
@@ -511,16 +478,12 @@ export const WhatDoYouNeedSection = () => {
 
   const toggleAccordion = (index: number) => {
     setOpenAccordions((prev) =>
-      prev.includes(index)
-        ? prev.filter((i) => i !== index)
-        : [...prev, index],
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index],
     );
   };
 
   const expandAll = () => {
-    setOpenAccordions(
-      activeTopic.questions.map((_, index) => index),
-    );
+    setOpenAccordions(activeTopic.questions.map((_, index) => index));
   };
 
   const collapseAll = () => {
@@ -531,16 +494,11 @@ export const WhatDoYouNeedSection = () => {
    * Next topic
    * ------------------------------------------------------------------- */
 
-  const availableTopicIds = TOPIC_IDS.filter((topicId) =>
-    getTopic(topicId),
-  );
+  const availableTopicIds = TOPIC_IDS.filter((topicId) => getTopic(topicId));
 
   const currentIndex = availableTopicIds.indexOf(activeTopic.id);
 
-  const nextTopicId =
-    availableTopicIds[
-      (currentIndex + 1) % availableTopicIds.length
-    ];
+  const nextTopicId = availableTopicIds[(currentIndex + 1) % availableTopicIds.length];
 
   const nextTopic = getTopic(nextTopicId);
 
@@ -567,29 +525,18 @@ export const WhatDoYouNeedSection = () => {
     const isActive = activeTopic.id === topic.id;
 
     return (
-      <Box
-        key={topic.id}
-        onClick={() => handleTopicClick(topic.id)}
-        sx={cardSx(isActive)}
-      >
+      <Box key={topic.id} onClick={() => handleTopicClick(topic.id)} sx={cardSx(isActive)}>
         <Box sx={ICON_BOX_SX(isActive)}>
-          <DynamicIcon
-            iconKey={topic.iconKey}
-            sx={{ fontSize: 24 }}
-          />
+          <DynamicIcon iconKey={topic.iconKey} sx={{ fontSize: 24 }} />
         </Box>
 
         <Typography component="h3" sx={TITLE_CARD_SX(isActive)}>
           {topic.title}
         </Typography>
 
-        <Typography sx={DESC_CARD_SX(isActive)}>
-          {topic.desc}
-        </Typography>
+        <Typography sx={DESC_CARD_SX(isActive)}>{topic.desc}</Typography>
 
-        <Box sx={COUNT_BADGE_SX(isActive)}>
-          {topic.questions.length} questions
-        </Box>
+        <Box sx={COUNT_BADGE_SX(isActive)}>{topic.questions.length} questions</Box>
       </Box>
     );
   };
@@ -608,9 +555,7 @@ export const WhatDoYouNeedSection = () => {
               {data.title}
             </Typography>
 
-            <Typography sx={SUBTITLE_SX}>
-              {data.subtitle}
-            </Typography>
+            <Typography sx={SUBTITLE_SX}>{data.subtitle}</Typography>
           </Box>
 
           <Box sx={GRID_SX}>
@@ -636,26 +581,15 @@ export const WhatDoYouNeedSection = () => {
                   {activeTopic.title}
                 </Typography>
 
-                <Typography sx={ACC_SUBTITLE_SX}>
-                  {activeTopic.desc}
-                </Typography>
+                <Typography sx={ACC_SUBTITLE_SX}>{activeTopic.desc}</Typography>
               </Box>
 
               <Box sx={ACTIONS_SX}>
-                <AppButton
-                  color="outline"
-                  size="small"
-                  startIcon={<Add />}
-                  onClick={expandAll}
-                >
+                <AppButton color="outline" size="small" startIcon={<Add />} onClick={expandAll}>
                   Expand all
                 </AppButton>
 
-                <AppButton
-                  color="outline"
-                  size="small"
-                  onClick={collapseAll}
-                >
+                <AppButton color="outline" size="small" onClick={collapseAll}>
                   Collapse all
                 </AppButton>
               </Box>
@@ -666,32 +600,16 @@ export const WhatDoYouNeedSection = () => {
                 const isOpen = openAccordions.includes(index);
 
                 return (
-                  <Box
-                    key={`${activeTopic.id}-${index}`}
-                    sx={accItemSx(isOpen)}
-                  >
-                    <Box
-                      onClick={() => toggleAccordion(index)}
-                      sx={ACC_HEADER_SX}
-                    >
-                      <Typography sx={ACC_Q_SX}>
-                        {q.question}
-                      </Typography>
+                  <Box key={`${activeTopic.id}-${index}`} sx={accItemSx(isOpen)}>
+                    <Box onClick={() => toggleAccordion(index)} sx={ACC_HEADER_SX}>
+                      <Typography sx={ACC_Q_SX}>{q.question}</Typography>
 
                       <Box sx={iconBtnSx(isOpen)}>
-                        {isOpen ? (
-                          <Close fontSize="small" />
-                        ) : (
-                          <Add fontSize="small" />
-                        )}
+                        {isOpen ? <Close fontSize="small" /> : <Add fontSize="small" />}
                       </Box>
                     </Box>
 
-                    {isOpen && (
-                      <Box sx={ACC_BODY_SX}>
-                        {q.answer}
-                      </Box>
-                    )}
+                    {isOpen && <Box sx={ACC_BODY_SX}>{q.answer}</Box>}
                   </Box>
                 );
               })}
@@ -699,15 +617,9 @@ export const WhatDoYouNeedSection = () => {
 
             {nextTopic && (
               <Box sx={NEXT_TOPIC_WRAP_SX}>
-                <Box
-                  onClick={handleNextTopic}
-                  sx={NEXT_TOPIC_LINK_SX}
-                >
+                <Box onClick={handleNextTopic} sx={NEXT_TOPIC_LINK_SX}>
                   Next topic: {nextTopic.title}
-
-                  <ArrowForward
-                    sx={{ fontSize: 18, color: palette.orange }}
-                  />
+                  <ArrowForward sx={{ fontSize: 18, color: palette.orange }} />
                 </Box>
               </Box>
             )}

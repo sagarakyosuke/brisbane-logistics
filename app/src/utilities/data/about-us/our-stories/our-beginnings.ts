@@ -1,5 +1,3 @@
-import type { ElementType } from 'react';
-
 /* =====================================================================
  * Types
  * ===================================================================== */
@@ -8,14 +6,19 @@ export interface OurBeginningsValue {
   id: string;
   title: string;
   desc: string;
-  icon: ElementType;
+  iconKey: string;
 }
 
-export interface OurBeginningsData {
+export interface OurBeginningsIntro {
+  id: number;
   eyebrow: string;
   title: string;
   description1: string;
   description2: string;
   badge: string;
+}
+
+export interface OurBeginningsData {
+  intro: OurBeginningsIntro | null;
   values: OurBeginningsValue[];
 }

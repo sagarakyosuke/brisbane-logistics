@@ -1,20 +1,6 @@
-
 import { createElement, type ElementType } from 'react';
-import {
-  Box,
-  Button,
-  Skeleton,
-  Typography,
-  type SxProps,
-  type Theme,
-} from '@mui/material';
-import {
-  Inventory,
-  Warehouse,
-  LocalShipping,
-  Outbox,
-  Refresh,
-} from '@mui/icons-material';
+import { Box, Button, Skeleton, Typography, type SxProps, type Theme } from '@mui/material';
+import { Inventory, Warehouse, LocalShipping, Outbox, Refresh } from '@mui/icons-material';
 import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
 import { palette } from '@/utilities/themes';
 import { useGetWhatWeHandleQuery } from '@/utilities/hooks/api';
@@ -30,19 +16,13 @@ const ICONS: Record<string, ElementType> = {
   outbox: Outbox,
 };
 
-const DynamicIcon = ({
-  iconKey,
-  sx,
-}: {
-  iconKey: string;
-  sx?: SxProps<Theme>;
-}) => {
+const DynamicIcon = ({ iconKey, sx }: { iconKey: string; sx?: SxProps<Theme> }) => {
   const Icon = ICONS[iconKey] || Inventory;
   return createElement(Icon, { sx });
 };
 
 /* =====================================================================
- * Static styles
+ * Static Styles
  * ===================================================================== */
 
 const HEADER_WRAP_SX: SxProps<Theme> = {
@@ -180,23 +160,30 @@ const FALLBACK_LABEL_SX: SxProps<Theme> = {
  * ===================================================================== */
 
 const LoadingState = () => (
-  <Box sx={GRID_SX}>
-    {Array.from({ length: 4 }).map((_, index) => (
-      <Box
-        key={index}
-        sx={{
-          ...CARD_SX,
-          cursor: 'default',
-          minHeight: 230,
-        }}
-      >
-        <Skeleton variant="rounded" width={56} height={56} sx={{ mb: 3 }} />
-        <Skeleton variant="text" width="75%" height={32} />
-        <Skeleton variant="text" width="100%" />
-        <Skeleton variant="text" width="90%" />
-      </Box>
-    ))}
-  </Box>
+  <>
+    <Box sx={HEADER_WRAP_SX}>
+      <Skeleton variant="text" width={150} height={24} />
+      <Skeleton variant="text" width="55%" height={56} sx={{ mt: 1.5, mb: 4 }} />
+    </Box>
+
+    <Box sx={GRID_SX}>
+      {Array.from({ length: 4 }).map((_, index) => (
+        <Box
+          key={index}
+          sx={{
+            ...CARD_SX,
+            cursor: 'default',
+            minHeight: 230,
+          }}
+        >
+          <Skeleton variant="rounded" width={56} height={56} sx={{ mb: 3 }} />
+          <Skeleton variant="text" width="75%" height={32} />
+          <Skeleton variant="text" width="100%" />
+          <Skeleton variant="text" width="90%" />
+        </Box>
+      ))}
+    </Box>
+  </>
 );
 
 /* =====================================================================
@@ -254,13 +241,11 @@ const EmptyState = () => (
     </Typography>
 
     <Typography sx={FALLBACK_DESC_SX}>
-      We are preparing information about the logistics and warehousing
-      solutions we handle. Please check back soon.
+      We are preparing information about the logistics and warehousing solutions we handle. Please
+      check back soon.
     </Typography>
 
-    <Typography sx={FALLBACK_LABEL_SX}>
-      What We Handle
-    </Typography>
+    <Typography sx={FALLBACK_LABEL_SX}>What We Handle</Typography>
   </Box>
 );
 
@@ -269,13 +254,9 @@ const EmptyState = () => (
  * ===================================================================== */
 
 export const WhatWeHandleSection = () => {
-  const {
-    data: whatWeHandleData,
-    isLoading,
-    isError,
-    refetch,
-  } = useGetWhatWeHandleQuery();
+  const { data: whatWeHandleData, isLoading, isError, refetch } = useGetWhatWeHandleQuery();
 
+  const intro = whatWeHandleData?.intro;
   const items = whatWeHandleData?.items ?? [];
 
   return (
@@ -287,14 +268,12 @@ export const WhatWeHandleSection = () => {
           <ErrorState onRetry={refetch} />
         ) : (
           <>
-            {whatWeHandleData && (
+            {intro && (
               <Box sx={HEADER_WRAP_SX}>
-                <SectionEyebrow>
-                  {whatWeHandleData.eyebrow}
-                </SectionEyebrow>
+                <SectionEyebrow>{intro.eyebrow}</SectionEyebrow>
 
                 <Typography component="h2" sx={TITLE_SX}>
-                  {whatWeHandleData.title}
+                  {intro.title}
                 </Typography>
               </Box>
             )}
@@ -304,23 +283,14 @@ export const WhatWeHandleSection = () => {
                 {items.map((item) => (
                   <Box key={item.id} sx={CARD_SX}>
                     <Box className="icon-box" sx={ICON_BOX_SX}>
-                      <DynamicIcon
-                        iconKey={item.iconKey}
-                        sx={{ fontSize: 24 }}
-                      />
+                      <DynamicIcon iconKey={item.iconKey} sx={{ fontSize: 24 }} />
                     </Box>
 
-                    <Typography
-                      component="h3"
-                      className="card-title"
-                      sx={CARD_TITLE_SX}
-                    >
+                    <Typography component="h3" className="card-title" sx={CARD_TITLE_SX}>
                       {item.title}
                     </Typography>
 
-                    <Typography sx={CARD_DESC_SX}>
-                      {item.desc}
-                    </Typography>
+                    <Typography sx={CARD_DESC_SX}>{item.desc}</Typography>
                   </Box>
                 ))}
               </Box>

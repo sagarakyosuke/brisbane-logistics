@@ -1,4 +1,3 @@
-
 import { useState, createElement, type ElementType } from 'react';
 import {
   alpha,
@@ -441,9 +440,8 @@ const EmptyState = ({ onBack }: { onBack: () => void }) => (
           </Typography>
 
           <Typography sx={FALLBACK_TEXT_SX}>
-            We're preparing more case study results to share how Brisbane
-            Logistics helps businesses move forward with reliable logistics
-            and delivery solutions.
+            We're preparing more case study results to share how Brisbane Logistics helps businesses
+            move forward with reliable logistics and delivery solutions.
           </Typography>
 
           <Box sx={FALLBACK_FEATURES_SX}>
@@ -470,12 +468,7 @@ const EmptyState = ({ onBack }: { onBack: () => void }) => (
           </Box>
 
           <Box sx={{ mt: 5 }}>
-            <AppButton
-              color="primary"
-              size="large"
-              endIcon={<ArrowForward />}
-              onClick={onBack}
-            >
+            <AppButton color="primary" size="large" endIcon={<ArrowForward />} onClick={onBack}>
               Explore our case studies
             </AppButton>
           </Box>
@@ -508,12 +501,7 @@ const LoadingState = () => (
           }}
         >
           {[1, 2, 3].map((item) => (
-            <Skeleton
-              key={item}
-              variant="rounded"
-              height={76}
-              sx={{ borderRadius: '16px' }}
-            />
+            <Skeleton key={item} variant="rounded" height={76} sx={{ borderRadius: '16px' }} />
           ))}
         </Box>
 
@@ -525,13 +513,7 @@ const LoadingState = () => (
   </Section>
 );
 
-const ErrorState = ({
-  onRetry,
-  onBack,
-}: {
-  onRetry: () => void;
-  onBack: () => void;
-}) => (
+const ErrorState = ({ onRetry, onBack }: { onRetry: () => void; onBack: () => void }) => (
   <Section>
     <SectionWrap>
       <Box sx={STATE_CARD_SX}>
@@ -548,7 +530,10 @@ const ErrorState = ({
           <Refresh sx={{ fontSize: 38 }} />
         </Box>
 
-        <Typography component="h2" sx={{ ...FALLBACK_TITLE_SX, fontSize: 'clamp(1.7rem, 3vw, 2.4rem)' }}>
+        <Typography
+          component="h2"
+          sx={{ ...FALLBACK_TITLE_SX, fontSize: 'clamp(1.7rem, 3vw, 2.4rem)' }}
+        >
           We couldn't load the results.
         </Typography>
 
@@ -569,12 +554,7 @@ const ErrorState = ({
             Try again
           </AppButton>
 
-          <AppButton
-            color="outline"
-            size="large"
-            startIcon={<ArrowBack />}
-            onClick={onBack}
-          >
+          <AppButton color="outline" size="large" startIcon={<ArrowBack />} onClick={onBack}>
             Back to case studies
           </AppButton>
         </Box>
@@ -590,12 +570,7 @@ const ErrorState = ({
 export const TheResultSection = () => {
   const navigate = useNavigate();
 
-  const {
-    data,
-    isLoading,
-    isError,
-    refetch,
-  } = useGetTheResultQuery();
+  const { data, isLoading, isError, refetch } = useGetTheResultQuery();
 
   const [activeImage, setActiveImage] = useState<string | null>(null);
   const [brokenImages, setBrokenImages] = useState<string[]>([]);
@@ -607,12 +582,7 @@ export const TheResultSection = () => {
   }
 
   if (isError) {
-    return (
-      <ErrorState
-        onRetry={() => void refetch()}
-        onBack={() => navigate('/case-studies')}
-      />
-    );
+    return <ErrorState onRetry={() => void refetch()} onBack={() => navigate('/case-studies')} />;
   }
 
   if (results.length === 0) {
@@ -662,9 +632,7 @@ export const TheResultSection = () => {
                           sx={GALLERY_IMG_SX}
                           onError={() =>
                             setBrokenImages((current) =>
-                              current.includes(imageKey)
-                                ? current
-                                : [...current, imageKey],
+                              current.includes(imageKey) ? current : [...current, imageKey],
                             )
                           }
                         />
@@ -717,9 +685,7 @@ export const TheResultSection = () => {
                               >
                                 {!isLast && <Box sx={STEP_LINE_SX} />}
 
-                                <Box sx={STEP_NUM_SX}>
-                                  {step.step || index + 1}
-                                </Box>
+                                <Box sx={STEP_NUM_SX}>{step.step || index + 1}</Box>
 
                                 <Box sx={{ pt: 0.5 }}>
                                   <Typography sx={STEP_TITLE_SX}>
@@ -755,9 +721,7 @@ export const TheResultSection = () => {
                 </Box>
 
                 <Box sx={RESULT_CARD_SX}>
-                  <SectionEyebrow>
-                    {data.result?.eyebrow || 'The result'}
-                  </SectionEyebrow>
+                  <SectionEyebrow>{data.result?.eyebrow || 'The result'}</SectionEyebrow>
 
                   <Box sx={RESULT_ICON_WRAP_SX}>
                     {createElement(getIcon(data.result?.iconKey), {
@@ -776,15 +740,10 @@ export const TheResultSection = () => {
                   <Box>
                     {points.length > 0 ? (
                       points.map((point, idx) => (
-                        <Box
-                          key={`${data.id}-result-point-${idx}`}
-                          sx={RESULT_POINT_ROW_SX}
-                        >
+                        <Box key={`${data.id}-result-point-${idx}`} sx={RESULT_POINT_ROW_SX}>
                           <CheckCircle sx={RESULT_POINT_ICON_SX} />
 
-                          <Typography sx={RESULT_POINT_TEXT_SX}>
-                            {point}
-                          </Typography>
+                          <Typography sx={RESULT_POINT_TEXT_SX}>{point}</Typography>
                         </Box>
                       ))
                     ) : (
@@ -822,12 +781,7 @@ export const TheResultSection = () => {
           </IconButton>
 
           {activeImage && (
-            <Box
-              component="img"
-              src={activeImage}
-              alt="Enlarged case study"
-              sx={LIGHTBOX_IMG_SX}
-            />
+            <Box component="img" src={activeImage} alt="Enlarged case study" sx={LIGHTBOX_IMG_SX} />
           )}
         </Box>
       </Modal>

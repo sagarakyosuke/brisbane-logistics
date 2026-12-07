@@ -1,4 +1,3 @@
-
 import { useState, useMemo } from 'react';
 
 import {
@@ -17,10 +16,7 @@ import { Section, SectionWrap } from '@/components/sections';
 import { Modal } from '@/components/dialogs/modals';
 import { palette, shadows } from '@/utilities/themes';
 
-import {
-  useGetArticlesQuery,
-  type ApiArticle,
-} from '@/utilities/hooks/api';
+import { useGetArticlesQuery, type ApiArticle } from '@/utilities/hooks/api';
 
 /* =====================================================================
  * Static styles
@@ -325,12 +321,7 @@ const SafeImage = ({
  * ===================================================================== */
 
 export const ArticlesSection = () => {
-  const {
-    data,
-    isLoading,
-    isError,
-    refetch,
-  } = useGetArticlesQuery();
+  const { data, isLoading, isError, refetch } = useGetArticlesQuery();
 
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
@@ -340,20 +331,13 @@ export const ArticlesSection = () => {
     return data?.articles ?? [];
   }, [data?.articles]);
 
-  const categories = [
-    'All',
-    'Warehousing',
-    'Fulfilment',
-    'Systems',
-    'Business Insights',
-  ];
+  const categories = ['All', 'Warehousing', 'Fulfilment', 'Systems', 'Business Insights'];
 
   const filteredArticles = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
 
     return articles.filter((article) => {
-      const matchesCategory =
-        activeCategory === 'All' || article.category === activeCategory;
+      const matchesCategory = activeCategory === 'All' || article.category === activeCategory;
 
       const matchesSearch =
         article.title.toLowerCase().includes(normalizedSearch) ||
@@ -386,9 +370,7 @@ export const ArticlesSection = () => {
           >
             <CircularProgress sx={{ color: palette.navy }} />
 
-            <Typography sx={{ color: palette.muted }}>
-              Loading articles...
-            </Typography>
+            <Typography sx={{ color: palette.muted }}>Loading articles...</Typography>
           </Box>
         </SectionWrap>
       </Section>
@@ -511,10 +493,7 @@ export const ArticlesSection = () => {
           {/* Featured Post */}
 
           {featured && (
-            <Box
-              onClick={() => setSelectedArticle(featured)}
-              sx={FEATURED_POST_SX}
-            >
+            <Box onClick={() => setSelectedArticle(featured)} sx={FEATURED_POST_SX}>
               <Box sx={FEATURED_IMG_WRAP_SX}>
                 <SafeImage
                   className="featured-img"
@@ -538,9 +517,7 @@ export const ArticlesSection = () => {
                   {featured.title}
                 </Typography>
 
-                <Typography sx={{ color: '#d4d8f3', mb: 3 }}>
-                  {featured.description}
-                </Typography>
+                <Typography sx={{ color: '#d4d8f3', mb: 3 }}>{featured.description}</Typography>
 
                 <Box
                   sx={{
@@ -563,11 +540,7 @@ export const ArticlesSection = () => {
           {list.length > 0 ? (
             <Box sx={GRID_SX}>
               {list.map((article) => (
-                <Box
-                  key={article.id}
-                  onClick={() => setSelectedArticle(article)}
-                  sx={CARD_SX}
-                >
+                <Box key={article.id} onClick={() => setSelectedArticle(article)} sx={CARD_SX}>
                   <Box sx={THUMB_WRAP_SX}>
                     <SafeImage
                       className="thumb-img"
@@ -578,17 +551,13 @@ export const ArticlesSection = () => {
                   </Box>
 
                   <Box sx={CARD_BODY_SX}>
-                    <Typography sx={CARD_CAT_SX}>
-                      {article.category}
-                    </Typography>
+                    <Typography sx={CARD_CAT_SX}>{article.category}</Typography>
 
                     <Typography component="h4" sx={CARD_TITLE_SX}>
                       {article.title}
                     </Typography>
 
-                    <Typography sx={CARD_DESC_SX}>
-                      {article.description}
-                    </Typography>
+                    <Typography sx={CARD_DESC_SX}>{article.description}</Typography>
 
                     <Box
                       sx={{
@@ -601,9 +570,7 @@ export const ArticlesSection = () => {
                       }}
                     >
                       Read blog
-                      <ArrowForward
-                        sx={{ fontSize: 14, color: palette.orange }}
-                      />
+                      <ArrowForward sx={{ fontSize: 14, color: palette.orange }} />
                     </Box>
                   </Box>
                 </Box>
@@ -630,11 +597,7 @@ export const ArticlesSection = () => {
       >
         {selectedArticle && (
           <>
-            <IconButton
-              onClick={handleCloseModal}
-              sx={MODAL_CLOSE_SX}
-              aria-label="Close"
-            >
+            <IconButton onClick={handleCloseModal} sx={MODAL_CLOSE_SX} aria-label="Close">
               <Close />
             </IconButton>
 
@@ -654,9 +617,7 @@ export const ArticlesSection = () => {
                   maxWidth: 600,
                 }}
               >
-                <Box sx={{ ...CAT_TAG_SX, mb: 2 }}>
-                  {selectedArticle.category}
-                </Box>
+                <Box sx={{ ...CAT_TAG_SX, mb: 2 }}>{selectedArticle.category}</Box>
 
                 <Typography
                   component="h2"

@@ -11,12 +11,17 @@ export interface ApiOurBeginningItem {
   iconKey: string;
 }
 
-export interface OurBeginningsResponse {
+export interface ApiOurBeginningIntro {
+  id: number;
   eyebrow: string;
   title: string;
   description1: string;
   description2: string;
   badge: string;
+}
+
+export interface OurBeginningsResponse {
+  intro: ApiOurBeginningIntro | null;
   values: ApiOurBeginningItem[];
 }
 
@@ -24,7 +29,14 @@ export interface OurBeginningsResponse {
  * Key Moments
  * ===================================================================== */
 
-export interface ApiKeyMomentItem {
+export interface ApiKeyMomentIntro {
+  id: number;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}
+
+export interface ApiKeyMoment {
   id: string;
   title: string;
   badge: string;
@@ -32,10 +44,8 @@ export interface ApiKeyMomentItem {
 }
 
 export interface KeyMomentsResponse {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  moments: ApiKeyMomentItem[];
+  intro: ApiKeyMomentIntro | null;
+  moments: ApiKeyMoment[];
 }
 
 /* =====================================================================

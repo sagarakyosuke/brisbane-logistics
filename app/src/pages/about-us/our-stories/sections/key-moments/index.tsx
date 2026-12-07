@@ -1,6 +1,9 @@
 import { createElement, type ElementType } from 'react';
-import { Box, Typography, type SxProps, type Theme } from '@mui/material';
-import { Agriculture, BarChart, Flag } from '@mui/icons-material';
+
+import { Box, Button, Skeleton, Typography, type SxProps, type Theme } from '@mui/material';
+
+import { Agriculture, BarChart, Flag, MessageOutlined, Refresh } from '@mui/icons-material';
+
 import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
 import { palette } from '@/utilities/themes';
 import { useGetKeyMomentsQuery } from '@/utilities/hooks/api';
@@ -22,7 +25,7 @@ const DynamicIcon = ({ iconKey, sx }: { iconKey: string; sx?: SxProps<Theme> }) 
 };
 
 /* =====================================================================
- * Static styles
+ * Static Styles
  * ===================================================================== */
 
 const HEADER_WRAP_SX: SxProps<Theme> = {
@@ -141,44 +144,241 @@ const MOMENT_BADGE_SX: SxProps<Theme> = {
 };
 
 /* =====================================================================
+ * Loading & Content Fallback Styles
+ * ===================================================================== */
+
+const FALLBACK_CARD_SX: SxProps<Theme> = {
+  position: 'relative',
+  bgcolor: palette.white,
+  border: `1px solid ${palette.line}`,
+  borderLeft: `4px solid ${palette.orange}`,
+  borderRadius: '16px',
+  p: { xs: 4, md: 6 },
+  boxShadow: '0 20px 40px -20px rgba(18,26,87,0.08)',
+  overflow: 'hidden',
+  minHeight: 300,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  textAlign: 'center',
+  gap: 2,
+};
+
+const FALLBACK_ICON_SX: SxProps<Theme> = {
+  width: 68,
+  height: 68,
+  borderRadius: '50%',
+  bgcolor: palette.mist,
+  color: palette.navy,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  mb: 1,
+};
+
+const FALLBACK_TITLE_SX: SxProps<Theme> = {
+  fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)',
+  fontWeight: 800,
+  color: palette.navy,
+};
+
+const FALLBACK_DESCRIPTION_SX: SxProps<Theme> = {
+  color: palette.muted,
+  fontSize: '1rem',
+  lineHeight: 1.7,
+  maxWidth: 480,
+};
+
+const FALLBACK_LABEL_SX: SxProps<Theme> = {
+  mt: 1,
+  color: palette.muted,
+  fontSize: '0.8rem',
+  fontWeight: 700,
+  letterSpacing: '0.08em',
+  textTransform: 'uppercase',
+};
+
+/* =====================================================================
+ * Loading State
+ * ===================================================================== */
+
+const KeyMomentsLoading = () => (
+  <>
+    <Box sx={HEADER_WRAP_SX}>
+      <Skeleton variant="text" width={130} height={24} />
+
+      <Skeleton variant="text" width="min(420px, 85%)" height={58} sx={{ mt: 1 }} />
+
+      <Skeleton variant="text" width="min(520px, 90%)" height={30} />
+
+      <Skeleton variant="text" width="min(380px, 75%)" height={30} />
+    </Box>
+
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: { xs: 'column', md: 'row' },
+        justifyContent: 'space-between',
+        gap: { xs: 5, md: 3 },
+        maxWidth: '900px',
+        mx: 'auto',
+        width: '100%',
+      }}
+    >
+      {[1, 2, 3].map((item) => (
+        <Box
+          key={item}
+          sx={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: { xs: 'flex-start', md: 'center' },
+            textAlign: { xs: 'left', md: 'center' },
+          }}
+        >
+          <Skeleton variant="circular" width={64} height={64} sx={{ mb: 3 }} />
+
+          <Skeleton variant="text" width={140} height={30} />
+
+          <Skeleton variant="rounded" width={110} height={26} sx={{ mt: 1 }} />
+        </Box>
+      ))}
+    </Box>
+  </>
+);
+
+/* =====================================================================
+ * Error Fallback
+ * ===================================================================== */
+
+const KeyMomentsError = ({ onRetry }: { onRetry: () => void }) => (
+  <Box sx={FALLBACK_CARD_SX}>
+    <Box sx={FALLBACK_ICON_SX}>
+      <Refresh sx={{ fontSize: 34 }} />
+    </Box>
+
+    <Typography component="h3" sx={FALLBACK_TITLE_SX}>
+      Unable to load key moments.
+    </Typography>
+
+    <Typography sx={FALLBACK_DESCRIPTION_SX}>
+      We couldn't retrieve our business milestones right now. Please try again.
+    </Typography>
+
+    <Button
+      variant="outlined"
+      color="primary"
+      startIcon={<Refresh />}
+      onClick={onRetry}
+      sx={{
+        mt: 1,
+        textTransform: 'none',
+        fontWeight: 700,
+      }}
+    >
+      Try Again
+    </Button>
+  </Box>
+);
+
+/* =====================================================================
+ * Empty Fallback
+ * ===================================================================== */
+
+const KeyMomentsEmpty = () => (
+  <Box sx={FALLBACK_CARD_SX}>
+    <Box sx={FALLBACK_ICON_SX}>
+      <MessageOutlined sx={{ fontSize: 36 }} />
+    </Box>
+
+    <Typography component="h3" sx={FALLBACK_TITLE_SX}>
+      Our story is still unfolding.
+    </Typography>
+
+    <Typography sx={FALLBACK_DESCRIPTION_SX}>
+      Our key milestones will be shared here soon. Please check back to discover more about our
+      journey.
+    </Typography>
+
+    <Typography sx={FALLBACK_LABEL_SX}>Key Moments</Typography>
+  </Box>
+);
+
+/* =====================================================================
  * Component
  * ===================================================================== */
 
 export const KeyMomentsSection = () => {
-  const { data: keyMomentsData } = useGetKeyMomentsQuery();
+  const { data: keyMomentsData, isLoading, isError, refetch } = useGetKeyMomentsQuery();
 
-  if (!keyMomentsData || keyMomentsData.moments.length === 0) {
-    return null;
-  }
+  const intro = keyMomentsData?.intro;
+  const moments = keyMomentsData?.moments ?? [];
 
   return (
     <Section skipAlternate={false}>
       <SectionWrap>
-        <Box sx={HEADER_WRAP_SX}>
-          <SectionEyebrow>{keyMomentsData.eyebrow}</SectionEyebrow>
+        {/* Loading State */}
 
-          <Typography component="h2" sx={TITLE_SX}>
-            {keyMomentsData.title}
-          </Typography>
+        {isLoading && <KeyMomentsLoading />}
 
-          <Typography sx={SUBTITLE_SX}>{keyMomentsData.subtitle}</Typography>
-        </Box>
+        {/* Error State */}
 
-        <Box sx={TIMELINE_WRAP_SX}>
-          {keyMomentsData.moments.map((moment) => (
-            <Box key={moment.id} sx={MOMENT_ITEM_SX}>
-              <Box sx={ICON_CIRCLE_SX}>
-                <DynamicIcon iconKey={moment.iconKey} sx={{ fontSize: 28 }} />
+        {!isLoading && isError && <KeyMomentsError onRetry={() => refetch()} />}
+
+        {/* Empty State */}
+
+        {!isLoading && !isError && moments.length === 0 && (
+          <>
+            {intro && (
+              <Box sx={HEADER_WRAP_SX}>
+                <SectionEyebrow>{intro.eyebrow}</SectionEyebrow>
+
+                <Typography component="h2" sx={TITLE_SX}>
+                  {intro.title}
+                </Typography>
+
+                <Typography sx={SUBTITLE_SX}>{intro.subtitle}</Typography>
               </Box>
+            )}
 
-              <Typography component="h3" sx={MOMENT_TITLE_SX}>
-                {moment.title}
-              </Typography>
+            <KeyMomentsEmpty />
+          </>
+        )}
 
-              <Box sx={MOMENT_BADGE_SX}>{moment.badge}</Box>
+        {/* Timeline */}
+
+        {!isLoading && !isError && moments.length > 0 && (
+          <>
+            {intro && (
+              <Box sx={HEADER_WRAP_SX}>
+                <SectionEyebrow>{intro.eyebrow}</SectionEyebrow>
+
+                <Typography component="h2" sx={TITLE_SX}>
+                  {intro.title}
+                </Typography>
+
+                <Typography sx={SUBTITLE_SX}>{intro.subtitle}</Typography>
+              </Box>
+            )}
+
+            <Box sx={TIMELINE_WRAP_SX}>
+              {moments.map((moment) => (
+                <Box key={moment.id} sx={MOMENT_ITEM_SX}>
+                  <Box sx={ICON_CIRCLE_SX}>
+                    <DynamicIcon iconKey={moment.iconKey} sx={{ fontSize: 28 }} />
+                  </Box>
+
+                  <Typography component="h3" sx={MOMENT_TITLE_SX}>
+                    {moment.title}
+                  </Typography>
+
+                  <Box sx={MOMENT_BADGE_SX}>{moment.badge}</Box>
+                </Box>
+              ))}
             </Box>
-          ))}
-        </Box>
+          </>
+        )}
       </SectionWrap>
     </Section>
   );

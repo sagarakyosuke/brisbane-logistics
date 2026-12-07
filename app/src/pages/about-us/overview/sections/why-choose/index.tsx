@@ -1,13 +1,5 @@
-
 import { createElement, type ElementType } from 'react';
-import {
-  Box,
-  Button,
-  Skeleton,
-  Typography,
-  type SxProps,
-  type Theme,
-} from '@mui/material';
+import { Box, Button, Skeleton, Typography, type SxProps, type Theme } from '@mui/material';
 import { Groups, WbSunny, BarChart, Shield, Refresh } from '@mui/icons-material';
 import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
 import { palette } from '@/utilities/themes';
@@ -24,19 +16,13 @@ const ICONS: Record<string, ElementType> = {
   shield: Shield,
 };
 
-const DynamicIcon = ({
-  iconKey,
-  sx,
-}: {
-  iconKey: string;
-  sx?: SxProps<Theme>;
-}) => {
+const DynamicIcon = ({ iconKey, sx }: { iconKey: string; sx?: SxProps<Theme> }) => {
   const Icon = ICONS[iconKey] || Groups;
   return createElement(Icon, { sx });
 };
 
 /* =====================================================================
- * Static styles
+ * Static Styles
  * ===================================================================== */
 
 const HEADER_WRAP_SX: SxProps<Theme> = {
@@ -117,7 +103,7 @@ const CARD_DESC_SX: SxProps<Theme> = {
 };
 
 /* =====================================================================
- * Fallback styles
+ * Fallback Styles
  * ===================================================================== */
 
 const FALLBACK_CARD_SX: SxProps<Theme> = {
@@ -173,87 +159,129 @@ const FALLBACK_LABEL_SX: SxProps<Theme> = {
 };
 
 /* =====================================================================
+ * Loading State
+ * ===================================================================== */
+
+const LoadingState = () => (
+  <>
+    <Box sx={HEADER_WRAP_SX}>
+      <Skeleton variant="text" width={190} height={24} />
+      <Skeleton variant="text" width="55%" height={56} sx={{ mt: 1.5 }} />
+    </Box>
+
+    <Box sx={GRID_SX}>
+      {Array.from({ length: 4 }).map((_, index) => (
+        <Box
+          key={index}
+          sx={{
+            ...CARD_SX,
+            cursor: 'default',
+            '&:hover': {
+              transform: 'none',
+              boxShadow: 'none',
+              borderColor: palette.line,
+            },
+          }}
+        >
+          <Skeleton variant="rounded" width={56} height={56} />
+
+          <Box sx={{ flex: 1 }}>
+            <Skeleton variant="text" width="65%" height={30} />
+            <Skeleton variant="text" width="100%" />
+            <Skeleton variant="text" width="85%" />
+          </Box>
+        </Box>
+      ))}
+    </Box>
+  </>
+);
+
+/* =====================================================================
+ * Error State
+ * ===================================================================== */
+
+const ErrorState = ({ onRetry }: { onRetry: () => void }) => (
+  <Box sx={FALLBACK_CARD_SX}>
+    <Box sx={FALLBACK_ICON_WRAP_SX}>
+      <Refresh sx={FALLBACK_ICON_SX} />
+    </Box>
+
+    <Typography component="h3" sx={FALLBACK_TITLE_SX}>
+      Unable to load our values.
+    </Typography>
+
+    <Typography sx={FALLBACK_DESCRIPTION_SX}>
+      We couldn't retrieve the information right now. Please try again in a moment.
+    </Typography>
+
+    <Button
+      variant="outlined"
+      startIcon={<Refresh />}
+      onClick={onRetry}
+      sx={{
+        mt: 3,
+        borderColor: palette.orange,
+        color: palette.navy,
+        fontWeight: 700,
+        '&:hover': {
+          borderColor: palette.orange,
+          bgcolor: palette.peach,
+        },
+      }}
+    >
+      Try Again
+    </Button>
+  </Box>
+);
+
+/* =====================================================================
+ * Empty State
+ * ===================================================================== */
+
+const EmptyState = () => (
+  <Box sx={FALLBACK_CARD_SX}>
+    <Box sx={FALLBACK_ICON_WRAP_SX}>
+      <Groups sx={FALLBACK_ICON_SX} />
+    </Box>
+
+    <Typography component="h3" sx={FALLBACK_TITLE_SX}>
+      Our values are coming soon.
+    </Typography>
+
+    <Typography sx={FALLBACK_DESCRIPTION_SX}>
+      We're preparing more information about what makes Brisbane Logistics a trusted warehousing and
+      logistics partner.
+    </Typography>
+
+    <Typography sx={FALLBACK_LABEL_SX}>Why Choose Brisbane Logistics</Typography>
+  </Box>
+);
+
+/* =====================================================================
  * Component
  * ===================================================================== */
 
 export const WhyChooseSection = () => {
-  const {
-    data: whyChooseData,
-    isLoading,
-    isError,
-    refetch,
-  } = useGetWhyChooseQuery();
+  const { data: whyChooseData, isLoading, isError, refetch } = useGetWhyChooseQuery();
 
+  const intro = whyChooseData?.intro;
   const values = whyChooseData?.values ?? [];
 
   return (
     <Section skipAlternate={false}>
       <SectionWrap>
         {isLoading ? (
-          <Box sx={GRID_SX}>
-            {Array.from({ length: 4 }).map((_, index) => (
-              <Box
-                key={index}
-                sx={{
-                  ...CARD_SX,
-                  cursor: 'default',
-                  '&:hover': {
-                    transform: 'none',
-                    boxShadow: 'none',
-                    borderColor: palette.line,
-                  },
-                }}
-              >
-                <Skeleton variant="rounded" width={56} height={56} />
-                <Box sx={{ flex: 1 }}>
-                  <Skeleton variant="text" width="65%" height={30} />
-                  <Skeleton variant="text" width="100%" />
-                  <Skeleton variant="text" width="85%" />
-                </Box>
-              </Box>
-            ))}
-          </Box>
+          <LoadingState />
         ) : isError ? (
-          <Box sx={FALLBACK_CARD_SX}>
-            <Box sx={FALLBACK_ICON_WRAP_SX}>
-              <Refresh sx={FALLBACK_ICON_SX} />
-            </Box>
-
-            <Typography component="h3" sx={FALLBACK_TITLE_SX}>
-              Unable to load our values.
-            </Typography>
-
-            <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We couldn't retrieve the information right now. Please try again
-              in a moment.
-            </Typography>
-
-            <Button
-              variant="outlined"
-              startIcon={<Refresh />}
-              onClick={() => refetch()}
-              sx={{
-                mt: 3,
-                borderColor: palette.orange,
-                color: palette.navy,
-                fontWeight: 700,
-                '&:hover': {
-                  borderColor: palette.orange,
-                  bgcolor: palette.peach,
-                },
-              }}
-            >
-              Try Again
-            </Button>
-          </Box>
+          <ErrorState onRetry={refetch} />
         ) : (
           <>
-            {whyChooseData && (
+            {intro && (
               <Box sx={HEADER_WRAP_SX}>
-                <SectionEyebrow>{whyChooseData.eyebrow}</SectionEyebrow>
+                <SectionEyebrow>{intro.eyebrow}</SectionEyebrow>
 
                 <Typography component="h2" sx={TITLE_SX}>
-                  {whyChooseData.title}
+                  {intro.title}
                 </Typography>
               </Box>
             )}
@@ -263,47 +291,21 @@ export const WhyChooseSection = () => {
                 {values.map((value) => (
                   <Box key={value.id} sx={CARD_SX}>
                     <Box className="icon-box" sx={ICON_BOX_SX}>
-                      <DynamicIcon
-                        iconKey={value.iconKey}
-                        sx={{ fontSize: 24 }}
-                      />
+                      <DynamicIcon iconKey={value.iconKey} sx={{ fontSize: 24 }} />
                     </Box>
 
                     <Box sx={TEXT_WRAP_SX}>
-                      <Typography
-                        component="h3"
-                        className="card-title"
-                        sx={CARD_TITLE_SX}
-                      >
+                      <Typography component="h3" className="card-title" sx={CARD_TITLE_SX}>
                         {value.title}
                       </Typography>
 
-                      <Typography sx={CARD_DESC_SX}>
-                        {value.desc}
-                      </Typography>
+                      <Typography sx={CARD_DESC_SX}>{value.desc}</Typography>
                     </Box>
                   </Box>
                 ))}
               </Box>
             ) : (
-              <Box sx={FALLBACK_CARD_SX}>
-                <Box sx={FALLBACK_ICON_WRAP_SX}>
-                  <Groups sx={FALLBACK_ICON_SX} />
-                </Box>
-
-                <Typography component="h3" sx={FALLBACK_TITLE_SX}>
-                  Our values are coming soon.
-                </Typography>
-
-                <Typography sx={FALLBACK_DESCRIPTION_SX}>
-                  We're preparing more information about what makes Brisbane
-                  Logistics a trusted warehousing and logistics partner.
-                </Typography>
-
-                <Typography sx={FALLBACK_LABEL_SX}>
-                  Why Choose Brisbane Logistics
-                </Typography>
-              </Box>
+              <EmptyState />
             )}
           </>
         )}

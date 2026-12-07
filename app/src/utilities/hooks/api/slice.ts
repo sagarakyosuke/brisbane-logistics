@@ -1,4 +1,3 @@
-
 import {
   createApi,
   fetchBaseQuery,
@@ -32,9 +31,7 @@ interface CsrfResponse {
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string;
 
-const API_ENCRYPTION_KEY = import.meta.env.VITE_API_ENCRYPTION_KEY as
-  | string
-  | undefined;
+const API_ENCRYPTION_KEY = import.meta.env.VITE_API_ENCRYPTION_KEY as string | undefined;
 
 const CSRF_URL = new URL('/invoke/csrf', API_BASE_URL).toString();
 
@@ -97,9 +94,7 @@ const initializeCsrf = async (): Promise<string> => {
 // -----------------------------------------------------------------------------
 
 const isMutationMethod = (method?: string): boolean => {
-  return ['POST', 'PUT', 'PATCH', 'DELETE'].includes(
-    (method ?? 'GET').toUpperCase(),
-  );
+  return ['POST', 'PUT', 'PATCH', 'DELETE'].includes((method ?? 'GET').toUpperCase());
 };
 
 const base64ToBytes = (value: unknown, field: string): Uint8Array => {
@@ -133,36 +128,23 @@ const decryptResponse = async (encryptedResponse: string): Promise<unknown> => {
     throw new Error('VITE_API_ENCRYPTION_KEY is not configured.');
   }
 
-  const envelopeBytes = base64ToBytes(
-    encryptedResponse,
-    'response envelope',
-  );
+  const envelopeBytes = base64ToBytes(encryptedResponse, 'response envelope');
 
   let envelope: EncryptedApiResponse;
 
   try {
-    envelope = JSON.parse(
-      new TextDecoder().decode(envelopeBytes),
-    ) as EncryptedApiResponse;
+    envelope = JSON.parse(new TextDecoder().decode(envelopeBytes)) as EncryptedApiResponse;
   } catch {
     throw new Error('Unable to parse AES-GCM envelope.');
   }
 
-  if (
-    envelope.version !== 1 ||
-    !envelope.nonce ||
-    !envelope.tag ||
-    !envelope.ciphertext
-  ) {
+  if (envelope.version !== 1 || !envelope.nonce || !envelope.tag || !envelope.ciphertext) {
     throw new Error('Invalid AES-GCM response envelope.');
   }
 
   const nonce = base64ToBytes(envelope.nonce, 'nonce');
   const tag = base64ToBytes(envelope.tag, 'tag');
-  const ciphertext = base64ToBytes(
-    envelope.ciphertext,
-    'ciphertext',
-  );
+  const ciphertext = base64ToBytes(envelope.ciphertext, 'ciphertext');
 
   const key = base64ToBytes(API_ENCRYPTION_KEY, 'encryption key');
 
@@ -186,9 +168,7 @@ const decryptResponse = async (encryptedResponse: string): Promise<unknown> => {
     ['decrypt'],
   );
 
-  const encryptedBytes = new Uint8Array(
-    ciphertext.length + tag.length,
-  );
+  const encryptedBytes = new Uint8Array(ciphertext.length + tag.length);
 
   encryptedBytes.set(ciphertext);
   encryptedBytes.set(tag, ciphertext.length);
@@ -245,18 +225,12 @@ const baseQueryWithDecryption: BaseQueryFn<
 
       headers.set('X-CSRF-TOKEN', token);
 
-      args =
-        typeof args === 'string'
-          ? { url: args, headers }
-          : { ...args, headers };
+      args = typeof args === 'string' ? { url: args, headers } : { ...args, headers };
     } catch (error) {
       return {
         error: {
           status: 'CUSTOM_ERROR',
-          error:
-            error instanceof Error
-              ? error.message
-              : 'Unable to initialize CSRF protection.',
+          error: error instanceof Error ? error.message : 'Unable to initialize CSRF protection.',
         },
       };
     }
@@ -268,26 +242,18 @@ const baseQueryWithDecryption: BaseQueryFn<
     return result;
   }
 
-  if (
-    typeof result.data !== 'object' ||
-    !('response' in result.data)
-  ) {
+  if (typeof result.data !== 'object' || !('response' in result.data)) {
     return result;
   }
 
   try {
-    const encryptedResponse = (
-      result.data as EncryptedResponseWrapper
-    ).response;
+    const encryptedResponse = (result.data as EncryptedResponseWrapper).response;
 
     result.data = await decryptResponse(encryptedResponse);
 
     return result;
   } catch (error) {
-    const message =
-      error instanceof Error
-        ? error.message
-        : 'Unknown API decryption error.';
+    const message = error instanceof Error ? error.message : 'Unknown API decryption error.';
 
     console.error('API response decryption failed:', error);
 

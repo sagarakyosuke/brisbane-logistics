@@ -17,9 +17,6 @@ const AboutOverviewPage = () => {
   return (
     <Box component="main">
       <AboutHeroSection data={aboutHeroData} />
-
-      {/* Body content for About Us will go here */}
-
       <CtaBand />
     </Box>
   );

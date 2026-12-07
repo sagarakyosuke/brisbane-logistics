@@ -16,49 +16,63 @@ class DatabaseSeeder extends Seeder
          * Toggle true/false to choose which seeders run.
          * ===================================================================== */
 
-        $seedUser               = false;
-        $seedCaseStudies        = false;
-        $seedCaseStudyResults   = false;
-        $seedArticles           = false;
-        $seedCompanyUpdates     = false;
-        $seedGuideTips          = false;
-        $seedBrowseTopics       = false;
-        $seedPracticalGuides    = false;
-        $seedFaqs               = false;
-        $seedUsefulGuides       = false;
-        $seedOverview           = false;
-        $seedWhatWeHandleSeeder = true;
-        $seedWhyChooseSeeder    = false;
-        $seedOurPerspective     = false;
-        $seedOurBeginnings      = false;
-        $seedKeyMoments         = false;
-        $seedTeamMembers        = false;
-        $seedTeamVideos         = false;
-        $seedWarehouseGalleries = false;
+        $seedUser                    = false;
+        $seedCaseStudies             = false;
+        $seedCaseStudyResults        = false;
+        $seedArticles                = false;
+        $seedCompanyUpdates          = false;
+        $seedGuideTips               = false;
+        $seedBrowseTopics            = false;
+        $seedPracticalGuides         = false;
+        $seedFaqs                    = false;
+        $seedUsefulGuides            = false;
+        $seedOverview                = false;
+        $seedWhatWeHandleIntroSeeder = false;
+        $seedWhatWeHandleSeeder      = false;
+        $seedWhyChooseIntroSeeder    = false;
+        $seedWhyChooseSeeder         = false;
+        $seedOurPerspective          = false;
+        $seedOurBeginningIntroSeeder = false;
+        $seedOurBeginnings           = false;
+        $seedKeyMomentIntroSeeder    = false;
+        $seedKeyMoments              = false;
+        $seedTeamIntroSeeder         = false;
+        $seedTeamMembers             = false;
+        $seedSeeTheTeamIntroSeeder   = false;
+        $seedTeamVideos              = false;
+        $seedWarehouseGalleries      = false;
+        $seedWarehouseDetails        = false;
 
         /* =====================================================================
          * Fresh Seeder
          * ===================================================================== */
 
-        // $seedUser               = true;
-        // $seedCaseStudies        = true;
-        // $seedCaseStudyResults   = true;
-        // $seedArticles           = true;
-        // $seedCompanyUpdates     = true;
-        // $seedGuideTips          = true;
-        // $seedBrowseTopics       = true;
-        // $seedPracticalGuides    = true;
-        // $seedFaqs               = true;
-        // $seedUsefulGuides       = true;
-        // $seedOverview           = true;
-        // $seedWhatWeHandleSeeder = true;
-        // $seedWhyChooseSeeder    = true;
-        // $seedOurPerspective     = true;
-        // $seedOurBeginnings      = true;
-        // $seedKeyMoments         = true;
-        // $seedTeamMembers        = true;
-        // $seedTeamVideos         = true;
-        // $seedWarehouseGalleries = true;
+        // $seedUser                    = true;
+        // $seedCaseStudies             = true;
+        // $seedCaseStudyResults        = true;
+        // $seedArticles                = true;
+        // $seedCompanyUpdates          = true;
+        // $seedGuideTips               = true;
+        // $seedBrowseTopics            = true;
+        // $seedPracticalGuides         = true;
+        // $seedFaqs                    = true;
+        // $seedUsefulGuides            = true;
+        // $seedOverview                = true;
+        // $seedWhatWeHandleIntroSeeder = true;
+        // $seedWhatWeHandleSeeder      = true;
+        // $seedWhyChooseIntroSeeder    = true;
+        // $seedWhyChooseSeeder         = true;
+        // $seedOurPerspective          = true;
+        // $seedOurBeginningIntroSeeder = true;
+        // $seedOurBeginnings           = true;
+        // $seedKeyMomentIntroSeeder    = true;
+        // $seedKeyMoments              = true;
+        // $seedTeamIntroSeeder         = true;
+        // $seedTeamMembers             = true;
+        // $seedSeeTheTeamIntroSeeder   = true;
+        // $seedTeamVideos              = true;
+        // $seedWarehouseGalleries      = true;
+        // $seedWarehouseDetails        = true;
 
         /* =====================================================================
          * Execution
@@ -108,8 +122,16 @@ class DatabaseSeeder extends Seeder
             $this->call(OverviewSeeder::class);
         }
 
+        if ($seedWhatWeHandleIntroSeeder) {
+            $this->call(WhatWeHandleIntroSeeder::class);
+        }
+
         if ($seedWhatWeHandleSeeder) {
             $this->call(WhatWeHandleSeeder::class);
+        }
+
+        if ($seedWhyChooseIntroSeeder) {
+            $this->call(WhyChooseIntroSeeder::class);
         }
 
         if ($seedWhyChooseSeeder) {
@@ -120,16 +142,32 @@ class DatabaseSeeder extends Seeder
             $this->call(OurPerspectiveSeeder::class);
         }
 
+        if ($seedOurBeginningIntroSeeder) {
+            $this->call(OurBeginningIntroSeeder::class);
+        }
+
         if ($seedOurBeginnings) {
             $this->call(OurBeginningSeeder::class);
+        }
+
+        if ($seedKeyMomentIntroSeeder) {
+            $this->call(KeyMomentIntroSeeder::class);
         }
 
         if ($seedKeyMoments) {
             $this->call(KeyMomentSeeder::class);
         }
 
+        if ($seedTeamIntroSeeder) {
+            $this->call(TeamIntroSeeder::class);
+        }
+
         if ($seedTeamMembers) {
             $this->call(TeamMemberSeeder::class);
+        }
+
+        if ($seedSeeTheTeamIntroSeeder) {
+            $this->call(SeeTheTeamIntroSeeder::class);
         }
 
         if ($seedTeamVideos) {
@@ -138,6 +176,10 @@ class DatabaseSeeder extends Seeder
 
         if ($seedWarehouseGalleries) {
             $this->call(WarehouseGallerySeeder::class);
+        }
+
+        if ($seedWarehouseDetails) {
+            $this->call(WarehouseDetailSeeder::class);
         }
     }
 }

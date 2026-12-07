@@ -50,13 +50,7 @@ const ICONS: Record<string, ElementType> = {
 
 const getIcon = (key: string) => ICONS[key] || MenuBook;
 
-const DynamicIcon = ({
-  iconKey,
-  sx,
-}: {
-  iconKey: string;
-  sx?: SxProps<Theme>;
-}) => {
+const DynamicIcon = ({ iconKey, sx }: { iconKey: string; sx?: SxProps<Theme> }) => {
   return createElement(getIcon(iconKey), { sx });
 };
 
@@ -377,8 +371,8 @@ export const FeaturedGuideSection = () => {
             </Typography>
 
             <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We’re preparing helpful guides and tips to support your warehousing
-              and logistics decisions. Please check back soon.
+              We’re preparing helpful guides and tips to support your warehousing and logistics
+              decisions. Please check back soon.
             </Typography>
           </Box>
         </SectionWrap>
@@ -393,9 +387,7 @@ export const FeaturedGuideSection = () => {
 
   const toggleCheck = (index: number) => {
     setCheckedItems((prev) =>
-      prev.includes(index)
-        ? prev.filter((item) => item !== index)
-        : [...prev, index],
+      prev.includes(index) ? prev.filter((item) => item !== index) : [...prev, index],
     );
   };
 
@@ -428,9 +420,7 @@ export const FeaturedGuideSection = () => {
         {modal.title}
       </Typography>
 
-      <Typography sx={MODAL_SUBTITLE_SX}>
-        {modal.subtitle}
-      </Typography>
+      <Typography sx={MODAL_SUBTITLE_SX}>{modal.subtitle}</Typography>
 
       <Box sx={SERVICES_GRID_SX}>
         {modal.services.map((service: ApiQuoteServiceOption) => {
@@ -471,17 +461,11 @@ export const FeaturedGuideSection = () => {
             onChange={(e) => setBusinessType(e.target.value)}
             sx={INPUT_SX}
           >
-            <MenuItem value="Online store or dropshipper">
-              Online store or dropshipper
-            </MenuItem>
-            <MenuItem value="Importer or wholesaler">
-              Importer or wholesaler
-            </MenuItem>
+            <MenuItem value="Online store or dropshipper">Online store or dropshipper</MenuItem>
+            <MenuItem value="Importer or wholesaler">Importer or wholesaler</MenuItem>
             <MenuItem value="Retailer">Retailer</MenuItem>
             <MenuItem value="Manufacturer">Manufacturer</MenuItem>
-            <MenuItem value="Small business or sole trader">
-              Small business or sole trader
-            </MenuItem>
+            <MenuItem value="Small business or sole trader">Small business or sole trader</MenuItem>
             <MenuItem value="Other">Other</MenuItem>
           </TextField>
         </Box>
@@ -504,24 +488,16 @@ export const FeaturedGuideSection = () => {
               onChange={(e) => setStockSize(e.target.value)}
               sx={INPUT_SX}
             >
-              <MenuItem value="Under 10 pallets">
-                Under 10 pallets
-              </MenuItem>
-              <MenuItem value="10 to 50 pallets">
-                10 to 50 pallets
-              </MenuItem>
-              <MenuItem value="50 to 200 pallets">
-                50 to 200 pallets
-              </MenuItem>
+              <MenuItem value="Under 10 pallets">Under 10 pallets</MenuItem>
+              <MenuItem value="10 to 50 pallets">10 to 50 pallets</MenuItem>
+              <MenuItem value="50 to 200 pallets">50 to 200 pallets</MenuItem>
               <MenuItem value="200+ pallets">200+ pallets</MenuItem>
               <MenuItem value="Not sure">Not sure</MenuItem>
             </TextField>
           </Box>
 
           <Box sx={FIELD_SX}>
-            <Typography sx={LABEL_SX}>
-              When do you need to start?
-            </Typography>
+            <Typography sx={LABEL_SX}>When do you need to start?</Typography>
 
             <TextField
               select
@@ -531,26 +507,16 @@ export const FeaturedGuideSection = () => {
               onChange={(e) => setStartTime(e.target.value)}
               sx={INPUT_SX}
             >
-              <MenuItem value="As soon as possible">
-                As soon as possible
-              </MenuItem>
-              <MenuItem value="Within 1 to 3 months">
-                Within 1 to 3 months
-              </MenuItem>
-              <MenuItem value="3 months or later">
-                3 months or later
-              </MenuItem>
-              <MenuItem value="Just exploring">
-                Just exploring
-              </MenuItem>
+              <MenuItem value="As soon as possible">As soon as possible</MenuItem>
+              <MenuItem value="Within 1 to 3 months">Within 1 to 3 months</MenuItem>
+              <MenuItem value="3 months or later">3 months or later</MenuItem>
+              <MenuItem value="Just exploring">Just exploring</MenuItem>
             </TextField>
           </Box>
         </Box>
 
         <Box sx={FIELD_SX}>
-          <Typography sx={LABEL_SX}>
-            Anything else we should know?
-          </Typography>
+          <Typography sx={LABEL_SX}>Anything else we should know?</Typography>
 
           <TextField
             multiline
@@ -601,22 +567,12 @@ export const FeaturedGuideSection = () => {
         >
           <Box sx={FIELD_SX}>
             <Typography sx={LABEL_SX}>Email</Typography>
-            <TextField
-              fullWidth
-              size="small"
-              type="email"
-              sx={INPUT_SX}
-            />
+            <TextField fullWidth size="small" type="email" sx={INPUT_SX} />
           </Box>
 
           <Box sx={FIELD_SX}>
             <Typography sx={LABEL_SX}>Phone</Typography>
-            <TextField
-              fullWidth
-              size="small"
-              type="tel"
-              sx={INPUT_SX}
-            />
+            <TextField fullWidth size="small" type="tel" sx={INPUT_SX} />
           </Box>
         </Box>
       </Box>
@@ -640,16 +596,11 @@ export const FeaturedGuideSection = () => {
           mb: 3,
         }}
       >
-        On the live website this goes straight to
-        sales@brisbanelogistics.com.au and our team will be in touch. This
-        prototype doesn't send anything.
+        On the live website this goes straight to sales@brisbanelogistics.com.au and our team will
+        be in touch. This prototype doesn't send anything.
       </Typography>
 
-      <AppButton
-        color="primary"
-        size="large"
-        onClick={resetModal}
-      >
+      <AppButton color="primary" size="large" onClick={resetModal}>
         Back to the website
       </AppButton>
     </Box>
@@ -663,26 +614,16 @@ export const FeaturedGuideSection = () => {
             {/* Left Column */}
             <Box sx={LEFT_COLUMN_SX}>
               <Box sx={ICON_BOX_SX}>
-                <DynamicIcon
-                  iconKey={guideData.iconKey}
-                  sx={{ fontSize: 'large' }}
-                />
+                <DynamicIcon iconKey={guideData.iconKey} sx={{ fontSize: 'large' }} />
               </Box>
 
-              <SectionEyebrow>
-                {guideData.eyebrow}
-              </SectionEyebrow>
+              <SectionEyebrow>{guideData.eyebrow}</SectionEyebrow>
 
-              <Typography
-                component="h2"
-                sx={{ ...TITLE_SX, mt: 2 }}
-              >
+              <Typography component="h2" sx={{ ...TITLE_SX, mt: 2 }}>
                 {guideData.title}
               </Typography>
 
-              <Typography sx={DESC_SX}>
-                {guideData.desc}
-              </Typography>
+              <Typography sx={DESC_SX}>{guideData.desc}</Typography>
 
               <Typography sx={PROGRESS_TEXT_SX}>
                 {readyCount} of {total} ready
@@ -690,12 +631,7 @@ export const FeaturedGuideSection = () => {
 
               <Box sx={METER_WRAP_SX}>
                 {guideData.checklist.map((_, index) => (
-                  <Box
-                    key={index}
-                    sx={meterBarSx(
-                      checkedItems.includes(index),
-                    )}
-                  />
+                  <Box key={index} sx={meterBarSx(checkedItems.includes(index))} />
                 ))}
               </Box>
             </Box>
@@ -709,11 +645,7 @@ export const FeaturedGuideSection = () => {
                   <Box
                     key={index}
                     onClick={() => toggleCheck(index)}
-                    sx={
-                      isChecked
-                        ? CHECK_ITEM_ACTIVE_SX
-                        : CHECK_ITEM_SX
-                    }
+                    sx={isChecked ? CHECK_ITEM_ACTIVE_SX : CHECK_ITEM_SX}
                   >
                     <Checkbox
                       checked={isChecked}
@@ -722,9 +654,7 @@ export const FeaturedGuideSection = () => {
                       disableRipple
                     />
 
-                    <Typography sx={CHECK_TEXT_SX}>
-                      {question}
-                    </Typography>
+                    <Typography sx={CHECK_TEXT_SX}>{question}</Typography>
                   </Box>
                 );
               })}
@@ -745,18 +675,9 @@ export const FeaturedGuideSection = () => {
       </Section>
 
       {/* Integrated Multi-Step Modal */}
-      <Modal
-        open={isModalOpen}
-        onClose={resetModal}
-        size="md"
-        hideHeader
-        paperSx={MODAL_PAPER_SX}
-      >
+      <Modal open={isModalOpen} onClose={resetModal} size="md" hideHeader paperSx={MODAL_PAPER_SX}>
         {modalStep < 3 && (
-          <IconButton
-            onClick={resetModal}
-            sx={CLOSE_BTN_SX}
-          >
+          <IconButton onClick={resetModal} sx={CLOSE_BTN_SX}>
             <Close fontSize="small" />
           </IconButton>
         )}
@@ -770,11 +691,7 @@ export const FeaturedGuideSection = () => {
           </Box>
         )}
 
-        {modalStep < 3 && (
-          <SectionEyebrow>
-            Step {modalStep + 1} of 3
-          </SectionEyebrow>
-        )}
+        {modalStep < 3 && <SectionEyebrow>Step {modalStep + 1} of 3</SectionEyebrow>}
 
         <Box sx={{ mt: 2 }}>
           {modalStep === 0 && renderStepOne()}
@@ -808,18 +725,11 @@ export const FeaturedGuideSection = () => {
             <AppButton
               color="primary"
               size="large"
-              endIcon={
-                modalStep === 2 ? <Check /> : <ArrowForward />
-              }
+              endIcon={modalStep === 2 ? <Check /> : <ArrowForward />}
               onClick={handleNext}
-              disabled={
-                modalStep === 0 &&
-                selectedServices.length === 0
-              }
+              disabled={modalStep === 0 && selectedServices.length === 0}
             >
-              {modalStep === 2
-                ? 'Request my quote'
-                : 'Continue'}
+              {modalStep === 2 ? 'Request my quote' : 'Continue'}
             </AppButton>
           </Box>
         )}

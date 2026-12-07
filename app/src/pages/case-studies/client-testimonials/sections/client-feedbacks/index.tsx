@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useCallback } from 'react';
 import {
   Box,
@@ -194,12 +193,7 @@ const LOADING_CARD_SX: SxProps<Theme> = {
  * ===================================================================== */
 
 export const ClientFeedbacksSection = () => {
-  const {
-    data,
-    isLoading,
-    isError,
-    refetch,
-  } = useGetClientFeedbacksQuery();
+  const { data, isLoading, isError, refetch } = useGetClientFeedbacksQuery();
 
   const feedbacks: ClientFeedback[] = data?.feedbacks ?? [];
 
@@ -238,34 +232,15 @@ export const ClientFeedbacksSection = () => {
         {/* Loading State */}
         {isLoading && (
           <Box sx={LOADING_CARD_SX}>
-            <Skeleton
-              variant="circular"
-              width={56}
-              height={56}
-              sx={{ mb: 3 }}
-            />
+            <Skeleton variant="circular" width={56} height={56} sx={{ mb: 3 }} />
 
-            <Skeleton
-              variant="text"
-              width="85%"
-              height={42}
-            />
+            <Skeleton variant="text" width="85%" height={42} />
 
-            <Skeleton
-              variant="text"
-              width="65%"
-              height={42}
-              sx={{ mb: 3 }}
-            />
+            <Skeleton variant="text" width="65%" height={42} sx={{ mb: 3 }} />
 
             <Box sx={DIVIDER_SX} />
 
-            <Skeleton
-              variant="text"
-              width={180}
-              height={24}
-              sx={{ alignSelf: 'flex-start' }}
-            />
+            <Skeleton variant="text" width={180} height={24} sx={{ alignSelf: 'flex-start' }} />
           </Box>
         )}
 
@@ -281,8 +256,7 @@ export const ClientFeedbacksSection = () => {
             </Typography>
 
             <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We couldn't retrieve the client testimonials right now.
-              Please try again.
+              We couldn't retrieve the client testimonials right now. Please try again.
             </Typography>
 
             <Button
@@ -309,8 +283,7 @@ export const ClientFeedbacksSection = () => {
             </Typography>
 
             <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We're preparing client stories that highlight the support
-              and service we provide.
+              We're preparing client stories that highlight the support and service we provide.
             </Typography>
 
             <Typography
@@ -337,13 +310,9 @@ export const ClientFeedbacksSection = () => {
               <Box sx={trackSx(activeIndex, total)}>
                 {feedbacks.map((feedback) => (
                   <Box key={feedback.id} sx={slideSx(total)}>
-                    <Typography sx={QUOTE_TEXT_SX}>
-                      {feedback.quote}
-                    </Typography>
+                    <Typography sx={QUOTE_TEXT_SX}>{feedback.quote}</Typography>
 
-                    <Typography sx={META_TEXT_SX}>
-                      {feedback.meta}
-                    </Typography>
+                    <Typography sx={META_TEXT_SX}>{feedback.meta}</Typography>
                   </Box>
                 ))}
               </Box>
@@ -386,9 +355,7 @@ export const ClientFeedbacksSection = () => {
                 </IconButton>
               </Box>
 
-              <Typography sx={DISCLAIMER_SX}>
-                Client identities remain private.
-              </Typography>
+              <Typography sx={DISCLAIMER_SX}>Client identities remain private.</Typography>
             </Box>
           </Box>
         )}

@@ -31,6 +31,8 @@ import OurStoryPage from '@/pages/about-us/our-stories';
 import OurTeamPage from '@/pages/about-us/our-teams';
 import WarehouseGalleryPage from '@/pages/about-us/warehouse-teams';
 
+import NotFoundPage from '@/pages/404';
+
 export const router = createBrowserRouter([
   {
     path: '/',
@@ -68,6 +70,9 @@ export const router = createBrowserRouter([
       { path: 'about-us/our-story', Component: OurStoryPage },
       { path: 'about-us/team', Component: OurTeamPage },
       { path: 'about-us/gallery', Component: WarehouseGalleryPage },
+
+      // ── 404 Not Found ──
+      { path: '*', Component: NotFoundPage },
     ],
   },
 ]);

@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward, Image as ImageIcon } from '@mui/icons-material';
@@ -106,15 +105,7 @@ const FALLBACK_ICON_SX: SxProps<Theme> = {
  * Sub-components
  * ===================================================================== */
 
-const SafeImage = ({
-  src,
-  alt,
-  sx,
-}: {
-  src?: string | null;
-  alt: string;
-  sx?: SxProps<Theme>;
-}) => {
+const SafeImage = ({ src, alt, sx }: { src?: string | null; alt: string; sx?: SxProps<Theme> }) => {
   const [hasError, setHasError] = useState(false);
 
   if (!src || hasError) {
@@ -136,15 +127,7 @@ const SafeImage = ({
     );
   }
 
-  return (
-    <Box
-      component="img"
-      src={src}
-      alt={alt}
-      onError={() => setHasError(true)}
-      sx={sx}
-    />
-  );
+  return <Box component="img" src={src} alt={alt} onError={() => setHasError(true)} sx={sx} />;
 };
 
 /* =====================================================================
@@ -171,9 +154,7 @@ export const TailoredWarehousingSection = () => {
                   {overview.title}
                 </Typography>
 
-                <Typography sx={DESCRIPTION_SX}>
-                  {overview.description}
-                </Typography>
+                <Typography sx={DESCRIPTION_SX}>{overview.description}</Typography>
 
                 <Box component={Link} to={overview.ctaPath} sx={LINK_SX}>
                   {overview.ctaLabel}
@@ -183,11 +164,7 @@ export const TailoredWarehousingSection = () => {
 
               <Box sx={IMAGE_COLUMN_SX}>
                 <Box sx={IMAGE_WRAPPER_SX}>
-                  <SafeImage
-                    src={overview.image}
-                    alt={overview.imageAlt}
-                    sx={IMAGE_SX}
-                  />
+                  <SafeImage src={overview.image} alt={overview.imageAlt} sx={IMAGE_SX} />
                 </Box>
               </Box>
             </Box>

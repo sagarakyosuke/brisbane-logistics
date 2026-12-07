@@ -1,14 +1,6 @@
-
 import { useState } from 'react';
 
-import {
-  Box,
-  Typography,
-  Button,
-  Skeleton,
-  type SxProps,
-  type Theme,
-} from '@mui/material';
+import { Box, Typography, Button, Skeleton, type SxProps, type Theme } from '@mui/material';
 
 import {
   ArrowForward,
@@ -25,10 +17,7 @@ import { Link } from 'react-router';
 import { Section, SectionWrap } from '@/components/sections';
 import { palette, shadows } from '@/utilities/themes';
 
-import {
-  useGetCompanyUpdatesQuery,
-  type ApiCompanyUpdate,
-} from '@/utilities/hooks/api';
+import { useGetCompanyUpdatesQuery, type ApiCompanyUpdate } from '@/utilities/hooks/api';
 
 /* =====================================================================
  * Icon Mapping
@@ -40,8 +29,7 @@ const ICONS = {
   menu_book: MenuBook,
 };
 
-const getIcon = (key: string) =>
-  ICONS[key as keyof typeof ICONS] || Groups;
+const getIcon = (key: string) => ICONS[key as keyof typeof ICONS] || Groups;
 
 /* =====================================================================
  * Static styles
@@ -319,12 +307,7 @@ const SafeImage = ({
 const CompanyUpdatesLoading = () => (
   <Box sx={LOADING_CARD_SX}>
     <Box sx={LOADING_IMAGE_SX}>
-      <Skeleton
-        variant="rectangular"
-        width="100%"
-        height="100%"
-        sx={{ minHeight: 220 }}
-      />
+      <Skeleton variant="rectangular" width="100%" height="100%" sx={{ minHeight: 220 }} />
     </Box>
 
     <Box sx={LOADING_CONTENT_SX}>
@@ -338,12 +321,7 @@ const CompanyUpdatesLoading = () => (
 
       <Skeleton variant="text" width="85%" height={24} />
 
-      <Skeleton
-        variant="text"
-        width={120}
-        height={28}
-        sx={{ mt: 2 }}
-      />
+      <Skeleton variant="text" width={120} height={28} sx={{ mt: 2 }} />
     </Box>
   </Box>
 );
@@ -353,19 +331,13 @@ const CompanyUpdatesLoading = () => (
  * ===================================================================== */
 
 export const CompanyUpdatesSection = () => {
-  const {
-    data,
-    isLoading,
-    isError,
-    refetch,
-  } = useGetCompanyUpdatesQuery();
+  const { data, isLoading, isError, refetch } = useGetCompanyUpdatesQuery();
 
   const updates: ApiCompanyUpdate[] = data?.updates ?? [];
 
   return (
     <Section skipAlternate={false}>
       <SectionWrap>
-
         {/* Loading State */}
 
         {isLoading && (
@@ -387,8 +359,8 @@ export const CompanyUpdatesSection = () => {
             </Typography>
 
             <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We couldn't retrieve the latest company news and
-              announcements right now. Please try again.
+              We couldn't retrieve the latest company news and announcements right now. Please try
+              again.
             </Typography>
 
             <Button
@@ -420,13 +392,10 @@ export const CompanyUpdatesSection = () => {
             </Typography>
 
             <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We're preparing the latest company news,
-              announcements, and updates to share with you.
+              We're preparing the latest company news, announcements, and updates to share with you.
             </Typography>
 
-            <Typography sx={FALLBACK_LABEL_SX}>
-              Company Updates
-            </Typography>
+            <Typography sx={FALLBACK_LABEL_SX}>Company Updates</Typography>
           </Box>
         )}
 
@@ -438,12 +407,7 @@ export const CompanyUpdatesSection = () => {
               const Icon = getIcon(update.iconKey);
 
               return (
-                <Box
-                  key={update.id}
-                  component={Link}
-                  to={update.linkPath}
-                  sx={UPDATE_CARD_SX}
-                >
+                <Box key={update.id} component={Link} to={update.linkPath} sx={UPDATE_CARD_SX}>
                   {/* Image Column */}
 
                   <Box sx={IMAGE_WRAP_SX}>
@@ -464,26 +428,19 @@ export const CompanyUpdatesSection = () => {
                         <Icon sx={{ fontSize: 18 }} />
                       </Box>
 
-                      <Typography sx={CAT_SX}>
-                        Company update · {update.category}
-                      </Typography>
+                      <Typography sx={CAT_SX}>Company update · {update.category}</Typography>
                     </Box>
 
                     <Typography component="h3" sx={TITLE_SX}>
                       {update.title}
                     </Typography>
 
-                    <Typography sx={DESC_SX}>
-                      {update.desc}
-                    </Typography>
+                    <Typography sx={DESC_SX}>{update.desc}</Typography>
 
                     <Box className="read-more" sx={READ_MORE_SX}>
                       {update.linkLabel}
 
-                      <ArrowForward
-                        className="arrow-icon"
-                        sx={ARROW_SX}
-                      />
+                      <ArrowForward className="arrow-icon" sx={ARROW_SX} />
                     </Box>
                   </Box>
                 </Box>
@@ -491,7 +448,6 @@ export const CompanyUpdatesSection = () => {
             })}
           </Box>
         )}
-
       </SectionWrap>
     </Section>
   );

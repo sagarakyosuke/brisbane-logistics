@@ -119,7 +119,13 @@ const VALUE_DESC_SX: SxProps<Theme> = {
 export const OurBeginningsSection = () => {
   const { data: ourBeginningsData } = useGetOurBeginningsQuery();
 
-  if (!ourBeginningsData || ourBeginningsData.values.length === 0) {
+  if (!ourBeginningsData) {
+    return null;
+  }
+
+  const { intro, values } = ourBeginningsData;
+
+  if (!intro && values.length === 0) {
     return null;
   }
 
@@ -128,38 +134,46 @@ export const OurBeginningsSection = () => {
       <SectionWrap>
         <Box sx={GRID_SX}>
           <Box sx={TEXT_COLUMN_SX}>
-            <SectionEyebrow>{ourBeginningsData.eyebrow}</SectionEyebrow>
+            {intro && (
+              <>
+                <SectionEyebrow>{intro.eyebrow}</SectionEyebrow>
 
-            <Typography component="h2" sx={TITLE_SX}>
-              {ourBeginningsData.title}
-            </Typography>
+                <Typography component="h2" sx={TITLE_SX}>
+                  {intro.title}
+                </Typography>
 
-            <Typography sx={DESCRIPTION_SX}>{ourBeginningsData.description1}</Typography>
+                <Typography sx={DESCRIPTION_SX}>{intro.description1}</Typography>
 
-            <Typography sx={DESCRIPTION_SX}>{ourBeginningsData.description2}</Typography>
+                <Typography sx={DESCRIPTION_SX}>{intro.description2}</Typography>
 
-            <Box sx={BADGE_SX}>
-              <InfoOutlined sx={{ fontSize: 16 }} />
-              {ourBeginningsData.badge}
-            </Box>
+                <Box sx={BADGE_SX}>
+                  <InfoOutlined sx={{ fontSize: 16 }} />
+                  {intro.badge}
+                </Box>
+              </>
+            )}
           </Box>
 
           <Box sx={VALUES_CARD_SX}>
-            {ourBeginningsData.values.map((value) => (
-              <Box key={value.id} sx={VALUE_ITEM_SX}>
-                <Box sx={VALUE_ICON_BOX_SX}>
-                  <DynamicIcon iconKey={value.iconKey} sx={{ fontSize: 24 }} />
-                </Box>
+            {values.length > 0 ? (
+              values.map((value) => (
+                <Box key={value.id} sx={VALUE_ITEM_SX}>
+                  <Box sx={VALUE_ICON_BOX_SX}>
+                    <DynamicIcon iconKey={value.iconKey} sx={{ fontSize: 24 }} />
+                  </Box>
 
-                <Box>
-                  <Typography component="h3" sx={VALUE_TITLE_SX}>
-                    {value.title}
-                  </Typography>
+                  <Box>
+                    <Typography component="h3" sx={VALUE_TITLE_SX}>
+                      {value.title}
+                    </Typography>
 
-                  <Typography sx={VALUE_DESC_SX}>{value.desc}</Typography>
+                    <Typography sx={VALUE_DESC_SX}>{value.desc}</Typography>
+                  </Box>
                 </Box>
-              </Box>
-            ))}
+              ))
+            ) : (
+              <Typography sx={VALUE_DESC_SX}>No values are currently available.</Typography>
+            )}
           </Box>
         </Box>
       </SectionWrap>

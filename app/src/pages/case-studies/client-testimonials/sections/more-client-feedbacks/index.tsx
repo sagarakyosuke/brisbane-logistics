@@ -1,4 +1,3 @@
-
 import {
   Box,
   Typography,
@@ -8,11 +7,7 @@ import {
   type SxProps,
   type Theme,
 } from '@mui/material';
-import {
-  FormatQuote,
-  MessageOutlined,
-  Refresh,
-} from '@mui/icons-material';
+import { FormatQuote, MessageOutlined, Refresh } from '@mui/icons-material';
 import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
 import { palette } from '@/utilities/themes';
 import { useGetMoreClientFeedbacksQuery } from '@/utilities/hooks/api';
@@ -169,12 +164,7 @@ const FALLBACK_DESCRIPTION_SX: SxProps<Theme> = {
  * ===================================================================== */
 
 export const MoreClientFeedbacksSection = () => {
-  const {
-    data,
-    isLoading,
-    isError,
-    refetch,
-  } = useGetMoreClientFeedbacksQuery();
+  const { data, isLoading, isError, refetch } = useGetMoreClientFeedbacksQuery();
 
   const feedbacks: MoreFeedback[] = data?.feedbacks ?? [];
 
@@ -227,8 +217,7 @@ export const MoreClientFeedbacksSection = () => {
             </Typography>
 
             <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We couldn't retrieve the additional client testimonials right now.
-              Please try again.
+              We couldn't retrieve the additional client testimonials right now. Please try again.
             </Typography>
 
             <Button
@@ -255,8 +244,7 @@ export const MoreClientFeedbacksSection = () => {
             </Typography>
 
             <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We're preparing more stories from businesses that trust
-              our logistics services.
+              We're preparing more stories from businesses that trust our logistics services.
             </Typography>
 
             <Typography
@@ -283,16 +271,12 @@ export const MoreClientFeedbacksSection = () => {
 
                 <Box>
                   <FormatQuote sx={QUOTE_ICON_SX} />
-                  <Typography sx={QUOTE_TEXT_SX}>
-                    {feedback.quote}
-                  </Typography>
+                  <Typography sx={QUOTE_TEXT_SX}>{feedback.quote}</Typography>
                 </Box>
 
                 <Box sx={CARD_FOOTER_SX}>
                   <Divider sx={DIVIDER_SX} />
-                  <Typography sx={AUTHOR_SX}>
-                    {feedback.author}
-                  </Typography>
+                  <Typography sx={AUTHOR_SX}>{feedback.author}</Typography>
                   <Box sx={SAMPLE_BADGE_SX}>Sample</Box>
                 </Box>
               </Box>

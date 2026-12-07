@@ -1,13 +1,5 @@
-
 import { createElement, type ElementType } from 'react';
-import {
-  Box,
-  Typography,
-  Button,
-  Skeleton,
-  type SxProps,
-  type Theme,
-} from '@mui/material';
+import { Box, Typography, Button, Skeleton, type SxProps, type Theme } from '@mui/material';
 import {
   ArrowForward,
   Chat,
@@ -186,12 +178,7 @@ const FALLBACK_BUTTON_SX: SxProps<Theme> = {
  * ===================================================================== */
 
 export const WhyClientsStayWithUsSection = () => {
-  const {
-    data: values = [],
-    isLoading,
-    isError,
-    refetch,
-  } = useGetWhyClientsStayQuery();
+  const { data: values = [], isLoading, isError, refetch } = useGetWhyClientsStayQuery();
 
   /* ── Loading ───────────────────────────────────────────────────── */
 
@@ -276,8 +263,8 @@ export const WhyClientsStayWithUsSection = () => {
             </Typography>
 
             <Typography sx={FALLBACK_DESC_SX}>
-              We're preparing the information about how we support our clients.
-              Please check back soon.
+              We're preparing the information about how we support our clients. Please check back
+              soon.
             </Typography>
           </Box>
         </SectionWrap>
@@ -319,9 +306,7 @@ export const WhyClientsStayWithUsSection = () => {
                 {value.title}
               </Typography>
 
-              <Typography sx={VALUE_DESC_SX}>
-                {value.description}
-              </Typography>
+              <Typography sx={VALUE_DESC_SX}>{value.description}</Typography>
             </Box>
           ))}
         </Box>
@@ -338,9 +323,7 @@ export const WhyClientsStayWithUsSection = () => {
               See the work behind the feedback
             </Typography>
 
-            <Typography sx={CTA_DESC_SX}>
-              Read how we handle real logistics challenges.
-            </Typography>
+            <Typography sx={CTA_DESC_SX}>Read how we handle real logistics challenges.</Typography>
           </Box>
 
           <Box component={Link} to="/contact" sx={CTA_LINK_SX}>

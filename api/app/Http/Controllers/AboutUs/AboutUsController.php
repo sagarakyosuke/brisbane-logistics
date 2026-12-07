@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\AboutUs;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\AboutUs\KeyMomentIntroResource;
 use Illuminate\Http\JsonResponse;
 
 /* ── Models ───────────────────────────────────────────────────────── */
@@ -19,15 +20,25 @@ use App\Http\Resources\AboutUs\WhatWeHandleResource;
 use App\Http\Resources\AboutUs\WhyChooseResource;
 use App\Http\Resources\AboutUs\OurBeginningResource;
 use App\Http\Resources\AboutUs\KeyMomentResource;
+use App\Http\Resources\AboutUs\OurBeginningIntroResource;
 use App\Http\Resources\AboutUs\OurPerspectiveResource;
+use App\Http\Resources\AboutUs\TeamIntroResource;
 use App\Http\Resources\AboutUs\TeamMemberResource;
 use App\Http\Resources\AboutUs\TeamVideoResource;
 use App\Http\Resources\AboutUs\WarehouseDetailResource;
 use App\Http\Resources\AboutUs\WarehouseGalleryResource;
+use App\Http\Resources\AboutUs\WhatWeHandleIntroResource;
+use App\Http\Resources\AboutUs\WhyChooseIntroResource;
+use App\Models\AboutUs\KeyMomentIntro;
+use App\Models\AboutUs\OurBeginningIntro;
+use App\Models\AboutUs\SeeTheTeamIntro;
+use App\Models\AboutUs\TeamIntro;
 use App\Models\AboutUs\TeamMember;
 use App\Models\AboutUs\TeamVideo;
 use App\Models\AboutUs\WarehouseDetail;
 use App\Models\AboutUs\WarehouseGallery;
+use App\Models\AboutUs\WhatWeHandleIntro;
+use App\Models\AboutUs\WhyChooseIntro;
 
 class AboutUsController extends Controller
 {
@@ -42,20 +53,22 @@ class AboutUsController extends Controller
 
     public function whatWeHandle(): JsonResponse
     {
+        $intro = WhatWeHandleIntro::where('key', 'main')->first();
+
         return response()->json([
-            'eyebrow' => 'What we handle',
-            'title' => 'From goods arriving to orders going out.',
+            'intro' => $intro ? new WhatWeHandleIntroResource($intro) : null,
             'items' => WhatWeHandleResource::collection(
                 WhatWeHandle::orderBy('sort_order')->get()
             ),
         ]);
     }
-
+    
     public function whyChoose(): JsonResponse
     {
+        $intro = WhyChooseIntro::where('key', 'main')->first();
+
         return response()->json([
-            'eyebrow' => 'Why choose Brisbane Logistics',
-            'title' => 'Our values, in practice.',
+            'intro' => $intro ? new WhyChooseIntroResource($intro) : null,
             'values' => WhyChooseResource::collection(
                 WhyChoose::orderBy('sort_order')->get()
             ),
@@ -64,24 +77,22 @@ class AboutUsController extends Controller
 
     public function ourBeginnings(): JsonResponse
     {
+        $intro = OurBeginningIntro::where('key', 'main')->first();
+
         return response()->json([
-            'eyebrow' => 'Our beginnings',
-            'title' => 'Where it began.',
-            'description1' => 'Brisbane Logistics was founded to deliver practical, people-focused 3PL solutions for Australian businesses.',
-            'description2' => "Our story is one of steady growth, strong partnerships and a commitment to looking after our clients' stock as if it were our own.",
-            'badge' => 'Founding details to be confirmed',
+            'intro' => $intro ? new OurBeginningIntroResource($intro) : null,
             'values' => OurBeginningResource::collection(
                 OurBeginning::orderBy('sort_order')->get()
             ),
         ]);
     }
-
+    
     public function keyMoments(): JsonResponse
     {
+        $intro = KeyMomentIntro::where('key', 'main')->first();
+
         return response()->json([
-            'eyebrow' => 'Key moments',
-            'title' => 'The moments that shaped the business.',
-            'subtitle' => 'A timeline of important milestones in the Brisbane Logistics story.',
+            'intro' => $intro ? new KeyMomentIntroResource($intro) : null,
             'moments' => KeyMomentResource::collection(
                 KeyMoment::orderBy('sort_order')->get()
             ),
@@ -99,9 +110,10 @@ class AboutUsController extends Controller
 
     public function meetOurTeam(): JsonResponse
     {
+        $intro = TeamIntro::where('key', 'main')->first();
+
         return response()->json([
-            'eyebrow' => 'Meet our team',
-            'title' => 'Meet your Brisbane Logistics team.',
+            'intro' => $intro ? new TeamIntroResource($intro) : null,
             'members' => TeamMemberResource::collection(
                 TeamMember::orderBy('sort_order')->get()
             ),
@@ -110,9 +122,11 @@ class AboutUsController extends Controller
 
     public function seeTheTeam(): JsonResponse
     {
+        $intro = SeeTheTeamIntro::where('key', 'main')->first();
+
         return response()->json([
-            'eyebrow' => 'See the team at work',
-            'title' => 'A closer look at our people and operations.',
+            'eyebrow' => $intro?->eyebrow,
+            'title' => $intro?->title,
             'videos' => TeamVideoResource::collection(
                 TeamVideo::orderBy('sort_order')->get()
             ),

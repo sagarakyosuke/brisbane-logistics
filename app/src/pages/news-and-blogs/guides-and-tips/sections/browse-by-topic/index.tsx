@@ -1,14 +1,6 @@
-
 import { createElement, type ElementType } from 'react';
 
-import {
-  Box,
-  Typography,
-  Button,
-  Skeleton,
-  type SxProps,
-  type Theme,
-} from '@mui/material';
+import { Box, Typography, Button, Skeleton, type SxProps, type Theme } from '@mui/material';
 
 import {
   ArrowForward,
@@ -37,13 +29,7 @@ const ICONS: Record<string, ElementType> = {
   local_shipping: LocalShipping,
 };
 
-const DynamicIcon = ({
-  iconKey,
-  sx,
-}: {
-  iconKey: string;
-  sx?: SxProps<Theme>;
-}) => {
+const DynamicIcon = ({ iconKey, sx }: { iconKey: string; sx?: SxProps<Theme> }) => {
   const Icon = ICONS[iconKey] || Warehouse;
 
   return createElement(Icon, { sx });
@@ -186,12 +172,7 @@ const FALLBACK_LABEL_SX: SxProps<Theme> = {
  * ===================================================================== */
 
 export const BrowseByTopicSection = () => {
-  const {
-    data,
-    isLoading,
-    isError,
-    refetch,
-  } = useGetBrowseByTopicQuery();
+  const { data, isLoading, isError, refetch } = useGetBrowseByTopicQuery();
 
   const topics = data?.topics ?? [];
 
@@ -227,12 +208,7 @@ export const BrowseByTopicSection = () => {
                 <Skeleton variant="text" width="100%" />
                 <Skeleton variant="text" width="75%" />
 
-                <Skeleton
-                  variant="text"
-                  width="35%"
-                  height={24}
-                  sx={{ mt: 2 }}
-                />
+                <Skeleton variant="text" width="35%" height={24} sx={{ mt: 2 }} />
               </Box>
             ))}
           </Box>
@@ -255,17 +231,14 @@ export const BrowseByTopicSection = () => {
                 <Refresh sx={{ fontSize: 34 }} />
               </Box>
 
-              <Typography sx={FALLBACK_LABEL_SX}>
-                Guides & Tips
-              </Typography>
+              <Typography sx={FALLBACK_LABEL_SX}>Guides & Tips</Typography>
 
               <Typography component="h2" sx={FALLBACK_TITLE_SX}>
                 Unable to load topics
               </Typography>
 
               <Typography sx={FALLBACK_DESCRIPTION_SX}>
-                We couldn't load the available topics right now.
-                Please try again in a moment.
+                We couldn't load the available topics right now. Please try again in a moment.
               </Typography>
 
               <Button
@@ -310,18 +283,15 @@ export const BrowseByTopicSection = () => {
                 <Warehouse sx={{ fontSize: 34 }} />
               </Box>
 
-              <Typography sx={FALLBACK_LABEL_SX}>
-                Guides & Tips
-              </Typography>
+              <Typography sx={FALLBACK_LABEL_SX}>Guides & Tips</Typography>
 
               <Typography component="h2" sx={FALLBACK_TITLE_SX}>
                 Topics are coming soon
               </Typography>
 
               <Typography sx={FALLBACK_DESCRIPTION_SX}>
-                We're preparing useful topics and practical insights
-                to help you better understand warehousing, inventory
-                management, and logistics.
+                We're preparing useful topics and practical insights to help you better understand
+                warehousing, inventory management, and logistics.
               </Typography>
             </Box>
           </Box>
@@ -343,26 +313,16 @@ export const BrowseByTopicSection = () => {
 
         <Box sx={GRID_SX}>
           {topics.map((topic) => (
-            <Box
-              key={topic.id}
-              component={Link}
-              to={topic.path}
-              sx={CARD_SX}
-            >
+            <Box key={topic.id} component={Link} to={topic.path} sx={CARD_SX}>
               <Box sx={ICON_BOX_SX}>
-                <DynamicIcon
-                  iconKey={topic.iconKey}
-                  sx={{ fontSize: 32 }}
-                />
+                <DynamicIcon iconKey={topic.iconKey} sx={{ fontSize: 32 }} />
               </Box>
 
               <Typography component="h3" sx={CARD_TITLE_SX}>
                 {topic.title}
               </Typography>
 
-              <Typography sx={CARD_DESC_SX}>
-                {topic.desc}
-              </Typography>
+              <Typography sx={CARD_DESC_SX}>{topic.desc}</Typography>
 
               <Box sx={LINK_SX}>
                 Explore

@@ -617,10 +617,6 @@ export const CaseStudySection = () => {
           <Section key={study.id}>
             <SectionWrap>
               <Box sx={CARD_SX}>
-                {/* ----------------------------------------------------- */}
-                {/* Images */}
-                {/* ----------------------------------------------------- */}
-
                 <Box sx={IMAGE_GRID_SX}>
                   {studyImages.map((img, index) => (
                     <Box

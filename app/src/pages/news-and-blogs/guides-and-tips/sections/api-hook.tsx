@@ -1,4 +1,3 @@
-
 import { apiSlice } from '@/utilities/hooks/api/slice';
 
 /* =====================================================================
@@ -87,8 +86,5 @@ export const guidesAndTipsApi = apiSlice.injectEndpoints({
  * API Hooks
  * ===================================================================== */
 
-export const {
-  useGetFeaturedGuideQuery,
-  useGetBrowseByTopicQuery,
-  useGetPracticalGuidesQuery,
-} = guidesAndTipsApi;
+export const { useGetFeaturedGuideQuery, useGetBrowseByTopicQuery, useGetPracticalGuidesQuery } =
+  guidesAndTipsApi;

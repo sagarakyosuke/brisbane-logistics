@@ -21,7 +21,6 @@ use App\Http\Controllers\Users\AuthenticationController;
 */
 
 Route::prefix('cipher')->group(function () {
-
     Route::post('/encrypt', [
         EncryptionController::class,
         'encrypt',
@@ -31,7 +30,6 @@ Route::prefix('cipher')->group(function () {
         EncryptionController::class,
         'decrypt',
     ]);
-
 });
 
 /*
