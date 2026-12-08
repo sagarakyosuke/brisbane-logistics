@@ -1,35 +1,10 @@
+
 import { apiSlice } from '@/utilities/hooks/api/slice';
 
-export interface ApiFaqQuestion {
-  question: string;
-  answer: string;
-}
-
-export interface ApiFaqTopic {
-  id: string;
-  title: string;
-  desc: string;
-  iconKey: string;
-  questions: ApiFaqQuestion[];
-}
-
-export interface FaqsResponse {
-  title: string;
-  subtitle: string;
-  topics: ApiFaqTopic[];
-}
-
-export interface ApiUsefulGuideItem {
-  id: string;
-  title: string;
-  desc: string;
-  iconKey: string;
-  path: string;
-}
-
-export interface UsefulGuideResponse {
-  guides: ApiUsefulGuideItem[];
-}
+import type {
+  FaqsResponse,
+  UsefulGuideResponse,
+} from '@/utilities/data/faqs/what-do-you-need';
 
 export const faqsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -37,6 +12,7 @@ export const faqsApi = apiSlice.injectEndpoints({
       query: () => '/faqs/what-do-you-need',
       providesTags: ['Faqs'],
     }),
+
     getUsefulGuide: builder.query<UsefulGuideResponse, void>({
       query: () => '/faqs/useful-guide',
       providesTags: ['Faqs'],
@@ -45,3 +21,5 @@ export const faqsApi = apiSlice.injectEndpoints({
 });
 
 export const { useGetWhatDoYouNeedQuery, useGetUsefulGuideQuery } = faqsApi;
+
+export type { FaqsResponse, UsefulGuideResponse };

@@ -1,3 +1,4 @@
+
 import { createElement, type ElementType } from 'react';
 import { Box, Typography, Button, Skeleton, type SxProps, type Theme } from '@mui/material';
 import {
@@ -13,6 +14,7 @@ import { Link } from 'react-router';
 import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
 import { palette } from '@/utilities/themes';
 import { useGetWhyClientsStayQuery } from '@/utilities/hooks/api';
+import type { WhyClientValue } from '@/utilities/data/case-studies/client-testimonials/why-clients-stay-with-us';
 
 /* =====================================================================
  * Icon Mapping
@@ -28,7 +30,7 @@ const ICONS: Record<string, ElementType> = {
 const getIcon = (key: string) => ICONS[key] || Chat;
 
 /* =====================================================================
- * Static styles
+ * Static Styles
  * ===================================================================== */
 
 const GRID_SX: SxProps<Theme> = {
@@ -178,7 +180,14 @@ const FALLBACK_BUTTON_SX: SxProps<Theme> = {
  * ===================================================================== */
 
 export const WhyClientsStayWithUsSection = () => {
-  const { data: values = [], isLoading, isError, refetch } = useGetWhyClientsStayQuery();
+  const {
+    data: response = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useGetWhyClientsStayQuery();
+
+  const values: WhyClientValue[] = response;
 
   /* ── Loading ───────────────────────────────────────────────────── */
 
@@ -323,7 +332,9 @@ export const WhyClientsStayWithUsSection = () => {
               See the work behind the feedback
             </Typography>
 
-            <Typography sx={CTA_DESC_SX}>Read how we handle real logistics challenges.</Typography>
+            <Typography sx={CTA_DESC_SX}>
+              Read how we handle real logistics challenges.
+            </Typography>
           </Box>
 
           <Box component={Link} to="/contact" sx={CTA_LINK_SX}>

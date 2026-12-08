@@ -7,10 +7,12 @@ export {
   useGetPreviousCaseStudiesQuery,
 } from '@/pages/case-studies/sections/api-hook';
 
+
 export {
   useGetTheResultQuery,
   type TheResultResponse,
 } from '@/pages/case-studies/urgent-delivery/sections/api-hook';
+
 
 export {
   useGetClientFeedbacksQuery,
@@ -18,13 +20,14 @@ export {
   useGetWhyClientsStayQuery,
   type ClientFeedbacksResponse,
   type MoreClientFeedbacksResponse,
-  type ApiWhyClientsStayResponse,
+  type MoreFeedback,
+  type WhyClientValue,
 } from '@/pages/case-studies/client-testimonials/sections/api-hook';
 
 export {
   useGetArticlesQuery,
-  type ArticlesResponse,
   type ApiArticle,
+  type ArticlesResponse,
 } from '@/pages/news-and-blogs/sections/api-hook';
 
 export {
@@ -48,6 +51,7 @@ export {
   type FaqsResponse,
   type UsefulGuideResponse,
 } from '@/pages/faqs/sections/api-hook';
+
 
 export {
   useGetOverviewQuery,

@@ -1,3 +1,4 @@
+
 import { useState, createElement, type ElementType } from 'react';
 import {
   alpha,
@@ -28,10 +29,11 @@ import { AppButton } from '@/components/buttons';
 import { Modal } from '@/components/dialogs/modals';
 import { palette, shadows } from '@/utilities/themes';
 import { useGetTheResultQuery } from '@/utilities/hooks/api';
+import type { ApiTheResultItem } from '@/utilities/data/case-studies/urgent-delivery/the-result';
 
-/* =====================================================================
+/* ==========================================================================
  * Icon Mapping
- * ===================================================================== */
+ * ========================================================================== */
 
 const ICONS: Record<string, ElementType> = {
   access_time: AccessTime,
@@ -39,9 +41,9 @@ const ICONS: Record<string, ElementType> = {
 
 const getIcon = (key?: string) => (key ? ICONS[key] : undefined) || ImageIcon;
 
-/* =====================================================================
- * Static styles
- * ===================================================================== */
+/* ==========================================================================
+ * Static Styles
+ * ========================================================================== */
 
 const GALLERY_GRID_SX: SxProps<Theme> = {
   display: 'grid',
@@ -281,9 +283,9 @@ const LIGHTBOX_CLOSE_SX: SxProps<Theme> = {
   '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' },
 };
 
-/* =====================================================================
- * Fallback styles
- * ===================================================================== */
+/* ==========================================================================
+ * Fallback Styles
+ * ========================================================================== */
 
 const FALLBACK_WRAP_SX: SxProps<Theme> = {
   position: 'relative',
@@ -392,9 +394,9 @@ const EMPTY_CONTENT_SX: SxProps<Theme> = {
   fontStyle: 'italic',
 };
 
-/* =====================================================================
+/* ==========================================================================
  * Fallback Components
- * ===================================================================== */
+ * ========================================================================== */
 
 const EmptyState = ({ onBack }: { onBack: () => void }) => (
   <Section>
@@ -407,6 +409,7 @@ const EmptyState = ({ onBack }: { onBack: () => void }) => (
             right: -80,
           }}
         />
+
         <Box
           sx={{
             ...FALLBACK_DECORATION_SX,
@@ -488,6 +491,7 @@ const LoadingState = () => (
           height={68}
           sx={{ mx: 'auto', mb: 3, borderRadius: '20px' }}
         />
+
         <Skeleton width="55%" height={22} sx={{ mx: 'auto' }} />
         <Skeleton width="80%" height={48} sx={{ mx: 'auto', mt: 1 }} />
         <Skeleton width="65%" height={24} sx={{ mx: 'auto', mt: 1 }} />
@@ -563,9 +567,9 @@ const ErrorState = ({ onRetry, onBack }: { onRetry: () => void; onBack: () => vo
   </Section>
 );
 
-/* =====================================================================
+/* ==========================================================================
  * Component
- * ===================================================================== */
+ * ========================================================================== */
 
 export const TheResultSection = () => {
   const navigate = useNavigate();
@@ -575,7 +579,7 @@ export const TheResultSection = () => {
   const [activeImage, setActiveImage] = useState<string | null>(null);
   const [brokenImages, setBrokenImages] = useState<string[]>([]);
 
-  const results = data?.results ?? [];
+  const results: ApiTheResultItem[] = data?.results ?? [];
 
   if (isLoading) {
     return <LoadingState />;

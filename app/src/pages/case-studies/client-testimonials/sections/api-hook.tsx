@@ -1,33 +1,15 @@
+
 import { apiSlice } from '@/utilities/hooks/api/slice';
 
-export interface ApiClientFeedback {
-  id: number;
-  quote: string;
-  meta: string;
-}
+import type { ClientFeedbacksResponse } from '@/utilities/data/case-studies/client-testimonials/client-feedbacks';
 
-export interface ApiMoreClientFeedback {
-  id: number;
-  quote: string;
-  author: string;
-  tag: string;
-}
+import type { MoreFeedback, MoreClientFeedbacksResponse } from '@/utilities/data/case-studies/client-testimonials/more-client-feedbacks';
 
-export interface ApiWhyClientsStayResponse {
-  id: string;
-  key: string;
-  title: string;
-  description: string;
-  iconKey: string;
-}
+import type { WhyClientValue } from '@/utilities/data/case-studies/client-testimonials/why-clients-stay-with-us';
 
-export interface ClientFeedbacksResponse {
-  feedbacks: ApiClientFeedback[];
-}
-
-export interface MoreClientFeedbacksResponse {
-  feedbacks: ApiMoreClientFeedback[];
-}
+/* =====================================================================
+ * API
+ * ===================================================================== */
 
 export const clientTestimonialsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -35,19 +17,36 @@ export const clientTestimonialsApi = apiSlice.injectEndpoints({
       query: () => '/case-studies/client-feedbacks',
       providesTags: ['CaseStudies'],
     }),
+
     getMoreClientFeedbacks: builder.query<MoreClientFeedbacksResponse, void>({
       query: () => '/case-studies/more-client-feedbacks',
       providesTags: ['CaseStudies'],
     }),
-    getWhyClientsStay: builder.query<ApiWhyClientsStayResponse[], void>({
+
+    getWhyClientsStay: builder.query<WhyClientValue[], void>({
       query: () => '/case-studies/why-clients-stay-with-us',
       providesTags: ['CaseStudies'],
     }),
   }),
 });
 
+/* =====================================================================
+ * Hooks
+ * ===================================================================== */
+
 export const {
   useGetClientFeedbacksQuery,
   useGetMoreClientFeedbacksQuery,
   useGetWhyClientsStayQuery,
 } = clientTestimonialsApi;
+
+/* =====================================================================
+ * Types
+ * ===================================================================== */
+
+export type {
+  ClientFeedbacksResponse,
+  MoreClientFeedbacksResponse,
+  MoreFeedback,
+  WhyClientValue,
+};

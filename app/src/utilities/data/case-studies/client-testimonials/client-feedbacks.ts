@@ -7,3 +7,7 @@ export interface ClientFeedback {
   quote: string;
   meta: string;
 }
+
+export interface ClientFeedbacksResponse {
+  feedbacks: ClientFeedback[];
+}

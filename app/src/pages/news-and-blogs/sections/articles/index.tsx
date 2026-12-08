@@ -16,7 +16,8 @@ import { Section, SectionWrap } from '@/components/sections';
 import { Modal } from '@/components/dialogs/modals';
 import { palette, shadows } from '@/utilities/themes';
 
-import { useGetArticlesQuery, type ApiArticle } from '@/utilities/hooks/api';
+import { useGetArticlesQuery } from '@/utilities/hooks/api';
+import type { ApiArticle } from '@/utilities/data/news-and-blogs/articles';
 
 /* =====================================================================
  * Static styles

@@ -1,3 +1,4 @@
+
 import { useState, useRef, createElement, type ElementType } from 'react';
 import { Box, Typography, Skeleton, type SxProps, type Theme } from '@mui/material';
 import {
@@ -19,6 +20,8 @@ import { Section, SectionWrap } from '@/components/sections';
 import { AppButton } from '@/components/buttons';
 import { palette, shadows } from '@/utilities/themes';
 import { useGetWhatDoYouNeedQuery } from '@/utilities/hooks/api';
+
+import type { ApiFaqTopic } from '@/utilities/data/faqs/what-do-you-need';
 
 /* =====================================================================
  * Fixed FAQ Topic IDs
@@ -320,9 +323,10 @@ export const WhatDoYouNeedSection = () => {
    * API data
    * ------------------------------------------------------------------- */
 
-  const topics = data?.topics ?? [];
+  const topics: ApiFaqTopic[] = data?.topics ?? [];
 
-  const getTopic = (topicId: string) => topics.find((topic) => topic.id === topicId);
+  const getTopic = (topicId: string): ApiFaqTopic | undefined =>
+    topics.find((topic) => topic.id === topicId);
 
   const firstAvailableTopic = TOPIC_IDS.map((topicId) => getTopic(topicId)).find(
     (topic) => topic !== undefined,

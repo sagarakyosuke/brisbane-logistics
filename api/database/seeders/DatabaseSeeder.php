@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
          * Toggle true/false to choose which seeders run.
          * ===================================================================== */
 
-        $seedUser                    = false;
+        $seedUser                    = true;
         $seedCaseStudies             = false;
         $seedCaseStudyResults        = false;
         $seedArticles                = false;

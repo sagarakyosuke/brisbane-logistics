@@ -8,3 +8,7 @@ export interface MoreFeedback {
   author: string;
   tag: string;
 }
+
+export interface MoreClientFeedbacksResponse {
+  feedbacks: MoreFeedback[];
+}

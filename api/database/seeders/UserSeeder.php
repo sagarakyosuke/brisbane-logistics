@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
                 'fullname' => 'Paul John M. Sager',
                 'email' => 'pauljohn@therightoutsource.com',
                 'username' => 'sagara_kyosuke',
-                'password' => env('SUPER_ADMIN_PASSWORD'),
+                'password' => 'M@trix103!',
                 'role' => UserRole::SUPER_ADMIN,
             ],
         ];

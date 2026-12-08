@@ -1,7 +1,6 @@
+
 import { apiSlice } from '@/utilities/hooks/api/slice';
 import type { TheResultResponse } from '@/utilities/data/case-studies/urgent-delivery/the-result';
-
-export type { TheResultResponse } from '@/utilities/data/case-studies/urgent-delivery/the-result';
 
 export const theResultApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -13,3 +12,5 @@ export const theResultApi = apiSlice.injectEndpoints({
 });
 
 export const { useGetTheResultQuery } = theResultApi;
+
+export type { TheResultResponse };
