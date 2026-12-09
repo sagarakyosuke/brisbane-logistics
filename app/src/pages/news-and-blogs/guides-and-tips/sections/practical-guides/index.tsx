@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 import { Box, Typography, Button, Skeleton, type SxProps, type Theme } from '@mui/material';
@@ -160,40 +159,15 @@ export const PracticalGuidesSection = () => {
         <SectionWrap>
           <Box sx={FALLBACK_CARD_SX}>
             <Box sx={{ width: '100%', maxWidth: 480 }}>
-              <Skeleton
-                variant="circular"
-                width={68}
-                height={68}
-                sx={{ mx: 'auto', mb: 2 }}
-              />
+              <Skeleton variant="circular" width={68} height={68} sx={{ mx: 'auto', mb: 2 }} />
 
-              <Skeleton
-                variant="text"
-                width="120px"
-                height={24}
-                sx={{ mx: 'auto', mb: 1 }}
-              />
+              <Skeleton variant="text" width="120px" height={24} sx={{ mx: 'auto', mb: 1 }} />
 
-              <Skeleton
-                variant="text"
-                width="75%"
-                height={42}
-                sx={{ mx: 'auto', mb: 2 }}
-              />
+              <Skeleton variant="text" width="75%" height={42} sx={{ mx: 'auto', mb: 2 }} />
 
-              <Skeleton
-                variant="text"
-                width="100%"
-                height={24}
-                sx={{ mx: 'auto' }}
-              />
+              <Skeleton variant="text" width="100%" height={24} sx={{ mx: 'auto' }} />
 
-              <Skeleton
-                variant="text"
-                width="85%"
-                height={24}
-                sx={{ mx: 'auto', mb: 3 }}
-              />
+              <Skeleton variant="text" width="85%" height={24} sx={{ mx: 'auto', mb: 3 }} />
 
               <Box sx={{ ...LIST_WRAPPER_SX, mt: 2 }}>
                 {[1, 2, 3].map((item) => (

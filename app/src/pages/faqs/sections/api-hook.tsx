@@ -1,10 +1,6 @@
-
 import { apiSlice } from '@/utilities/hooks/api/slice';
 
-import type {
-  FaqsResponse,
-  UsefulGuideResponse,
-} from '@/utilities/data/faqs/what-do-you-need';
+import type { FaqsResponse, UsefulGuideResponse } from '@/utilities/data/faqs/what-do-you-need';
 
 export const faqsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({

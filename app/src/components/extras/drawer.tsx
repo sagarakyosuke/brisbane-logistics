@@ -1,4 +1,3 @@
-
 import {
   Accordion,
   AccordionDetails,
@@ -9,13 +8,7 @@ import {
   Typography,
 } from '@mui/material';
 
-import {
-  ArrowForward,
-  Close,
-  ExpandMore,
-  LocalShipping,
-  Person,
-} from '@mui/icons-material';
+import { ArrowForward, Close, ExpandMore, LocalShipping, Person } from '@mui/icons-material';
 
 import { useLocation, useNavigate } from 'react-router';
 
@@ -51,8 +44,7 @@ const LABEL_TO_PATH: Record<string, string> = {
   'About Us': '/about',
 };
 
-const labelToPath = (label: string): string =>
-  LABEL_TO_PATH[label] ?? '/';
+const labelToPath = (label: string): string => LABEL_TO_PATH[label] ?? '/';
 
 /* =====================================================================
  * Shared styles
@@ -196,8 +188,7 @@ const CLOSE_BUTTON_SX = {
   position: 'fixed',
   top: 'calc(env(safe-area-inset-top, 0px) + 16px)',
   right: 16,
-  zIndex: (theme: { zIndex: { modal: number } }) =>
-    theme.zIndex.modal + 2,
+  zIndex: (theme: { zIndex: { modal: number } }) => theme.zIndex.modal + 2,
   width: 40,
   height: 40,
   border: `1px solid ${palette.line}`,
@@ -314,23 +305,13 @@ export const Drawer = ({ open, onClose }: DrawerProps) => {
   const isPathActive = (path: string) => {
     if (path === '/') return currentPath === '/';
 
-    return (
-      currentPath === path ||
-      currentPath.startsWith(`${path}/`)
-    );
+    return currentPath === path || currentPath.startsWith(`${path}/`);
   };
 
-  const isLinkActive = (
-    parentPath: string,
-    items?: { path?: string }[],
-  ) => {
+  const isLinkActive = (parentPath: string, items?: { path?: string }[]) => {
     if (isPathActive(parentPath)) return true;
 
-    return (
-      items?.some((item) =>
-        item.path ? isPathActive(item.path) : false,
-      ) ?? false
-    );
+    return items?.some((item) => (item.path ? isPathActive(item.path) : false)) ?? false;
   };
 
   return (
@@ -350,11 +331,7 @@ export const Drawer = ({ open, onClose }: DrawerProps) => {
       }}
     >
       {/* Floating Close Button */}
-      <IconButton
-        onClick={onClose}
-        aria-label="Close menu"
-        sx={CLOSE_BUTTON_SX}
-      >
+      <IconButton onClick={onClose} aria-label="Close menu" sx={CLOSE_BUTTON_SX}>
         <Close fontSize="small" />
       </IconButton>
 
@@ -366,18 +343,12 @@ export const Drawer = ({ open, onClose }: DrawerProps) => {
       </Box>
 
       {/* Navigation */}
-      <Box
-        component="nav"
-        aria-label="Mobile navigation"
-        sx={NAV_SCROLL_SX}
-      >
+      <Box component="nav" aria-label="Mobile navigation" sx={NAV_SCROLL_SX}>
         {navLinks.map((link) => {
           const parentPath = link.path ?? labelToPath(link.label);
           const active = isLinkActive(parentPath, link.items);
 
-          const activeColor = active
-            ? palette.orange
-            : palette.navy;
+          const activeColor = active ? palette.orange : palette.navy;
 
           // No sub-items: regular navigation button
           if (!link.items || link.items.length === 0) {
@@ -427,10 +398,7 @@ export const Drawer = ({ open, onClose }: DrawerProps) => {
                 </Typography>
               </AccordionSummary>
 
-              <AccordionDetails
-                id={`${link.label}-navigation-content`}
-                sx={ACCORDION_DETAILS_SX}
-              >
+              <AccordionDetails id={`${link.label}-navigation-content`} sx={ACCORDION_DETAILS_SX}>
                 {link.items.map((item) => {
                   const Icon = item.icon;
                   const itemPath = item.path ?? parentPath;
@@ -442,9 +410,7 @@ export const Drawer = ({ open, onClose }: DrawerProps) => {
                       color="ghost"
                       size="medium"
                       onClick={() => go(itemPath)}
-                      aria-current={
-                        isItemActive ? 'page' : undefined
-                      }
+                      aria-current={isItemActive ? 'page' : undefined}
                       sx={{
                         ...SUB_ITEM_BUTTON_SX,
                         ...(isItemActive && {
@@ -459,10 +425,7 @@ export const Drawer = ({ open, onClose }: DrawerProps) => {
                       }}
                     >
                       {Icon && (
-                        <Box
-                          className="dd-icon-box"
-                          sx={SUB_ITEM_ICON_SX}
-                        >
+                        <Box className="dd-icon-box" sx={SUB_ITEM_ICON_SX}>
                           <Icon sx={{ fontSize: 16 }} />
                         </Box>
                       )}
@@ -508,21 +471,11 @@ export const Drawer = ({ open, onClose }: DrawerProps) => {
 
         {/* Client Portals */}
         <Box sx={PORTAL_CONTAINER_SX}>
-          <AppButton
-            color="ghost"
-            size="small"
-            startIcon={<Person />}
-            sx={PORTAL_LINK_SX}
-          >
+          <AppButton color="ghost" size="small" startIcon={<Person />} sx={PORTAL_LINK_SX}>
             Client Portal Login
           </AppButton>
 
-          <AppButton
-            color="ghost"
-            size="small"
-            startIcon={<LocalShipping />}
-            sx={PORTAL_LINK_SX}
-          >
+          <AppButton color="ghost" size="small" startIcon={<LocalShipping />} sx={PORTAL_LINK_SX}>
             BL Express Tracking
           </AppButton>
         </Box>

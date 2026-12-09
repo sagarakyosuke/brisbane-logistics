@@ -1,4 +1,3 @@
-
 import { useState, useMemo } from 'react';
 
 import {
@@ -421,40 +420,15 @@ export const ArticlesSection = () => {
         <SectionWrap>
           <Box sx={FALLBACK_CARD_SX}>
             <Box sx={{ width: '100%', maxWidth: 560 }}>
-              <Skeleton
-                variant="circular"
-                width={68}
-                height={68}
-                sx={{ mx: 'auto', mb: 2 }}
-              />
+              <Skeleton variant="circular" width={68} height={68} sx={{ mx: 'auto', mb: 2 }} />
 
-              <Skeleton
-                variant="text"
-                width="120px"
-                height={24}
-                sx={{ mx: 'auto', mb: 1 }}
-              />
+              <Skeleton variant="text" width="120px" height={24} sx={{ mx: 'auto', mb: 1 }} />
 
-              <Skeleton
-                variant="text"
-                width="75%"
-                height={42}
-                sx={{ mx: 'auto', mb: 2 }}
-              />
+              <Skeleton variant="text" width="75%" height={42} sx={{ mx: 'auto', mb: 2 }} />
 
-              <Skeleton
-                variant="text"
-                width="100%"
-                height={24}
-                sx={{ mx: 'auto' }}
-              />
+              <Skeleton variant="text" width="100%" height={24} sx={{ mx: 'auto' }} />
 
-              <Skeleton
-                variant="text"
-                width="85%"
-                height={24}
-                sx={{ mx: 'auto', mb: 3 }}
-              />
+              <Skeleton variant="text" width="85%" height={24} sx={{ mx: 'auto', mb: 3 }} />
 
               <Box
                 sx={{
@@ -510,8 +484,8 @@ export const ArticlesSection = () => {
             </Typography>
 
             <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We couldn't load our articles right now. Something interrupted the request. Please
-              try again in a moment.
+              We couldn't load our articles right now. Something interrupted the request. Please try
+              again in a moment.
             </Typography>
 
             <Button
@@ -662,9 +636,7 @@ export const ArticlesSection = () => {
                   {featured.title}
                 </Typography>
 
-                <Typography sx={{ color: '#d4d8f3', mb: 3 }}>
-                  {featured.description}
-                </Typography>
+                <Typography sx={{ color: '#d4d8f3', mb: 3 }}>{featured.description}</Typography>
 
                 <Box
                   sx={{

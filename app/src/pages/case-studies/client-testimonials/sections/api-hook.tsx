@@ -1,9 +1,11 @@
-
 import { apiSlice } from '@/utilities/hooks/api/slice';
 
 import type { ClientFeedbacksResponse } from '@/utilities/data/case-studies/client-testimonials/client-feedbacks';
 
-import type { MoreFeedback, MoreClientFeedbacksResponse } from '@/utilities/data/case-studies/client-testimonials/more-client-feedbacks';
+import type {
+  MoreFeedback,
+  MoreClientFeedbacksResponse,
+} from '@/utilities/data/case-studies/client-testimonials/more-client-feedbacks';
 
 import type { WhyClientValue } from '@/utilities/data/case-studies/client-testimonials/why-clients-stay-with-us';
 
@@ -44,9 +46,4 @@ export const {
  * Types
  * ===================================================================== */
 
-export type {
-  ClientFeedbacksResponse,
-  MoreClientFeedbacksResponse,
-  MoreFeedback,
-  WhyClientValue,
-};
+export type { ClientFeedbacksResponse, MoreClientFeedbacksResponse, MoreFeedback, WhyClientValue };

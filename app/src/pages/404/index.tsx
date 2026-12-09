@@ -1,11 +1,6 @@
-
 import { Box, Button, Container, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import {
-  ArrowBackRounded,
-  HomeRounded,
-  SearchOffRounded,
-} from '@mui/icons-material';
+import { ArrowBackRounded, HomeRounded, SearchOffRounded } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 
 import { palette } from '@/utilities/themes';
@@ -210,9 +205,8 @@ const NotFoundPage = () => {
           </Typography>
 
           <Typography sx={DESCRIPTION_SX}>
-            Sorry, the page you're looking for doesn't exist, may have
-            been moved, or is temporarily unavailable. Let's get you
-            back on track.
+            Sorry, the page you're looking for doesn't exist, may have been moved, or is temporarily
+            unavailable. Let's get you back on track.
           </Typography>
 
           <Box sx={ACTIONS_SX}>

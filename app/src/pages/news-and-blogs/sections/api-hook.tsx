@@ -1,10 +1,6 @@
-
 import { apiSlice } from '@/utilities/hooks/api/slice';
 
-import type {
-  ApiArticle,
-  ArticlesResponse,
-} from '@/utilities/data/news-and-blogs/articles';
+import type { ApiArticle, ArticlesResponse } from '@/utilities/data/news-and-blogs/articles';
 
 export const newsBlogsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({

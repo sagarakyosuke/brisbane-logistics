@@ -1,4 +1,3 @@
-
 import { useState, useRef, createElement, type ElementType } from 'react';
 import { Box, Typography, Skeleton, type SxProps, type Theme } from '@mui/material';
 import {
@@ -20,7 +19,6 @@ import { Section, SectionWrap } from '@/components/sections';
 import { AppButton } from '@/components/buttons';
 import { palette, shadows } from '@/utilities/themes';
 import { useGetWhatDoYouNeedQuery } from '@/utilities/hooks/api';
-
 import type { ApiFaqTopic } from '@/utilities/data/faqs/what-do-you-need';
 
 /* =====================================================================

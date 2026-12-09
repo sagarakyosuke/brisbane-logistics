@@ -6,13 +6,9 @@ import type {
   FeaturedGuideResponse,
 } from '@/utilities/data/news-and-blogs/guides-and-tips/featured-guide';
 
-import type {
-  BrowseByTopicData,
-} from '@/utilities/data/news-and-blogs/guides-and-tips/browse-by-topic';
+import type { BrowseByTopicData } from '@/utilities/data/news-and-blogs/guides-and-tips/browse-by-topic';
 
-import type {
-  PracticalGuidesData,
-} from '@/utilities/data/news-and-blogs/guides-and-tips/practical-guides';
+import type { PracticalGuidesData } from '@/utilities/data/news-and-blogs/guides-and-tips/practical-guides';
 
 /* =====================================================================
  * API Endpoints
@@ -41,11 +37,8 @@ export const guidesAndTipsApi = apiSlice.injectEndpoints({
  * API Hooks
  * ===================================================================== */
 
-export const {
-  useGetFeaturedGuideQuery,
-  useGetBrowseByTopicQuery,
-  useGetPracticalGuidesQuery,
-} = guidesAndTipsApi;
+export const { useGetFeaturedGuideQuery, useGetBrowseByTopicQuery, useGetPracticalGuidesQuery } =
+  guidesAndTipsApi;
 
 /* =====================================================================
  * Shared Type Exports

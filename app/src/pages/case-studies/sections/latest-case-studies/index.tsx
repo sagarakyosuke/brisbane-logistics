@@ -479,10 +479,7 @@ interface ActiveLightbox {
 export const CaseStudySection = () => {
   const { data, isLoading, isError, refetch } = useGetLatestCaseStudiesQuery();
 
-  const latest = useMemo<ApiCaseStudy[]>(
-    () => data?.latest ?? [],
-    [data?.latest],
-  );
+  const latest = useMemo<ApiCaseStudy[]>(() => data?.latest ?? [], [data?.latest]);
 
   const fallback = useFallback({
     isError,
@@ -491,8 +488,7 @@ export const CaseStudySection = () => {
     error: {
       eyebrow: 'Case Studies',
       title: 'Something went wrong',
-      description:
-        'We could not retrieve our case studies right now. Please try again shortly.',
+      description: 'We could not retrieve our case studies right now. Please try again shortly.',
     },
     empty: {
       eyebrow: 'Our Latest Work',

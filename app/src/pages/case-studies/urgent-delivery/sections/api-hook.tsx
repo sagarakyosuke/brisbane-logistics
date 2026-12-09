@@ -1,4 +1,3 @@
-
 import { apiSlice } from '@/utilities/hooks/api/slice';
 import type { TheResultResponse } from '@/utilities/data/case-studies/urgent-delivery/the-result';
 

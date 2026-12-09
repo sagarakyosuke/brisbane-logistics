@@ -92,7 +92,6 @@ function buildGearPath(teeth: number, module: number): string {
   const halfAtRoot = halfAtPitch * 1.35; // base wider than pitch
 
   const filletAngle = toothPitch * 0.08;
-  
 
   const pts: string[] = [];
   const pt = (r: number, a: number) =>
@@ -104,7 +103,7 @@ function buildGearPath(teeth: number, module: number): string {
     const tipLeft = c - halfAtTip;
     const tipRight = c + halfAtTip;
     const tipCtrl = c;
-    
+
     const baseRight = c + halfAtRoot;
 
     const rootRight = baseRight + filletAngle;
@@ -116,9 +115,7 @@ function buildGearPath(teeth: number, module: number): string {
     }
 
     // Rounded tip (quadratic Bézier bowing outward)
-    pts.push(
-      `Q ${pt(outerR + module * 0.15, tipCtrl)} ${pt(outerR, tipRight)}`
-    );
+    pts.push(`Q ${pt(outerR + module * 0.15, tipCtrl)} ${pt(outerR, tipRight)}`);
 
     // Right flank with soft shoulder
     pts.push(`L ${pt(rootR + addendum * 0.2, baseRight)}`);
@@ -128,9 +125,7 @@ function buildGearPath(teeth: number, module: number): string {
     const nextC = (i + 1) * toothPitch;
     const nextRootLeft = nextC - halfAtRoot - filletAngle;
 
-    pts.push(
-      `A ${rootR * 0.9} ${rootR * 0.9} 0 0 1 ${pt(rootR, nextRootLeft)}`
-    );
+    pts.push(`A ${rootR * 0.9} ${rootR * 0.9} 0 0 1 ${pt(rootR, nextRootLeft)}`);
 
     // Left flank of next tooth up to shoulder
     pts.push(`L ${pt(rootR + addendum * 0.2, nextC - halfAtRoot)}`);
@@ -147,13 +142,7 @@ function buildGearPath(teeth: number, module: number): string {
 const Hub = ({ color, radius }: { color: string; radius: number }) => (
   <>
     <circle r={radius * 0.52} fill={palette.mist} />
-    <circle
-      r={radius * 0.52}
-      fill="none"
-      stroke={color}
-      strokeWidth={1.5}
-      opacity={0.5}
-    />
+    <circle r={radius * 0.52} fill="none" stroke={color} strokeWidth={1.5} opacity={0.5} />
     <circle r={radius * 0.22} fill={color} opacity={0.7} />
   </>
 );
@@ -227,20 +216,8 @@ const GearTrain = () => {
         aria-hidden="true"
       >
         <defs>
-          <filter
-            id={`gearShadow-${uniqueId}`}
-            x="-30%"
-            y="-30%"
-            width="160%"
-            height="160%"
-          >
-            <feDropShadow
-              dx="0"
-              dy="2"
-              stdDeviation="2"
-              floodColor="#000"
-              floodOpacity="0.1"
-            />
+          <filter id={`gearShadow-${uniqueId}`} x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#000" floodOpacity="0.1" />
           </filter>
         </defs>
 
@@ -300,9 +277,7 @@ const GearTrain = () => {
             filter: `url(#gearShadow-${uniqueId})`,
           }}
         >
-          <g
-            transform={`translate(${accent.x} ${accent.y}) rotate(${accentPhase})`}
-          >
+          <g transform={`translate(${accent.x} ${accent.y}) rotate(${accentPhase})`}>
             <path
               d={buildGearPath(GEAR_SPECS.accent.teeth, MODULE)}
               fill={GEAR_SPECS.accent.color}
@@ -338,7 +313,6 @@ const PAGE_SX = {
     linear-gradient(135deg, ${palette.white} 0%, ${palette.mist} 52%, ${palette.white} 100%)
   `,
 };
-
 
 const CONTENT_SX = {
   position: 'relative',

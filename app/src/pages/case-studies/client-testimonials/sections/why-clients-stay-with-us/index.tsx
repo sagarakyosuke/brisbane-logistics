@@ -1,4 +1,3 @@
-
 import { createElement, type ElementType } from 'react';
 import { Box, Typography, Button, Skeleton, type SxProps, type Theme } from '@mui/material';
 import {
@@ -180,12 +179,7 @@ const FALLBACK_BUTTON_SX: SxProps<Theme> = {
  * ===================================================================== */
 
 export const WhyClientsStayWithUsSection = () => {
-  const {
-    data: response = [],
-    isLoading,
-    isError,
-    refetch,
-  } = useGetWhyClientsStayQuery();
+  const { data: response = [], isLoading, isError, refetch } = useGetWhyClientsStayQuery();
 
   const values: WhyClientValue[] = response;
 
@@ -332,9 +326,7 @@ export const WhyClientsStayWithUsSection = () => {
               See the work behind the feedback
             </Typography>
 
-            <Typography sx={CTA_DESC_SX}>
-              Read how we handle real logistics challenges.
-            </Typography>
+            <Typography sx={CTA_DESC_SX}>Read how we handle real logistics challenges.</Typography>
           </Box>
 
           <Box component={Link} to="/contact" sx={CTA_LINK_SX}>

@@ -1,13 +1,6 @@
-
 import { useEffect, useState } from 'react';
 
-import {
-  Box,
-  Paper,
-  Typography,
-  type SxProps,
-  type Theme,
-} from '@mui/material';
+import { Box, Paper, Typography, type SxProps, type Theme } from '@mui/material';
 
 import {
   ArrowForward,
@@ -50,8 +43,7 @@ const LABEL_TO_PATH: Record<string, string> = {
   'About Us': '/about',
 };
 
-const labelToPath = (label: string): string =>
-  LABEL_TO_PATH[label] ?? '/';
+const labelToPath = (label: string): string => LABEL_TO_PATH[label] ?? '/';
 
 const NAVBAR_HEIGHT = 84;
 const SCROLL_THRESHOLD = 10;
@@ -270,9 +262,7 @@ const dropdownSx = (isMega: boolean): SxProps<Theme> => ({
   left: '50%',
   opacity: 0,
   visibility: 'hidden',
-  transform: isMega
-    ? 'translateY(10px) translateX(-50%)'
-    : 'translateY(10px)',
+  transform: isMega ? 'translateY(10px) translateX(-50%)' : 'translateY(10px)',
   width: isMega ? 600 : 300,
   maxWidth: 'calc(100vw - 32px)',
   bgcolor: palette.white,
@@ -423,9 +413,7 @@ const NavbarContent = () => {
     const handleScroll = () => {
       const nextScrolled = window.scrollY > SCROLL_THRESHOLD;
 
-      setIsScrolled((prev) =>
-        prev !== nextScrolled ? nextScrolled : prev,
-      );
+      setIsScrolled((prev) => (prev !== nextScrolled ? nextScrolled : prev));
     };
 
     handleScroll();
@@ -437,18 +425,12 @@ const NavbarContent = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const getLinkActiveState = (
-    parentPath: string,
-    items?: { path?: string }[],
-  ): boolean => {
+  const getLinkActiveState = (parentPath: string, items?: { path?: string }[]): boolean => {
     const isChildActive =
       items?.some((item) => {
         if (!item.path) return false;
 
-        return (
-          currentPath === item.path ||
-          currentPath.startsWith(`${item.path}/`)
-        );
+        return currentPath === item.path || currentPath.startsWith(`${item.path}/`);
       }) ?? false;
 
     if (isChildActive) return true;
@@ -457,10 +439,7 @@ const NavbarContent = () => {
       return currentPath === '/' || currentPath.startsWith('/home/');
     }
 
-    return (
-      currentPath === parentPath ||
-      currentPath.startsWith(`${parentPath}/`)
-    );
+    return currentPath === parentPath || currentPath.startsWith(`${parentPath}/`);
   };
 
   return (
@@ -494,16 +473,12 @@ const NavbarContent = () => {
               <Box sx={TOPBAR_INFO_ROW_SX}>
                 <Box sx={TOPBAR_INFO_ITEM_SX}>
                   <Email sx={TOPBAR_ICON_SX} />
-                  <Typography sx={TOPBAR_TEXT_SX}>
-                    sales@brisbanelogistics.com.au
-                  </Typography>
+                  <Typography sx={TOPBAR_TEXT_SX}>sales@brisbanelogistics.com.au</Typography>
                 </Box>
 
                 <Box sx={TOPBAR_INFO_ITEM_SX}>
                   <Phone sx={TOPBAR_ICON_SX} />
-                  <Typography sx={TOPBAR_TEXT_SX}>
-                    07 3348 2100
-                  </Typography>
+                  <Typography sx={TOPBAR_TEXT_SX}>07 3348 2100</Typography>
                 </Box>
               </Box>
 
@@ -535,9 +510,7 @@ const NavbarContent = () => {
       <Box
         sx={{
           ...MAIN_BAR_SX,
-          boxShadow: isScrolled
-            ? '0 10px 30px -18px rgba(18,26,87,.35)'
-            : 'none',
+          boxShadow: isScrolled ? '0 10px 30px -18px rgba(18,26,87,.35)' : 'none',
         }}
       >
         <SectionWrap>
@@ -548,18 +521,11 @@ const NavbarContent = () => {
             </Box>
 
             {/* Desktop Navigation */}
-            <Box
-              component="nav"
-              aria-label="Main navigation"
-              sx={DESKTOP_NAV_SX}
-            >
+            <Box component="nav" aria-label="Main navigation" sx={DESKTOP_NAV_SX}>
               {navLinks.map((link) => {
                 const hasDropdown = !!link.items?.length;
                 const parentPath = link.path ?? labelToPath(link.label);
-                const isActive = getLinkActiveState(
-                  parentPath,
-                  link.items,
-                );
+                const isActive = getLinkActiveState(parentPath, link.items);
 
                 return (
                   <Box key={link.label} sx={NAV_ITEM_WRAPPER_SX}>
@@ -570,15 +536,10 @@ const NavbarContent = () => {
                       aria-current={isActive ? 'page' : undefined}
                       sx={navLinkSx(isActive)}
                     >
-                      <span className="nav-label">
-                        {link.label}
-                      </span>
+                      <span className="nav-label">{link.label}</span>
 
                       {hasDropdown && (
-                        <ExpandMore
-                          className="nav-expand-icon"
-                          sx={EXPAND_ICON_SX}
-                        />
+                        <ExpandMore className="nav-expand-icon" sx={EXPAND_ICON_SX} />
                       )}
                     </Box>
 
@@ -586,11 +547,7 @@ const NavbarContent = () => {
                       <Paper
                         elevation={0}
                         role="menu"
-                        className={
-                          link.isMega
-                            ? 'nav-dropdown'
-                            : 'nav-dropdown-standard'
-                        }
+                        className={link.isMega ? 'nav-dropdown' : 'nav-dropdown-standard'}
                         sx={dropdownSx(!!link.isMega)}
                       >
                         {link.items!.map((item) => {
@@ -598,8 +555,7 @@ const NavbarContent = () => {
                           const itemPath = item.path ?? parentPath;
 
                           const isItemActive =
-                            currentPath === itemPath ||
-                            currentPath.startsWith(`${itemPath}/`);
+                            currentPath === itemPath || currentPath.startsWith(`${itemPath}/`);
 
                           return (
                             <Box
@@ -607,16 +563,11 @@ const NavbarContent = () => {
                               component={Link}
                               to={itemPath}
                               role="menuitem"
-                              aria-current={
-                                isItemActive ? 'page' : undefined
-                              }
+                              aria-current={isItemActive ? 'page' : undefined}
                               sx={dropdownItemSx(isItemActive)}
                             >
                               {Icon && (
-                                <Box
-                                  className="dd-icon-box"
-                                  sx={DROPDOWN_ICON_BOX_SX}
-                                >
+                                <Box className="dd-icon-box" sx={DROPDOWN_ICON_BOX_SX}>
                                   <Icon sx={DROPDOWN_ICON_SX} />
                                 </Box>
                               )}
@@ -626,18 +577,14 @@ const NavbarContent = () => {
                                   className="dd-title"
                                   sx={{
                                     ...DROPDOWN_TITLE_SX,
-                                    color: isItemActive
-                                      ? palette.orange
-                                      : palette.navy,
+                                    color: isItemActive ? palette.orange : palette.navy,
                                   }}
                                 >
                                   {item.title}
                                 </Typography>
 
                                 {item.desc && (
-                                  <Typography sx={DROPDOWN_DESC_SX}>
-                                    {item.desc}
-                                  </Typography>
+                                  <Typography sx={DROPDOWN_DESC_SX}>{item.desc}</Typography>
                                 )}
                               </Box>
                             </Box>
@@ -692,10 +639,7 @@ const NavbarContent = () => {
         <ProgressBar />
       </Box>
 
-      <Drawer
-        open={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
-      />
+      <Drawer open={isDrawerOpen} onClose={() => setIsDrawerOpen(false)} />
     </Box>
   );
 };

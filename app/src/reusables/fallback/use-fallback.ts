@@ -1,4 +1,3 @@
-
 import type { ReactNode } from 'react';
 
 /* =====================================================================
@@ -50,8 +49,7 @@ export const useFallback = ({
       type: 'error',
       eyebrow: 'Something went wrong',
       title: 'Unable to load content',
-      description:
-        'We encountered a problem while loading this content. Please try again.',
+      description: 'We encountered a problem while loading this content. Please try again.',
       actionLabel: 'Try Again',
       onAction: onRetry,
       ...error,
@@ -63,8 +61,7 @@ export const useFallback = ({
       type: 'empty',
       eyebrow: 'Nothing to display',
       title: 'Content coming soon',
-      description:
-        'There is currently no content available here. Please check back soon.',
+      description: 'There is currently no content available here. Please check back soon.',
       ...empty,
     };
   }

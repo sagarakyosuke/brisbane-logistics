@@ -1,9 +1,6 @@
-
 import { apiSlice } from '@/utilities/hooks/api/slice';
 
-import type {
-  CompanyUpdatesResponse,
-} from '@/utilities/data/news-and-blogs/company-updates/company-updates';
+import type { CompanyUpdatesResponse } from '@/utilities/data/news-and-blogs/company-updates/company-updates';
 
 export const companyUpdatesApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({

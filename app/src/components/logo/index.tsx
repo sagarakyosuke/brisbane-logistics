@@ -1,4 +1,3 @@
-
 import { Box, type SxProps, type Theme } from '@mui/material';
 import { Link } from 'react-router';
 import mainLogo from '@/assets/logo/main-logo.png';
@@ -57,26 +56,14 @@ export const Logo = ({
   sx,
   alt = 'Brisbane Logistics',
 }: LogoProps) => {
-  const img = (
-    <Box
-      component="img"
-      src={mainLogo}
-      alt={alt}
-      sx={logoImgSx(height)}
-    />
-  );
+  const img = <Box component="img" src={mainLogo} alt={alt} sx={logoImgSx(height)} />;
 
   if (to === null) {
     return <Box sx={{ ...LOGO_WRAPPER_SX, ...sx }}>{img}</Box>;
   }
 
   return (
-    <Box
-      component={Link}
-      to={to}
-      aria-label={alt}
-      sx={{ ...LOGO_WRAPPER_SX, ...sx }}
-    >
+    <Box component={Link} to={to} aria-label={alt} sx={{ ...LOGO_WRAPPER_SX, ...sx }}>
       {img}
     </Box>
   );

@@ -7,12 +7,10 @@ export {
   useGetPreviousCaseStudiesQuery,
 } from '@/pages/case-studies/sections/api-hook';
 
-
 export {
   useGetTheResultQuery,
   type TheResultResponse,
 } from '@/pages/case-studies/urgent-delivery/sections/api-hook';
-
 
 export {
   useGetClientFeedbacksQuery,
@@ -52,7 +50,6 @@ export {
   type FaqsResponse,
   type UsefulGuideResponse,
 } from '@/pages/faqs/sections/api-hook';
-
 
 export {
   useGetOverviewQuery,
