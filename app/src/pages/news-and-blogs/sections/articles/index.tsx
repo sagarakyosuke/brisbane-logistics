@@ -1,16 +1,24 @@
+
 import { useState, useMemo } from 'react';
 
 import {
   Box,
   Typography,
   IconButton,
-  CircularProgress,
-  Alert,
+  Skeleton,
+  Button,
   type SxProps,
   type Theme,
 } from '@mui/material';
 
-import { Search, Close, ArrowForward, Image as ImageIcon } from '@mui/icons-material';
+import {
+  Search,
+  Close,
+  ArrowForward,
+  Image as ImageIcon,
+  MenuBook,
+  Refresh,
+} from '@mui/icons-material';
 
 import { Section, SectionWrap } from '@/components/sections';
 import { Modal } from '@/components/dialogs/modals';
@@ -249,7 +257,7 @@ const MODAL_CLOSE_SX: SxProps<Theme> = {
   '&:hover': { bgcolor: 'rgba(255,255,255,0.4)' },
 };
 
-/* ── Fallback Styles ──────────────────────────────────────────────── */
+/* ── Image Fallback Styles ────────────────────────────────────────── */
 
 const FALLBACK_WRAP_SX: SxProps<Theme> = {
   width: '100%',
@@ -266,6 +274,58 @@ const FALLBACK_ICON_SX: SxProps<Theme> = {
   fontSize: 48,
   opacity: 0.7,
   mb: 1,
+};
+
+/* ── Section Fallback Styles ───────────────────────────────────────── */
+
+const FALLBACK_CARD_SX: SxProps<Theme> = {
+  minHeight: 320,
+  width: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  textAlign: 'center',
+  bgcolor: palette.white,
+  border: `1px solid ${palette.line}`,
+  borderLeft: `4px solid ${palette.orange}`,
+  borderRadius: '16px',
+  p: { xs: 4, md: 6 },
+  boxShadow: '0 20px 40px -20px rgba(18,26,87,0.08)',
+};
+
+const FALLBACK_ICON_CONTAINER_SX: SxProps<Theme> = {
+  width: 68,
+  height: 68,
+  borderRadius: '50%',
+  bgcolor: palette.mist,
+  color: palette.navy,
+  display: 'grid',
+  placeItems: 'center',
+  mb: 1,
+};
+
+const FALLBACK_TITLE_SX: SxProps<Theme> = {
+  fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)',
+  fontWeight: 800,
+  color: palette.navy,
+  mb: 1,
+};
+
+const FALLBACK_DESCRIPTION_SX: SxProps<Theme> = {
+  color: palette.muted,
+  fontSize: '1rem',
+  lineHeight: 1.7,
+  maxWidth: 480,
+};
+
+const FALLBACK_LABEL_SX: SxProps<Theme> = {
+  color: palette.orange,
+  fontSize: '0.72rem',
+  fontWeight: 800,
+  letterSpacing: '0.12em',
+  textTransform: 'uppercase',
+  mb: 1.5,
 };
 
 /* =====================================================================
@@ -359,19 +419,73 @@ export const ArticlesSection = () => {
     return (
       <Section tone="mist" skipAlternate>
         <SectionWrap>
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              py: 8,
-              gap: 2,
-            }}
-          >
-            <CircularProgress sx={{ color: palette.navy }} />
+          <Box sx={FALLBACK_CARD_SX}>
+            <Box sx={{ width: '100%', maxWidth: 560 }}>
+              <Skeleton
+                variant="circular"
+                width={68}
+                height={68}
+                sx={{ mx: 'auto', mb: 2 }}
+              />
 
-            <Typography sx={{ color: palette.muted }}>Loading articles...</Typography>
+              <Skeleton
+                variant="text"
+                width="120px"
+                height={24}
+                sx={{ mx: 'auto', mb: 1 }}
+              />
+
+              <Skeleton
+                variant="text"
+                width="75%"
+                height={42}
+                sx={{ mx: 'auto', mb: 2 }}
+              />
+
+              <Skeleton
+                variant="text"
+                width="100%"
+                height={24}
+                sx={{ mx: 'auto' }}
+              />
+
+              <Skeleton
+                variant="text"
+                width="85%"
+                height={24}
+                sx={{ mx: 'auto', mb: 3 }}
+              />
+
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: {
+                    xs: '1fr',
+                    sm: 'repeat(2, 1fr)',
+                  },
+                  gap: 2,
+                  mt: 2,
+                }}
+              >
+                {[1, 2, 3, 4].map((item) => (
+                  <Box
+                    key={item}
+                    sx={{
+                      border: `1px solid ${palette.line}`,
+                      borderRadius: '12px',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <Skeleton variant="rectangular" height={120} />
+                    <Box sx={{ p: 2 }}>
+                      <Skeleton variant="text" width="45%" />
+                      <Skeleton variant="text" width="90%" height={28} />
+                      <Skeleton variant="text" width="75%" />
+                    </Box>
+                  </Box>
+                ))}
+              </Box>
+            </Box>
           </Box>
         </SectionWrap>
       </Section>
@@ -384,28 +498,45 @@ export const ArticlesSection = () => {
     return (
       <Section tone="mist" skipAlternate>
         <SectionWrap>
-          <Alert
-            severity="error"
-            sx={{ borderRadius: 2 }}
-            action={
-              <Box
-                component="button"
-                type="button"
-                onClick={() => refetch()}
-                sx={{
-                  border: 0,
-                  bgcolor: 'transparent',
-                  color: 'inherit',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                }}
-              >
-                Try Again
-              </Box>
-            }
-          >
-            Unable to load articles. Please try again.
-          </Alert>
+          <Box sx={FALLBACK_CARD_SX}>
+            <Box sx={FALLBACK_ICON_CONTAINER_SX}>
+              <Refresh sx={{ fontSize: 34 }} />
+            </Box>
+
+            <Typography sx={FALLBACK_LABEL_SX}>Something went wrong</Typography>
+
+            <Typography component="h2" sx={FALLBACK_TITLE_SX}>
+              Unable to load articles
+            </Typography>
+
+            <Typography sx={FALLBACK_DESCRIPTION_SX}>
+              We couldn't load our articles right now. Something interrupted the request. Please
+              try again in a moment.
+            </Typography>
+
+            <Button
+              variant="outlined"
+              startIcon={<Refresh />}
+              onClick={() => refetch()}
+              sx={{
+                mt: 3,
+                borderColor: palette.orange,
+                color: palette.orange,
+                borderRadius: '8px',
+                px: 3,
+                py: 1,
+                fontWeight: 700,
+                textTransform: 'none',
+                '&:hover': {
+                  borderColor: palette.navy,
+                  color: palette.navy,
+                  bgcolor: palette.mist,
+                },
+              }}
+            >
+              Try Again
+            </Button>
+          </Box>
         </SectionWrap>
       </Section>
     );
@@ -417,9 +548,22 @@ export const ArticlesSection = () => {
     return (
       <Section tone="mist" skipAlternate>
         <SectionWrap>
-          <Alert severity="info" sx={{ borderRadius: 2 }}>
-            There are currently no articles available. Please check back soon.
-          </Alert>
+          <Box sx={FALLBACK_CARD_SX}>
+            <Box sx={FALLBACK_ICON_CONTAINER_SX}>
+              <MenuBook sx={{ fontSize: 34 }} />
+            </Box>
+
+            <Typography sx={FALLBACK_LABEL_SX}>Articles & Insights</Typography>
+
+            <Typography component="h2" sx={FALLBACK_TITLE_SX}>
+              Articles are coming soon.
+            </Typography>
+
+            <Typography sx={FALLBACK_DESCRIPTION_SX}>
+              We're preparing useful insights, updates, and practical information to help you make
+              informed warehousing and logistics decisions. Please check back soon.
+            </Typography>
+          </Box>
         </SectionWrap>
       </Section>
     );
@@ -518,7 +662,9 @@ export const ArticlesSection = () => {
                   {featured.title}
                 </Typography>
 
-                <Typography sx={{ color: '#d4d8f3', mb: 3 }}>{featured.description}</Typography>
+                <Typography sx={{ color: '#d4d8f3', mb: 3 }}>
+                  {featured.description}
+                </Typography>
 
                 <Box
                   sx={{

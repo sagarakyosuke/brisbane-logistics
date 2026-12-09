@@ -17,7 +17,8 @@ import { Link } from 'react-router';
 import { Section, SectionWrap } from '@/components/sections';
 import { palette, shadows } from '@/utilities/themes';
 
-import { useGetCompanyUpdatesQuery, type ApiCompanyUpdate } from '@/utilities/hooks/api';
+import { useGetCompanyUpdatesQuery } from '@/utilities/hooks/api';
+import type { UpdateItem } from '@/utilities/data/news-and-blogs/company-updates/company-updates';
 
 /* =====================================================================
  * Icon Mapping
@@ -333,7 +334,7 @@ const CompanyUpdatesLoading = () => (
 export const CompanyUpdatesSection = () => {
   const { data, isLoading, isError, refetch } = useGetCompanyUpdatesQuery();
 
-  const updates: ApiCompanyUpdate[] = data?.updates ?? [];
+  const updates: UpdateItem[] = data?.updates ?? [];
 
   return (
     <Section skipAlternate={false}>

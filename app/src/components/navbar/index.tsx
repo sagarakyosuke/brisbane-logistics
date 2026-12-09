@@ -1,5 +1,14 @@
+
 import { useEffect, useState } from 'react';
-import { Box, Paper, Typography, type SxProps, type Theme } from '@mui/material';
+
+import {
+  Box,
+  Paper,
+  Typography,
+  type SxProps,
+  type Theme,
+} from '@mui/material';
+
 import {
   ArrowForward,
   Email,
@@ -9,7 +18,9 @@ import {
   Person,
   Phone,
 } from '@mui/icons-material';
+
 import { Link, useLocation } from 'react-router';
+
 import { AppButton } from '@/components/buttons';
 import { Drawer } from '@/components/extras/drawer';
 import { ProgressBar } from '@/components/extras/progress-bar';
@@ -19,6 +30,7 @@ import { Reveal } from '@/reusables/animation';
 
 import { QuotationProvider } from '@/reusables/quotation';
 import { useQuotationModal } from '@/reusables/quotation/use-quotation';
+
 import { BookACallProvider } from '@/reusables/book-a-call';
 import { useBookACallModal } from '@/reusables/book-a-call/use-book-a-call';
 
@@ -38,10 +50,10 @@ const LABEL_TO_PATH: Record<string, string> = {
   'About Us': '/about',
 };
 
-const labelToPath = (label: string): string => LABEL_TO_PATH[label] ?? '/';
+const labelToPath = (label: string): string =>
+  LABEL_TO_PATH[label] ?? '/';
 
-//  Reduced the height from 96 to 88 to fit the new 70px logo nicely
-const NAVBAR_HEIGHT = 88;
+const NAVBAR_HEIGHT = 84;
 const SCROLL_THRESHOLD = 10;
 
 /* =====================================================================
@@ -53,56 +65,121 @@ const SCROLL_THRESHOLD = 10;
 const TOPBAR_BUTTON_SX: SxProps<Theme> = {
   color: 'inherit',
   textTransform: 'none',
-  fontSize: '0.8rem',
-  gap: 1,
+  fontSize: '0.78rem',
+  fontWeight: 500,
+  gap: 0.75,
   p: 0,
   minWidth: 0,
-  '&:hover': { color: palette.white, bgcolor: 'transparent' },
+  whiteSpace: 'nowrap',
+  '&:hover': {
+    color: palette.white,
+    bgcolor: 'transparent',
+  },
 };
 
 const TOPBAR_INFO_ROW_SX: SxProps<Theme> = {
   display: 'flex',
-  gap: 3,
+  gap: { xs: 1.5, sm: 2.5, md: 3 },
   alignItems: 'center',
+  flexWrap: 'wrap',
+  minWidth: 0,
+};
+
+const TOPBAR_INFO_ITEM_SX: SxProps<Theme> = {
+  display: 'flex',
+  gap: 0.75,
+  alignItems: 'center',
+  minWidth: 0,
   whiteSpace: 'nowrap',
 };
-const TOPBAR_INFO_ITEM_SX: SxProps<Theme> = { display: 'flex', gap: 1, alignItems: 'center' };
-const TOPBAR_ICON_SX = { fontSize: 15, color: palette.orange } as const;
-const TOPBAR_TEXT_SX: SxProps<Theme> = { fontSize: '0.8rem', fontWeight: 500 };
+
+const TOPBAR_ICON_SX = {
+  fontSize: 15,
+  color: palette.orange,
+  flexShrink: 0,
+} as const;
+
+const TOPBAR_TEXT_SX: SxProps<Theme> = {
+  fontSize: { xs: '0.68rem', sm: '0.75rem', md: '0.8rem' },
+  fontWeight: 500,
+  lineHeight: 1.4,
+};
+
 const TOPBAR_UTILITY_ROW_SX: SxProps<Theme> = {
   display: { xs: 'none', md: 'flex' },
-  gap: 3,
+  gap: { md: 2, lg: 3 },
   alignItems: 'center',
   whiteSpace: 'nowrap',
+  flexShrink: 0,
 };
+
 const TOPBAR_INNER_ROW_SX: SxProps<Theme> = {
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'center',
   flexWrap: 'wrap',
-  gap: 2,
+  gap: { xs: 1, sm: 1.5 },
+  minHeight: 30,
 };
 
 /* ── Main bar ─────────────────────────────────────────────────────── */
 
 const MAIN_BAR_SX: SxProps<Theme> = {
-  bgcolor: 'rgba(255,255,255,0.96)',
-  backdropFilter: 'blur(10px)',
+  bgcolor: 'rgba(255,255,255,0.97)',
+  backdropFilter: 'blur(12px)',
   borderBottom: `1px solid ${palette.line}`,
   transition: 'box-shadow 0.3s ease',
 };
 
 const NAV_GRID_SX: SxProps<Theme> = {
   display: 'grid',
-  //  'max-content' prevents the logo and buttons from shrinking.
-  // 'minmax(0, 1fr)' allows the center nav links to take the middle space.
   gridTemplateColumns: {
-    xs: 'max-content 1fr max-content',
-    lg: 'max-content minmax(0, 1fr) max-content',
+    xs: 'minmax(0, 1fr) auto',
+    lg: 'minmax(150px, 0.85fr) minmax(0, 2.4fr) minmax(230px, 1fr)',
   },
   alignItems: 'center',
-  height: NAVBAR_HEIGHT,
+  height: {
+    xs: 68,
+    sm: 74,
+    lg: NAVBAR_HEIGHT,
+  },
   width: '100%',
+  columnGap: {
+    xs: 1.5,
+    sm: 2,
+    lg: 2,
+    xl: 2.5,
+  },
+};
+
+/* ── Logo ─────────────────────────────────────────────────────────── */
+
+const NAV_LOGO_SX: SxProps<Theme> = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'flex-start',
+  width: {
+    xs: 165,
+    sm: 185,
+    md: 200,
+    lg: 220,
+    xl: 240,
+  },
+  maxWidth: 'none',
+  minWidth: 0,
+  flexShrink: 0,
+  overflow: 'visible',
+  '& > *': {
+    width: 'fit-content',
+    maxWidth: 'none',
+  },
+  '& img': {
+    display: 'block',
+    width: 'auto',
+    maxWidth: 'none',
+    height: '90px',
+    objectFit: 'contain',
+  },
 };
 
 /* ── Desktop nav ──────────────────────────────────────────────────── */
@@ -110,8 +187,10 @@ const NAV_GRID_SX: SxProps<Theme> = {
 const DESKTOP_NAV_SX: SxProps<Theme> = {
   display: { xs: 'none', lg: 'flex' },
   justifyContent: 'center',
-  gap: 0,
+  alignItems: 'center',
+  gap: { lg: 0, xl: 0.25 },
   height: '100%',
+  minWidth: 0,
   justifySelf: 'center',
 };
 
@@ -130,31 +209,45 @@ const NAV_ITEM_WRAPPER_SX: SxProps<Theme> = {
     visibility: 'visible',
     transform: 'translateY(0) translateX(0)',
   },
-  '&:hover .nav-expand-icon': { transform: 'rotate(180deg)' },
+  '&:hover .nav-expand-icon': {
+    transform: 'rotate(180deg)',
+  },
+  '&:focus-within .nav-dropdown': {
+    opacity: 1,
+    visibility: 'visible',
+    transform: 'translateY(0) translateX(-50%)',
+  },
+  '&:focus-within .nav-dropdown-standard': {
+    opacity: 1,
+    visibility: 'visible',
+    transform: 'translateY(0) translateX(0)',
+  },
 };
 
 const navLinkSx = (active: boolean): SxProps<Theme> => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  gap: 0.5,
+  gap: 0.35,
   color: active ? palette.orange : palette.navy,
   fontWeight: 600,
-  fontSize: '0.85rem',
+  fontSize: { lg: '0.73rem', xl: '0.82rem' },
   textTransform: 'none',
   height: '100%',
-  px: 1.25,
+  px: { lg: 0.75, xl: 1.15 },
   textDecoration: 'none',
   transition: 'color 0.2s',
   position: 'relative',
   whiteSpace: 'nowrap',
-  '&:hover': { color: palette.orange },
+  '&:hover': {
+    color: palette.orange,
+  },
   '&::after': {
     content: '""',
     position: 'absolute',
-    bottom: '22px',
-    left: '10px',
-    right: '10px',
+    bottom: { lg: '19px', xl: '21px' },
+    left: '8px',
+    right: '8px',
     height: '3px',
     bgcolor: palette.orange,
     borderRadius: '3px',
@@ -164,7 +257,10 @@ const navLinkSx = (active: boolean): SxProps<Theme> => ({
   },
 });
 
-const EXPAND_ICON_SX: SxProps<Theme> = { transition: 'transform 0.3s', fontSize: 16 };
+const EXPAND_ICON_SX: SxProps<Theme> = {
+  transition: 'transform 0.3s',
+  fontSize: 15,
+};
 
 /* ── Dropdowns ────────────────────────────────────────────────────── */
 
@@ -174,8 +270,11 @@ const dropdownSx = (isMega: boolean): SxProps<Theme> => ({
   left: '50%',
   opacity: 0,
   visibility: 'hidden',
-  transform: isMega ? 'translateY(10px) translateX(-50%)' : 'translateY(10px)',
+  transform: isMega
+    ? 'translateY(10px) translateX(-50%)'
+    : 'translateY(10px)',
   width: isMega ? 600 : 300,
+  maxWidth: 'calc(100vw - 32px)',
   bgcolor: palette.white,
   backdropFilter: 'blur(20px)',
   border: `1px solid ${palette.line}`,
@@ -187,7 +286,14 @@ const dropdownSx = (isMega: boolean): SxProps<Theme> => ({
   gap: 0.5,
   transition: 'opacity 0.2s ease, transform 0.2s ease, visibility 0.2s',
   zIndex: 100,
-  '&::before': { content: '""', position: 'absolute', top: -12, left: 0, right: 0, height: 12 },
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    top: -12,
+    left: 0,
+    right: 0,
+    height: 12,
+  },
 });
 
 const dropdownItemSx = (active: boolean): SxProps<Theme> => ({
@@ -201,11 +307,19 @@ const dropdownItemSx = (active: boolean): SxProps<Theme> => ({
   bgcolor: active ? palette.peach : 'transparent',
   '&:hover': {
     bgcolor: palette.peach,
-    '& .dd-icon-box': { bgcolor: palette.orange, color: palette.white },
+    '& .dd-icon-box': {
+      bgcolor: palette.orange,
+      color: palette.white,
+    },
   },
   ...(active && {
-    '& .dd-icon-box': { bgcolor: palette.orange, color: palette.white },
-    '& .dd-title': { color: palette.orange },
+    '& .dd-icon-box': {
+      bgcolor: palette.orange,
+      color: palette.white,
+    },
+    '& .dd-title': {
+      color: palette.orange,
+    },
   }),
 });
 
@@ -223,6 +337,7 @@ const DROPDOWN_ICON_BOX_SX: SxProps<Theme> = {
 };
 
 const DROPDOWN_ICON_SX = { fontSize: 18 } as const;
+
 const DROPDOWN_TITLE_SX: SxProps<Theme> = {
   fontWeight: 700,
   fontSize: '0.85rem',
@@ -230,6 +345,7 @@ const DROPDOWN_TITLE_SX: SxProps<Theme> = {
   mb: 0.25,
   whiteSpace: 'nowrap',
 };
+
 const DROPDOWN_DESC_SX: SxProps<Theme> = {
   fontSize: '0.75rem',
   color: palette.muted,
@@ -240,23 +356,54 @@ const DROPDOWN_DESC_SX: SxProps<Theme> = {
 
 const CTA_ROW_SX: SxProps<Theme> = {
   display: { xs: 'none', lg: 'flex' },
-  gap: 1.5,
+  gap: { lg: 0.75, xl: 1.25 },
   alignItems: 'center',
   justifySelf: 'end',
+  whiteSpace: 'nowrap',
+  minWidth: 0,
 };
-const NAV_CTA_OVERRIDE_SX = { fontSize: '0.8rem', px: 2.5, py: 1 } as const;
+
+const NAV_CTA_OVERRIDE_SX = {
+  fontSize: { lg: '0.7rem', xl: '0.78rem' },
+  px: { lg: 1.25, xl: 2 },
+  py: 0.9,
+  minHeight: 40,
+  whiteSpace: 'nowrap',
+} as const;
+
 const BURGER_WRAPPER_SX: SxProps<Theme> = {
   display: { xs: 'flex', lg: 'none' },
   justifySelf: 'end',
+  alignItems: 'center',
+  justifyContent: 'flex-end',
 };
+
 const BURGER_BUTTON_SX: SxProps<Theme> = {
-  minWidth: 0,
-  p: 1,
+  display: 'grid',
+  placeItems: 'center',
+  width: { xs: 40, sm: 42 },
+  height: { xs: 40, sm: 42 },
+  minWidth: { xs: 40, sm: 42 },
+  minHeight: { xs: 40, sm: 42 },
+  p: 0,
   border: `1px solid ${palette.line}`,
-  borderRadius: 2,
+  borderRadius: '10px',
   color: palette.navy,
-  bgcolor: 'transparent',
+  bgcolor: palette.white,
   cursor: 'pointer',
+  transition: 'all 0.2s ease',
+  '& svg': {
+    fontSize: { xs: 21, sm: 22 },
+  },
+  '&:hover': {
+    color: palette.orange,
+    borderColor: palette.orange,
+    bgcolor: palette.peach,
+  },
+  '&:focus-visible': {
+    outline: `2px solid ${palette.orange}`,
+    outlineOffset: 3,
+  },
 };
 
 /* =====================================================================
@@ -266,6 +413,7 @@ const BURGER_BUTTON_SX: SxProps<Theme> = {
 const NavbarContent = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
   const { pathname: currentPath } = useLocation();
 
   const { openQuotation } = useQuotationModal();
@@ -274,22 +422,58 @@ const NavbarContent = () => {
   useEffect(() => {
     const handleScroll = () => {
       const nextScrolled = window.scrollY > SCROLL_THRESHOLD;
-      setIsScrolled((prev) => (prev !== nextScrolled ? nextScrolled : prev));
+
+      setIsScrolled((prev) =>
+        prev !== nextScrolled ? nextScrolled : prev,
+      );
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const getLinkActiveState = (parentPath: string, items?: { path?: string }[]): boolean => {
-    const isChildActive = items?.some((item) => item.path === currentPath) ?? false;
+  const getLinkActiveState = (
+    parentPath: string,
+    items?: { path?: string }[],
+  ): boolean => {
+    const isChildActive =
+      items?.some((item) => {
+        if (!item.path) return false;
+
+        return (
+          currentPath === item.path ||
+          currentPath.startsWith(`${item.path}/`)
+        );
+      }) ?? false;
+
     if (isChildActive) return true;
-    if (parentPath === '/') return currentPath === '/' || currentPath.startsWith('/home/');
-    if (currentPath === parentPath || currentPath.startsWith(`${parentPath}/`)) return true;
-    return false;
+
+    if (parentPath === '/') {
+      return currentPath === '/' || currentPath.startsWith('/home/');
+    }
+
+    return (
+      currentPath === parentPath ||
+      currentPath.startsWith(`${parentPath}/`)
+    );
   };
 
   return (
-    <Box component="header" sx={{ position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 50 }}>
+    <Box
+      component="header"
+      sx={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        zIndex: 50,
+      }}
+    >
       {/* Top Bar */}
       <Box
         sx={{
@@ -301,6 +485,7 @@ const NavbarContent = () => {
           maxHeight: isScrolled ? 0 : 60,
           opacity: isScrolled ? 0 : 1,
           py: isScrolled ? 0 : 1,
+          pointerEvents: isScrolled ? 'none' : 'auto',
         }}
       >
         <SectionWrap>
@@ -309,11 +494,16 @@ const NavbarContent = () => {
               <Box sx={TOPBAR_INFO_ROW_SX}>
                 <Box sx={TOPBAR_INFO_ITEM_SX}>
                   <Email sx={TOPBAR_ICON_SX} />
-                  <Typography sx={TOPBAR_TEXT_SX}>sales@brisbanelogistics.com.au</Typography>
+                  <Typography sx={TOPBAR_TEXT_SX}>
+                    sales@brisbanelogistics.com.au
+                  </Typography>
                 </Box>
+
                 <Box sx={TOPBAR_INFO_ITEM_SX}>
                   <Phone sx={TOPBAR_ICON_SX} />
-                  <Typography sx={TOPBAR_TEXT_SX}>07 3348 2100</Typography>
+                  <Typography sx={TOPBAR_TEXT_SX}>
+                    07 3348 2100
+                  </Typography>
                 </Box>
               </Box>
 
@@ -326,6 +516,7 @@ const NavbarContent = () => {
                 >
                   Client Portal Login
                 </AppButton>
+
                 <AppButton
                   color="ghost"
                   size="small"
@@ -344,19 +535,31 @@ const NavbarContent = () => {
       <Box
         sx={{
           ...MAIN_BAR_SX,
-          boxShadow: isScrolled ? '0 10px 30px -18px rgba(18,26,87,.35)' : 'none',
+          boxShadow: isScrolled
+            ? '0 10px 30px -18px rgba(18,26,87,.35)'
+            : 'none',
         }}
       >
         <SectionWrap>
           <Box sx={NAV_GRID_SX}>
-            <Logo />
+            {/* Logo */}
+            <Box sx={NAV_LOGO_SX}>
+              <Logo height={63} />
+            </Box>
 
-            {/* Desktop nav */}
-            <Box sx={DESKTOP_NAV_SX}>
+            {/* Desktop Navigation */}
+            <Box
+              component="nav"
+              aria-label="Main navigation"
+              sx={DESKTOP_NAV_SX}
+            >
               {navLinks.map((link) => {
                 const hasDropdown = !!link.items?.length;
                 const parentPath = link.path ?? labelToPath(link.label);
-                const isActive = getLinkActiveState(parentPath, link.items);
+                const isActive = getLinkActiveState(
+                  parentPath,
+                  link.items,
+                );
 
                 return (
                   <Box key={link.label} sx={NAV_ITEM_WRAPPER_SX}>
@@ -364,11 +567,18 @@ const NavbarContent = () => {
                       component={Link}
                       to={parentPath}
                       aria-haspopup={hasDropdown ? 'menu' : undefined}
+                      aria-current={isActive ? 'page' : undefined}
                       sx={navLinkSx(isActive)}
                     >
-                      <span className="nav-label">{link.label}</span>
+                      <span className="nav-label">
+                        {link.label}
+                      </span>
+
                       {hasDropdown && (
-                        <ExpandMore className="nav-expand-icon" sx={EXPAND_ICON_SX} />
+                        <ExpandMore
+                          className="nav-expand-icon"
+                          sx={EXPAND_ICON_SX}
+                        />
                       )}
                     </Box>
 
@@ -376,13 +586,20 @@ const NavbarContent = () => {
                       <Paper
                         elevation={0}
                         role="menu"
-                        className={link.isMega ? 'nav-dropdown' : 'nav-dropdown-standard'}
+                        className={
+                          link.isMega
+                            ? 'nav-dropdown'
+                            : 'nav-dropdown-standard'
+                        }
                         sx={dropdownSx(!!link.isMega)}
                       >
                         {link.items!.map((item) => {
                           const Icon = item.icon;
                           const itemPath = item.path ?? parentPath;
-                          const isItemActive = currentPath === itemPath;
+
+                          const isItemActive =
+                            currentPath === itemPath ||
+                            currentPath.startsWith(`${itemPath}/`);
 
                           return (
                             <Box
@@ -390,25 +607,37 @@ const NavbarContent = () => {
                               component={Link}
                               to={itemPath}
                               role="menuitem"
+                              aria-current={
+                                isItemActive ? 'page' : undefined
+                              }
                               sx={dropdownItemSx(isItemActive)}
                             >
                               {Icon && (
-                                <Box className="dd-icon-box" sx={DROPDOWN_ICON_BOX_SX}>
+                                <Box
+                                  className="dd-icon-box"
+                                  sx={DROPDOWN_ICON_BOX_SX}
+                                >
                                   <Icon sx={DROPDOWN_ICON_SX} />
                                 </Box>
                               )}
-                              <Box>
+
+                              <Box sx={{ minWidth: 0 }}>
                                 <Typography
                                   className="dd-title"
                                   sx={{
                                     ...DROPDOWN_TITLE_SX,
-                                    color: isItemActive ? palette.orange : palette.navy,
+                                    color: isItemActive
+                                      ? palette.orange
+                                      : palette.navy,
                                   }}
                                 >
                                   {item.title}
                                 </Typography>
+
                                 {item.desc && (
-                                  <Typography sx={DROPDOWN_DESC_SX}>{item.desc}</Typography>
+                                  <Typography sx={DROPDOWN_DESC_SX}>
+                                    {item.desc}
+                                  </Typography>
                                 )}
                               </Box>
                             </Box>
@@ -421,7 +650,7 @@ const NavbarContent = () => {
               })}
             </Box>
 
-            {/* CTAs */}
+            {/* Desktop CTAs */}
             <Box sx={CTA_ROW_SX}>
               <AppButton
                 color="outline"
@@ -431,6 +660,7 @@ const NavbarContent = () => {
               >
                 Book a Call
               </AppButton>
+
               <AppButton
                 color="primary"
                 size="medium"
@@ -442,13 +672,15 @@ const NavbarContent = () => {
               </AppButton>
             </Box>
 
-            {/* Mobile burger */}
+            {/* Mobile / Tablet Menu */}
             <Box sx={BURGER_WRAPPER_SX}>
               <Box
                 component="button"
                 type="button"
                 onClick={() => setIsDrawerOpen(true)}
-                aria-label="Open menu"
+                aria-label="Open navigation menu"
+                aria-expanded={isDrawerOpen}
+                aria-haspopup="dialog"
                 sx={BURGER_BUTTON_SX}
               >
                 <MenuIcon />
@@ -460,7 +692,10 @@ const NavbarContent = () => {
         <ProgressBar />
       </Box>
 
-      <Drawer open={isDrawerOpen} onClose={() => setIsDrawerOpen(false)} />
+      <Drawer
+        open={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+      />
     </Box>
   );
 };

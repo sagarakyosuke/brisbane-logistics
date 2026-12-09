@@ -1,19 +1,9 @@
+
 import { apiSlice } from '@/utilities/hooks/api/slice';
 
-export interface ApiCompanyUpdate {
-  id: string;
-  category: string;
-  title: string;
-  desc: string;
-  linkLabel: string;
-  linkPath: string;
-  image: string | null;
-  iconKey: string;
-}
-
-export interface CompanyUpdatesResponse {
-  updates: ApiCompanyUpdate[];
-}
+import type {
+  CompanyUpdatesResponse,
+} from '@/utilities/data/news-and-blogs/company-updates/company-updates';
 
 export const companyUpdatesApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -25,3 +15,5 @@ export const companyUpdatesApi = apiSlice.injectEndpoints({
 });
 
 export const { useGetCompanyUpdatesQuery } = companyUpdatesApi;
+
+export type { CompanyUpdatesResponse };

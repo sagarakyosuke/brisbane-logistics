@@ -33,7 +33,6 @@ export {
 export {
   useGetCompanyUpdatesQuery,
   type CompanyUpdatesResponse,
-  type ApiCompanyUpdate,
 } from '@/pages/news-and-blogs/company-updates/sections/api-hook';
 
 export {
@@ -41,8 +40,10 @@ export {
   useGetBrowseByTopicQuery,
   useGetPracticalGuidesQuery,
   type FeaturedGuideResponse,
-  type BrowseByTopicResponse,
-  type PracticalGuidesResponse,
+  type ApiFeaturedGuide,
+  type ApiQuoteServiceOption,
+  type BrowseByTopicData,
+  type PracticalGuidesData,
 } from '@/pages/news-and-blogs/guides-and-tips/sections/api-hook';
 
 export {

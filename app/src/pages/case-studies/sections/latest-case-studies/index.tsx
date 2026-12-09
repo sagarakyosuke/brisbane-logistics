@@ -22,6 +22,10 @@ import {
 
 import { useNavigate } from 'react-router';
 
+import type { ApiCaseStudy } from '@/utilities/data/case-studies/case-studies';
+
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
 import { AppButton } from '@/components/buttons';
 import { Section, SectionWrap } from '@/components/sections';
 import { Modal } from '@/components/dialogs/modals';
@@ -473,9 +477,30 @@ interface ActiveLightbox {
 // -----------------------------------------------------------------------------
 
 export const CaseStudySection = () => {
-  const { data, isLoading, isError } = useGetLatestCaseStudiesQuery();
+  const { data, isLoading, isError, refetch } = useGetLatestCaseStudiesQuery();
 
-  const latest = useMemo(() => data?.latest ?? [], [data?.latest]);
+  const latest = useMemo<ApiCaseStudy[]>(
+    () => data?.latest ?? [],
+    [data?.latest],
+  );
+
+  const fallback = useFallback({
+    isError,
+    isEmpty: !isLoading && !isError && latest.length === 0,
+    onRetry: refetch,
+    error: {
+      eyebrow: 'Case Studies',
+      title: 'Something went wrong',
+      description:
+        'We could not retrieve our case studies right now. Please try again shortly.',
+    },
+    empty: {
+      eyebrow: 'Our Latest Work',
+      title: 'Great stories are on their way',
+      description:
+        'Every delivery has a story. We are preparing our latest projects and success stories to share with you soon.',
+    },
+  });
 
   const navigate = useNavigate();
 
@@ -579,12 +604,8 @@ export const CaseStudySection = () => {
     return <SectionStatus loading />;
   }
 
-  if (isError) {
-    return <SectionStatus error />;
-  }
-
-  if (latest.length === 0) {
-    return <SectionStatus />;
+  if (fallback) {
+    return <Fallback {...fallback} />;
   }
 
   // ---------------------------------------------------------------------------

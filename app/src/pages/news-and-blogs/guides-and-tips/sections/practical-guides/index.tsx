@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 
 import { Box, Typography, Button, Skeleton, type SxProps, type Theme } from '@mui/material';
@@ -7,7 +8,9 @@ import { Close, MenuBook, Refresh } from '@mui/icons-material';
 import { Section, SectionWrap } from '@/components/sections';
 import { palette } from '@/utilities/themes';
 
-import { useGetPracticalGuidesQuery } from '@/pages/news-and-blogs/guides-and-tips/sections/api-hook';
+import { useGetPracticalGuidesQuery } from '@/utilities/hooks/api';
+
+import type { PracticalGuideItem } from '@/utilities/data/news-and-blogs/guides-and-tips/practical-guides';
 
 // ----------------------------------------------------------------------
 // Styles
@@ -146,6 +149,8 @@ const FALLBACK_LABEL_SX: SxProps<Theme> = {
 export const PracticalGuidesSection = () => {
   const { data: practicalGuides, isLoading, isError, refetch } = useGetPracticalGuidesQuery();
 
+  const practicalGuideItems: PracticalGuideItem[] = practicalGuides?.items ?? [];
+
   const [openId, setOpenId] = useState<string | null>(null);
 
   // Loading State
@@ -153,29 +158,54 @@ export const PracticalGuidesSection = () => {
     return (
       <Section tone="default" skipAlternate>
         <SectionWrap>
-          <Skeleton variant="text" width="260px" height={55} sx={{ mb: 4 }} />
+          <Box sx={FALLBACK_CARD_SX}>
+            <Box sx={{ width: '100%', maxWidth: 480 }}>
+              <Skeleton
+                variant="circular"
+                width={68}
+                height={68}
+                sx={{ mx: 'auto', mb: 2 }}
+              />
 
-          <Box sx={LIST_WRAPPER_SX}>
-            {[1, 2, 3].map((item) => (
-              <Box key={item} sx={ITEM_SX(false)}>
-                <Box
-                  sx={{
-                    ...HEADER_SX,
-                    cursor: 'default',
-                  }}
-                >
-                  <Skeleton
-                    variant="text"
-                    sx={{
-                      width: { xs: '75%', md: '55%' },
-                      height: 30,
-                    }}
-                  />
+              <Skeleton
+                variant="text"
+                width="120px"
+                height={24}
+                sx={{ mx: 'auto', mb: 1 }}
+              />
 
-                  <Skeleton variant="circular" width={32} height={32} />
-                </Box>
+              <Skeleton
+                variant="text"
+                width="75%"
+                height={42}
+                sx={{ mx: 'auto', mb: 2 }}
+              />
+
+              <Skeleton
+                variant="text"
+                width="100%"
+                height={24}
+                sx={{ mx: 'auto' }}
+              />
+
+              <Skeleton
+                variant="text"
+                width="85%"
+                height={24}
+                sx={{ mx: 'auto', mb: 3 }}
+              />
+
+              <Box sx={{ ...LIST_WRAPPER_SX, mt: 2 }}>
+                {[1, 2, 3].map((item) => (
+                  <Box key={item} sx={ITEM_SX(false)}>
+                    <Box sx={HEADER_SX}>
+                      <Skeleton variant="text" width="75%" height={30} />
+                      <Skeleton variant="circular" width={32} height={32} />
+                    </Box>
+                  </Box>
+                ))}
               </Box>
-            ))}
+            </Box>
           </Box>
         </SectionWrap>
       </Section>
@@ -183,7 +213,7 @@ export const PracticalGuidesSection = () => {
   }
 
   // Error State
-  if (isError && !practicalGuides) {
+  if (isError) {
     return (
       <Section tone="default" skipAlternate>
         <SectionWrap>
@@ -199,7 +229,8 @@ export const PracticalGuidesSection = () => {
             </Typography>
 
             <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We couldn't load our practical guides right now. Please try again in a moment.
+              We couldn't load our practical guides right now. Something interrupted the request.
+              Please try again in a moment.
             </Typography>
 
             <Button
@@ -231,7 +262,7 @@ export const PracticalGuidesSection = () => {
   }
 
   // Empty State
-  if (!practicalGuides || practicalGuides.items.length === 0) {
+  if (!isLoading && !isError && practicalGuideItems.length === 0) {
     return (
       <Section tone="default" skipAlternate>
         <SectionWrap>
@@ -243,7 +274,7 @@ export const PracticalGuidesSection = () => {
             <Typography sx={FALLBACK_LABEL_SX}>Practical Guides</Typography>
 
             <Typography component="h2" sx={FALLBACK_TITLE_SX}>
-              Practical guides coming soon
+              Practical guides are coming soon.
             </Typography>
 
             <Typography sx={FALLBACK_DESCRIPTION_SX}>
@@ -256,7 +287,7 @@ export const PracticalGuidesSection = () => {
     );
   }
 
-  const resolvedOpenId = openId ?? practicalGuides.items[0].id;
+  const resolvedOpenId = openId ?? practicalGuideItems[0].id;
 
   const toggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -267,11 +298,11 @@ export const PracticalGuidesSection = () => {
     <Section tone="default" skipAlternate>
       <SectionWrap>
         <Typography component="h2" sx={TITLE_SX}>
-          {practicalGuides.title}
+          {practicalGuides?.title}
         </Typography>
 
         <Box sx={LIST_WRAPPER_SX}>
-          {practicalGuides.items.map((item) => {
+          {practicalGuideItems.map((item: PracticalGuideItem) => {
             const isOpen = resolvedOpenId === item.id;
 
             return (
