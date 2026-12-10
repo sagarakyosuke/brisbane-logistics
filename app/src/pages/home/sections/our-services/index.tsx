@@ -1,9 +1,12 @@
+
 import type { ReactNode } from 'react';
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { Link } from 'react-router';
 import { Section, SectionHeader, SectionWrap } from '@/components/sections';
 import { serviceItems } from '@/utilities/data/home/home';
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
 
 /* =====================================================================
  * Constants
@@ -184,24 +187,40 @@ const ServiceCard = ({ item }: { item: (typeof serviceItems)[number] }) => {
  * ServicesSection
  * ===================================================================== */
 
-export const ServicesSection = () => (
-  <Section delay={100}>
-    <SectionWrap>
-      <SectionHeader
-        eyebrow="Our Services"
-        title="Where do you need support?"
-        lead="Choose a service to see how it works, or combine several into one arrangement."
-      />
+export const ServicesSection = () => {
+  const fallback = useFallback({
+    isEmpty: serviceItems.length === 0,
+    empty: {
+      eyebrow: 'Our Services',
+      title: 'Our services are coming soon.',
+      description:
+        'We are preparing information about our logistics services. Please check back soon to explore how we can support your business.',
+    },
+  });
 
-      <Box sx={GRID_SX}>
-        {serviceItems.map((item) => (
-          <ServiceCard key={item.id} item={item} />
-        ))}
-      </Box>
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
 
-      <Box sx={ARROW_LINK_WRAPPER_SX}>
-        <ArrowLink>Compare all services</ArrowLink>
-      </Box>
-    </SectionWrap>
-  </Section>
-);
+  return (
+    <Section delay={100}>
+      <SectionWrap>
+        <SectionHeader
+          eyebrow="Our Services"
+          title="Where do you need support?"
+          lead="Choose a service to see how it works, or combine several into one arrangement."
+        />
+
+        <Box sx={GRID_SX}>
+          {serviceItems.map((item) => (
+            <ServiceCard key={item.id} item={item} />
+          ))}
+        </Box>
+
+        <Box sx={ARROW_LINK_WRAPPER_SX}>
+          <ArrowLink>Compare all services</ArrowLink>
+        </Box>
+      </SectionWrap>
+    </Section>
+  );
+};

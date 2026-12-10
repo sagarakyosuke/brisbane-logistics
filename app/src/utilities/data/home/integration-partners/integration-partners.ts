@@ -1,9 +1,17 @@
 import type { ElementType } from 'react';
 import { DescriptionOutlined, LaptopMac, WbSunny } from '@mui/icons-material';
-import maropostLogo from '@/assets/partners/maropost.svg';
-import shopifyLogo from '@/assets/partners/shopify.svg';
-import unleashedLogo from '@/assets/partners/unleashed.svg';
-import wooCommerceLogo from '@/assets/partners/woocommerce.svg';
+
+// import maropostLogo from '@/assets/partners/maropost.svg';
+// import shopifyLogo from '@/assets/partners/shopify.svg';
+// import unleashedLogo from '@/assets/partners/unleashed.svg';
+// import wooCommerceLogo from '@/assets/partners/woocommerce.svg';
+
+const CASE_STUDY_STORAGE_URL = `${import.meta.env.VITE_API_BASE_URL?.replace(/\/api\/?$/, '')}/storage/main/home`;
+
+const maropostLogo = `${CASE_STUDY_STORAGE_URL}/connected/maropost.svg`;
+const shopifyLogo = `${CASE_STUDY_STORAGE_URL}/connected/shopify.svg`;
+const unleashedLogo = `${CASE_STUDY_STORAGE_URL}/connected/unleashed.svg`;
+const wooCommerceLogo = `${CASE_STUDY_STORAGE_URL}/connected/woocommerce.svg`;
 
 /* =====================================================================
  * Types

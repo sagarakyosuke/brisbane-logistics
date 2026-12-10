@@ -1,5 +1,8 @@
+
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { Section, SectionHeader, SectionWrap } from '@/components/sections';
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
 import { freightPartners } from '@/utilities/data/home/freight-partners/freight-partners';
 
 /* =====================================================================
@@ -123,37 +126,53 @@ const PartnerCard = ({ partner }: { partner: (typeof freightPartners)[number] })
  * FreightPartnersSection
  * ===================================================================== */
 
-export const FreightPartnersSection = () => (
-  <Section delay={100}>
-    <SectionWrap>
-      <SectionHeader
-        eyebrow="Freight partners"
-        title={
-          <>
-            Plan the next step{' '}
-            <Box component="span" sx={{ color: 'var(--orange)' }}>
-              in your deliveries.
-            </Box>
-          </>
-        }
-        lead="Discuss your destinations, delivery timeframes and freight requirements with our team."
-      />
-    </SectionWrap>
+export const FreightPartnersSection = () => {
+  const fallback = useFallback({
+    isEmpty: freightPartners.length === 0,
+    empty: {
+      eyebrow: 'Freight partners',
+      title: 'Our freight partners are coming soon.',
+      description:
+        'We are preparing information about the freight providers and delivery services available to support your business. Please check back soon.',
+    },
+  });
 
-    {/* Marquee is intentionally outside SectionWrap so it scrolls full-bleed. */}
-    <Box sx={MARQUEE_VIEWPORT_SX}>
-      <Box sx={marqueeTrackSx(MARQUEE_DURATION)}>
-        {/* List is duplicated for a seamless loop (translateX(-50%) wraps at the seam). */}
-        {[...freightPartners, ...freightPartners].map((partner, index) => (
-          <PartnerCard key={`${partner.name}-${index}`} partner={partner} />
-        ))}
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
+
+  return (
+    <Section delay={100}>
+      <SectionWrap>
+        <SectionHeader
+          eyebrow="Freight partners"
+          title={
+            <>
+              Plan the next step{' '}
+              <Box component="span" sx={{ color: 'var(--orange)' }}>
+                in your deliveries.
+              </Box>
+            </>
+          }
+          lead="Discuss your destinations, delivery timeframes and freight requirements with our team."
+        />
+      </SectionWrap>
+
+      {/* Marquee is intentionally outside SectionWrap so it scrolls full-bleed. */}
+      <Box sx={MARQUEE_VIEWPORT_SX}>
+        <Box sx={marqueeTrackSx(MARQUEE_DURATION)}>
+          {/* List is duplicated for a seamless loop (translateX(-50%) wraps at the seam). */}
+          {[...freightPartners, ...freightPartners].map((partner, index) => (
+            <PartnerCard key={`${partner.name}-${index}`} partner={partner} />
+          ))}
+        </Box>
       </Box>
-    </Box>
 
-    <SectionWrap>
-      <Typography sx={DISCLAIMER_SX}>
-        Provider and service availability depends on your requirements.
-      </Typography>
-    </SectionWrap>
-  </Section>
-);
+      <SectionWrap>
+        <Typography sx={DISCLAIMER_SX}>
+          Provider and service availability depends on your requirements.
+        </Typography>
+      </SectionWrap>
+    </Section>
+  );
+};

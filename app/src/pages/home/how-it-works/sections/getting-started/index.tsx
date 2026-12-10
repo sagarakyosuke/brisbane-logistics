@@ -1,9 +1,10 @@
-// src/pages/home/how-it-works/sections/getting-started/index.tsx
 
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { InfoOutlined } from '@mui/icons-material';
 import { Section, SectionHeader, SectionWrap } from '@/components/sections';
 import { Reveal } from '@/reusables/animation';
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
 import { GETTING_STARTED_DATA } from '@/utilities/data/home/how-it-works/how-it-works';
 
 /* =====================================================================
@@ -109,52 +110,68 @@ const STEP_DESC_SX: SxProps<Theme> = {
  * GettingStartedSection
  * ===================================================================== */
 
-export const GettingStartedSection = () => (
-  <Section delay={100}>
-    <SectionWrap>
-      <Box sx={GRID_SX}>
-        {/* Left column — header + notice */}
-        <Box>
-          <Reveal delay={100}>
-            <SectionHeader
-              eyebrow={GETTING_STARTED_DATA.eyebrow}
-              title={GETTING_STARTED_DATA.title}
-              lead={GETTING_STARTED_DATA.description}
-            />
+export const GettingStartedSection = () => {
+  const fallback = useFallback({
+    isEmpty: GETTING_STARTED_DATA.steps.length === 0,
+    empty: {
+      eyebrow: 'Getting Started',
+      title: 'Getting started information is coming soon.',
+      description:
+        'We are preparing the steps to help you get started with Brisbane Logistics. Please check back soon.',
+    },
+  });
 
-            <Box sx={INFO_BOX_SX}>
-              <InfoOutlined sx={INFO_ICON_SX} />
-              <Typography sx={INFO_TEXT_SX}>{GETTING_STARTED_DATA.notice}</Typography>
-            </Box>
-          </Reveal>
-        </Box>
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
 
-        {/* Right column — numbered process steps */}
-        <Box sx={STEPS_COLUMN_SX}>
-          <Box sx={CONNECTOR_SX} />
+  return (
+    <Section delay={100}>
+      <SectionWrap>
+        <Box sx={GRID_SX}>
+          {/* Left column — header + notice */}
+          <Box>
+            <Reveal delay={100}>
+              <SectionHeader
+                eyebrow={GETTING_STARTED_DATA.eyebrow}
+                title={GETTING_STARTED_DATA.title}
+                lead={GETTING_STARTED_DATA.description}
+              />
 
-          {GETTING_STARTED_DATA.steps.map((step, index) => {
-            const isLast = index === GETTING_STARTED_DATA.steps.length - 1;
+              <Box sx={INFO_BOX_SX}>
+                <InfoOutlined sx={INFO_ICON_SX} />
+                <Typography sx={INFO_TEXT_SX}>{GETTING_STARTED_DATA.notice}</Typography>
+              </Box>
+            </Reveal>
+          </Box>
 
-            return (
-              <Reveal key={step.id} delay={150 + index * 100}>
-                <Box sx={stepRowSx(isLast)}>
-                  <Box sx={STEP_BADGE_SX}>
-                    <Typography sx={STEP_BADGE_TEXT_SX}>{step.id}</Typography>
+          {/* Right column — numbered process steps */}
+          <Box sx={STEPS_COLUMN_SX}>
+            <Box sx={CONNECTOR_SX} />
+
+            {GETTING_STARTED_DATA.steps.map((step, index) => {
+              const isLast = index === GETTING_STARTED_DATA.steps.length - 1;
+
+              return (
+                <Reveal key={step.id} delay={150 + index * 100}>
+                  <Box sx={stepRowSx(isLast)}>
+                    <Box sx={STEP_BADGE_SX}>
+                      <Typography sx={STEP_BADGE_TEXT_SX}>{step.id}</Typography>
+                    </Box>
+
+                    <Box sx={STEP_CARD_SX}>
+                      <Typography component="h3" sx={STEP_TITLE_SX}>
+                        {step.title}
+                      </Typography>
+                      <Typography sx={STEP_DESC_SX}>{step.desc}</Typography>
+                    </Box>
                   </Box>
-
-                  <Box sx={STEP_CARD_SX}>
-                    <Typography component="h3" sx={STEP_TITLE_SX}>
-                      {step.title}
-                    </Typography>
-                    <Typography sx={STEP_DESC_SX}>{step.desc}</Typography>
-                  </Box>
-                </Box>
-              </Reveal>
-            );
-          })}
+                </Reveal>
+              );
+            })}
+          </Box>
         </Box>
-      </Box>
-    </SectionWrap>
-  </Section>
-);
+      </SectionWrap>
+    </Section>
+  );
+};

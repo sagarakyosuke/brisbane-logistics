@@ -11,20 +11,24 @@ import {
   SyncAlt,
   Warehouse,
 } from '@mui/icons-material';
-import forkliftImg from '@/assets/home/Tile cases loaded and ready to leave.jpg';
-import hydrantImg from '@/assets/home/Cases delivered to the project site.jpg';
-import vanImg from '@/assets/home/Cases wrapped and strapped in the van.jpg';
-import aramexLogo from '@/assets/partners/aramex.svg';
-import australiaPostLogo from '@/assets/partners/australia-post.svg';
-import borderExpressLogo from '@/assets/partners/border-express.svg';
-import cartonCloudLogo from '@/assets/partners/cartoncloud.svg';
-import couriersPleaseLogo from '@/assets/partners/couriers-please.svg';
-import fedexExpressLogo from '@/assets/partners/fedex-express.svg';
-import maropostLogo from '@/assets/partners/maropost.svg';
-import shopifyLogo from '@/assets/partners/shopify.svg';
-import tntLogo from '@/assets/partners/tnt.svg';
-import unleashedLogo from '@/assets/partners/unleashed.svg';
-import wooCommerceLogo from '@/assets/partners/woocommerce.svg';
+
+const CASE_STUDY_STORAGE_URL = `${import.meta.env.VITE_API_BASE_URL?.replace(/\/api\/?$/, '')}/storage/main/home`;
+
+const forkliftImg = `${CASE_STUDY_STORAGE_URL}/featured-case-study/tile-cases.avif`;
+const hydrantImg = `${CASE_STUDY_STORAGE_URL}/featured-case-study/cases-delivered.avif`;
+const vanImg = `${CASE_STUDY_STORAGE_URL}/featured-case-study/cases-wrapped.avif`;
+
+const aramexLogo = `${CASE_STUDY_STORAGE_URL}/connected/aramex.svg`;
+const australiaPostLogo = `${CASE_STUDY_STORAGE_URL}/connected/australia-post.svg`;
+const borderExpressLogo = `${CASE_STUDY_STORAGE_URL}/connected/border-express.svg`;
+const cartonCloudLogo = `${CASE_STUDY_STORAGE_URL}/connected/cartoncloud.svg`;
+const couriersPleaseLogo = `${CASE_STUDY_STORAGE_URL}/connected/couriers-please.svg`;
+const fedexExpressLogo = `${CASE_STUDY_STORAGE_URL}/connected/fedex-express.svg`;
+const maropostLogo = `${CASE_STUDY_STORAGE_URL}/connected/maropost.svg`;
+const shopifyLogo = `${CASE_STUDY_STORAGE_URL}/connected/shopify.svg`;
+const tntLogo = `${CASE_STUDY_STORAGE_URL}/connected/tnt.svg`;
+const unleashedLogo = `${CASE_STUDY_STORAGE_URL}/connected/unleashed.svg`;
+const wooCommerceLogo = `${CASE_STUDY_STORAGE_URL}/connected/woocommerce.svg`;
 
 /* =====================================================================
  * Types
@@ -183,6 +187,8 @@ export const serviceItems: ServiceItem[] = [
   },
 ];
 
+// export const serviceItems: ServiceItem[] = [];
+
 export const audiences: AudienceItem[] = [
   {
     id: 'ecom',
@@ -272,6 +278,8 @@ export const partnersList: Partner[] = [
   { name: 'Aramex', type: 'Freight', logo: aramexLogo },
 ];
 
+// export const partnersList: Partner[] = [];
+
 export const helpfulLinks: HelpfulLink[] = [
   {
     id: 'team',
@@ -298,3 +306,5 @@ export const helpfulLinks: HelpfulLink[] = [
     path: '/news',
   },
 ];
+
+// export const helpfulLinks: HelpfulLink[] = [];

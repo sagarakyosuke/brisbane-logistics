@@ -1,3 +1,4 @@
+
 import type { ElementType, ReactNode } from 'react';
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import {
@@ -14,6 +15,8 @@ import { AppButton } from '@/components/buttons';
 import { JourneyProgress } from '@/components/extras/journey-progress';
 import { Section, SectionEyebrow, SectionWrap } from '@/components/sections';
 import { Reveal } from '@/reusables/animation';
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
 import { SISTER_COMPANY_DATA } from '@/utilities/data/home/how-it-works/how-it-works';
 
 /* =====================================================================
@@ -184,52 +187,68 @@ const NoticeBar = ({
  * SisterCompanySection
  * ===================================================================== */
 
-export const SisterCompanySection = () => (
-  <Section delay={100}>
-    <SectionWrap>
-      {/* ── Intro row ──────────────────────────────────────────────── */}
-      <Reveal delay={100}>
-        <Box sx={INTRO_GRID_SX}>
-          <Box>
-            <SectionEyebrow>{SISTER_COMPANY_DATA.eyebrow}</SectionEyebrow>
-            <Typography component="h2" sx={TITLE_SX}>
-              {SISTER_COMPANY_DATA.title}
-            </Typography>
-            <KenterLockup />
+export const SisterCompanySection = () => {
+  const fallback = useFallback({
+    isEmpty: SISTER_COMPANY_DATA.timeline.length === 0,
+    empty: {
+      eyebrow: 'Our Sister Company',
+      title: 'Our logistics journey is coming soon.',
+      description:
+        'We are preparing information about how Kenter International Logistics and Brisbane Logistics work together. Please check back soon.',
+    },
+  });
+
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
+
+  return (
+    <Section delay={100}>
+      <SectionWrap>
+        {/* ── Intro row ──────────────────────────────────────────────── */}
+        <Reveal delay={100}>
+          <Box sx={INTRO_GRID_SX}>
+            <Box>
+              <SectionEyebrow>{SISTER_COMPANY_DATA.eyebrow}</SectionEyebrow>
+              <Typography component="h2" sx={TITLE_SX}>
+                {SISTER_COMPANY_DATA.title}
+              </Typography>
+              <KenterLockup />
+            </Box>
+
+            <Box>
+              <Typography sx={DESCRIPTION_SX}>{SISTER_COMPANY_DATA.description}</Typography>
+
+              <AppButton
+                href="https://kenter.com.au/"
+                color="outline"
+                size="large"
+                endIcon={<OpenInNew sx={CTA_ICON_SX} />}
+                {...CTA_EXTERNAL_PROPS}
+              >
+                Explore Kenter
+              </AppButton>
+            </Box>
           </Box>
+        </Reveal>
 
-          <Box>
-            <Typography sx={DESCRIPTION_SX}>{SISTER_COMPANY_DATA.description}</Typography>
-
-            <AppButton
-              href="https://kenter.com.au/"
-              color="outline"
-              size="large"
-              endIcon={<OpenInNew sx={CTA_ICON_SX} />}
-              {...CTA_EXTERNAL_PROPS}
-            >
-              Explore Kenter
-            </AppButton>
+        {/* ── Journey timeline ───────────────────────────────────────── */}
+        <Reveal delay={200}>
+          <Box sx={TIMELINE_CARD_SX}>
+            <JourneyProgress timeline={SISTER_COMPANY_DATA.timeline} icons={ICONS} />
           </Box>
-        </Box>
-      </Reveal>
+        </Reveal>
 
-      {/* ── Journey timeline ───────────────────────────────────────── */}
-      <Reveal delay={200}>
-        <Box sx={TIMELINE_CARD_SX}>
-          <JourneyProgress timeline={SISTER_COMPANY_DATA.timeline} icons={ICONS} />
-        </Box>
-      </Reveal>
-
-      {/* ── Notice bar ─────────────────────────────────────────────── */}
-      <Reveal delay={300}>
-        <NoticeBar
-          title={SISTER_COMPANY_DATA.notice.title}
-          description={SISTER_COMPANY_DATA.notice.desc}
-          linkText={SISTER_COMPANY_DATA.notice.linkText}
-          linkHref="#"
-        />
-      </Reveal>
-    </SectionWrap>
-  </Section>
-);
+        {/* ── Notice bar ─────────────────────────────────────────────── */}
+        <Reveal delay={300}>
+          <NoticeBar
+            title={SISTER_COMPANY_DATA.notice.title}
+            description={SISTER_COMPANY_DATA.notice.desc}
+            linkText={SISTER_COMPANY_DATA.notice.linkText}
+            linkHref="#"
+          />
+        </Reveal>
+      </SectionWrap>
+    </Section>
+  );
+};

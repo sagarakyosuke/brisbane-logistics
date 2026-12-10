@@ -1,9 +1,12 @@
+
 import type { ReactNode } from 'react';
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { Link } from 'react-router';
 import { Section, SectionHeader, SectionWrap } from '@/components/sections';
 import { partnersList } from '@/utilities/data/home/home';
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
 
 /* =====================================================================
  * Constants
@@ -142,26 +145,42 @@ const PartnerCard = ({ partner }: { partner: (typeof partnersList)[number] }) =>
  * PartnersSection
  * ===================================================================== */
 
-export const PartnersSection = () => (
-  <Section delay={100}>
-    <SectionWrap>
-      <SectionHeader
-        eyebrow="Connected"
-        title="Works with the platforms and carriers you already use."
-      />
+export const PartnersSection = () => {
+  const fallback = useFallback({
+    isEmpty: partnersList.length === 0,
+    empty: {
+      eyebrow: 'Connected',
+      title: 'Our integration partners are coming soon.',
+      description:
+        'We are preparing information about the platforms and carriers we work with. Please check back soon.',
+    },
+  });
 
-      <Box sx={MARQUEE_VIEWPORT_SX}>
-        <Box sx={marqueeTrackSx(MARQUEE_DURATION)}>
-          {/* List is duplicated for a seamless loop (translateX(-50%) wraps at the seam). */}
-          {[...partnersList, ...partnersList].map((partner, index) => (
-            <PartnerCard key={`${partner.name}-${index}`} partner={partner} />
-          ))}
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
+
+  return (
+    <Section delay={100}>
+      <SectionWrap>
+        <SectionHeader
+          eyebrow="Connected"
+          title="Works with the platforms and carriers you already use."
+        />
+
+        <Box sx={MARQUEE_VIEWPORT_SX}>
+          <Box sx={marqueeTrackSx(MARQUEE_DURATION)}>
+            {/* List is duplicated for a seamless loop (translateX(-50%) wraps at the seam). */}
+            {[...partnersList, ...partnersList].map((partner, index) => (
+              <PartnerCard key={`${partner.name}-${index}`} partner={partner} />
+            ))}
+          </Box>
         </Box>
-      </Box>
 
-      <Box sx={ARROW_LINK_WRAPPER_SX}>
-        <ArrowLink to="/home/integration-partners">See our partners</ArrowLink>
-      </Box>
-    </SectionWrap>
-  </Section>
-);
+        <Box sx={ARROW_LINK_WRAPPER_SX}>
+          <ArrowLink to="/home/integration-partners">See our partners</ArrowLink>
+        </Box>
+      </SectionWrap>
+    </Section>
+  );
+};

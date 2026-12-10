@@ -1,8 +1,11 @@
+
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { AppButton } from '@/components/buttons';
 import { Section, SectionEyebrow, SectionWrap } from '@/components/sections';
 import { Reveal } from '@/reusables/animation';
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
 import { featuredCaseStudy } from '@/utilities/data/home/home';
 
 /* =====================================================================
@@ -170,34 +173,58 @@ const FactsRow = () => (
  * CaseStudySection
  * ===================================================================== */
 
-export const CaseStudySection = ({ openLightbox }: CaseStudySectionProps) => (
-  <Section delay={100}>
-    <SectionWrap>
-      <Box sx={CARD_SX}>
-        <Reveal delay={100}>
-          <Collage onImageClick={openLightbox} />
-        </Reveal>
+export const CaseStudySection = ({ openLightbox }: CaseStudySectionProps) => {
+  const hasCaseStudyContent = Boolean(
+    featuredCaseStudy.eyebrow.trim() ||
+      featuredCaseStudy.title.trim() ||
+      featuredCaseStudy.lead.trim() ||
+      featuredCaseStudy.facts.length > 0 ||
+      featuredCaseStudy.images.length > 0,
+  );
 
-        <Reveal delay={300}>
-          <Box sx={CONTENT_COLUMN_SX}>
-            <Box sx={EYEBROW_WRAPPER_SX}>
-              <SectionEyebrow>{featuredCaseStudy.eyebrow}</SectionEyebrow>
+  const fallback = useFallback({
+    isEmpty: !hasCaseStudyContent,
+    empty: {
+      eyebrow: 'Featured case study',
+      title: 'A featured story is coming soon.',
+      description:
+        'We are preparing another Brisbane Logistics success story. Please check back soon to see how we help businesses move their freight.',
+    },
+  });
+
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
+
+  return (
+    <Section delay={100}>
+      <SectionWrap>
+        <Box sx={CARD_SX}>
+          <Reveal delay={100}>
+            <Collage onImageClick={openLightbox} />
+          </Reveal>
+
+          <Reveal delay={300}>
+            <Box sx={CONTENT_COLUMN_SX}>
+              <Box sx={EYEBROW_WRAPPER_SX}>
+                <SectionEyebrow>{featuredCaseStudy.eyebrow}</SectionEyebrow>
+              </Box>
+
+              <Typography component="h2" sx={TITLE_SX}>
+                {featuredCaseStudy.title}
+              </Typography>
+
+              <Typography sx={LEAD_SX}>{featuredCaseStudy.lead}</Typography>
+
+              <FactsRow />
+
+              <AppButton color="outline" size="large" endIcon={<ArrowForward />}>
+                Read the case study
+              </AppButton>
             </Box>
-
-            <Typography component="h2" sx={TITLE_SX}>
-              {featuredCaseStudy.title}
-            </Typography>
-
-            <Typography sx={LEAD_SX}>{featuredCaseStudy.lead}</Typography>
-
-            <FactsRow />
-
-            <AppButton color="outline" size="large" endIcon={<ArrowForward />}>
-              Read the case study
-            </AppButton>
-          </Box>
-        </Reveal>
-      </Box>
-    </SectionWrap>
-  </Section>
-);
+          </Reveal>
+        </Box>
+      </SectionWrap>
+    </Section>
+  );
+};

@@ -1,3 +1,4 @@
+
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import {
   ArrowForward,
@@ -13,6 +14,8 @@ import {
 import { AppButton } from '@/components/buttons';
 import { Section, SectionEyebrow, SectionHeader, SectionWrap } from '@/components/sections';
 import { audiences } from '@/utilities/data/home/home';
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
 
 /* =====================================================================
  * Constants
@@ -224,6 +227,20 @@ const ServiceChips = ({ services }: { services: string[] }) => (
  * ===================================================================== */
 
 export const AudienceSection = ({ activeAudience, setActiveAudience }: AudienceSectionProps) => {
+  const fallback = useFallback({
+    isEmpty: audiences.length === 0,
+    empty: {
+      eyebrow: 'Who we work with',
+      title: 'Audience information is coming soon.',
+      description:
+        'We are preparing information about the businesses we support and the logistics solutions that suit their needs. Please check back soon.',
+    },
+  });
+
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
+
   const currentAudience = audiences[activeAudience];
 
   return (

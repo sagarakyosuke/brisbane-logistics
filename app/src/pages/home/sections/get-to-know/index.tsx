@@ -1,8 +1,11 @@
+
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { Link } from 'react-router';
 import { Section, SectionHeader, SectionWrap } from '@/components/sections';
 import { helpfulLinks } from '@/utilities/data/home/home';
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
 
 /* =====================================================================
  * Static styles
@@ -117,19 +120,35 @@ const HelpfulCard = ({ item }: { item: (typeof helpfulLinks)[number] }) => {
  * HelpfulSection
  * ===================================================================== */
 
-export const HelpfulSection = () => (
-  <Section delay={100}>
-    <SectionWrap>
-      <SectionHeader
-        eyebrow="Get to know Brisbane Logistics"
-        title="Helpful information at your fingertips."
-      />
+export const HelpfulSection = () => {
+  const fallback = useFallback({
+    isEmpty: helpfulLinks.length === 0,
+    empty: {
+      eyebrow: 'Get to know Brisbane Logistics',
+      title: 'Helpful information is coming soon.',
+      description:
+        'We are preparing helpful information about Brisbane Logistics and our services. Please check back soon.',
+    },
+  });
 
-      <Box sx={GRID_SX}>
-        {helpfulLinks.map((item) => (
-          <HelpfulCard key={item.id} item={item} />
-        ))}
-      </Box>
-    </SectionWrap>
-  </Section>
-);
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
+
+  return (
+    <Section delay={100}>
+      <SectionWrap>
+        <SectionHeader
+          eyebrow="Get to know Brisbane Logistics"
+          title="Helpful information at your fingertips."
+        />
+
+        <Box sx={GRID_SX}>
+          {helpfulLinks.map((item) => (
+            <HelpfulCard key={item.id} item={item} />
+          ))}
+        </Box>
+      </SectionWrap>
+    </Section>
+  );
+};

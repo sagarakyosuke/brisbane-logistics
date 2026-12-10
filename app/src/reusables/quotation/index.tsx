@@ -515,7 +515,7 @@ export const QuotationProvider = ({ children }: { children: ReactNode }) => {
 
   const closeQuotation = () => {
     setIsOpen(false);
-    setTimeout(() => setActiveService(undefined), 300);
+    setActiveService(undefined);
   };
 
   return (

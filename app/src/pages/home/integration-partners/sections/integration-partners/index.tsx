@@ -1,5 +1,8 @@
+
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { Section, SectionHeader, SectionWrap } from '@/components/sections';
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
 import {
   integrationPartners,
   integrationSteps,
@@ -151,35 +154,51 @@ const StepCard = ({ step }: { step: (typeof integrationSteps)[number] }) => {
  * IntegrationPartnersSection
  * ===================================================================== */
 
-export const IntegrationPartnersSection = () => (
-  <Section delay={100}>
-    <SectionWrap>
-      <SectionHeader
-        eyebrow="Integration partners"
-        title={
-          <>
-            Platforms that fit{' '}
-            <Box component="span" sx={{ color: 'var(--orange)' }}>
-              your workflow.
-            </Box>
-          </>
-        }
-        lead="Tell us which platforms you use so we can confirm your integration requirements."
-      />
+export const IntegrationPartnersSection = () => {
+  const fallback = useFallback({
+    isEmpty: integrationPartners.length === 0 && integrationSteps.length === 0,
+    empty: {
+      eyebrow: 'Integration partners',
+      title: 'Integration information is coming soon.',
+      description:
+        'We are preparing information about the platforms and order workflows that connect with Brisbane Logistics. Please check back soon.',
+    },
+  });
 
-      {/* Top — platform cards */}
-      <Box sx={PARTNERS_GRID_SX}>
-        {integrationPartners.map((partner) => (
-          <PartnerCard key={partner.name} partner={partner} />
-        ))}
-      </Box>
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
 
-      {/* Bottom — "Your …" step cards */}
-      <Box sx={STEPS_GRID_SX}>
-        {integrationSteps.map((step) => (
-          <StepCard key={step.id} step={step} />
-        ))}
-      </Box>
-    </SectionWrap>
-  </Section>
-);
+  return (
+    <Section delay={100}>
+      <SectionWrap>
+        <SectionHeader
+          eyebrow="Integration partners"
+          title={
+            <>
+              Platforms that fit{' '}
+              <Box component="span" sx={{ color: 'var(--orange)' }}>
+                your workflow.
+              </Box>
+            </>
+          }
+          lead="Tell us which platforms you use so we can confirm your integration requirements."
+        />
+
+        {/* Top — platform cards */}
+        <Box sx={PARTNERS_GRID_SX}>
+          {integrationPartners.map((partner) => (
+            <PartnerCard key={partner.name} partner={partner} />
+          ))}
+        </Box>
+
+        {/* Bottom — "Your …" step cards */}
+        <Box sx={STEPS_GRID_SX}>
+          {integrationSteps.map((step) => (
+            <StepCard key={step.id} step={step} />
+          ))}
+        </Box>
+      </SectionWrap>
+    </Section>
+  );
+};

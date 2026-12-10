@@ -1,6 +1,6 @@
+
 import { useState, createElement, type ElementType } from 'react';
 import {
-  alpha,
   Box,
   Typography,
   IconButton,
@@ -17,15 +17,16 @@ import {
   Image as ImageIcon,
   Inventory2Outlined,
   Refresh,
-  ArrowForward,
-  LocalShippingOutlined,
-  TrendingUp,
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 
 import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
 import { AppButton } from '@/components/buttons';
 import { Modal } from '@/components/dialogs/modals';
+
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
+
 import { palette, shadows } from '@/utilities/themes';
 import { useGetTheResultQuery } from '@/utilities/hooks/api';
 import type { ApiTheResultItem } from '@/utilities/data/case-studies/urgent-delivery/the-result';
@@ -143,6 +144,12 @@ const TEXT_SX: SxProps<Theme> = {
   color: palette.muted,
   lineHeight: 1.8,
   mb: 6,
+};
+
+const EMPTY_CONTENT_SX: SxProps<Theme> = {
+  fontSize: '0.95rem',
+  color: palette.muted,
+  lineHeight: 1.7,
 };
 
 const STEP_LIST_SX: SxProps<Theme> = {
@@ -283,85 +290,8 @@ const LIGHTBOX_CLOSE_SX: SxProps<Theme> = {
 };
 
 /* ==========================================================================
- * Fallback Styles
+ * Loading State
  * ========================================================================== */
-
-const FALLBACK_WRAP_SX: SxProps<Theme> = {
-  position: 'relative',
-  overflow: 'hidden',
-  borderRadius: { xs: '24px', md: '32px' },
-  border: `1px solid ${alpha(palette.navy, 0.08)}`,
-  background: `linear-gradient(135deg, ${palette.white} 0%, ${palette.mist} 100%)`,
-  boxShadow: shadows.base,
-  px: { xs: 3, sm: 5, md: 8 },
-  py: { xs: 6, md: 9 },
-};
-
-const FALLBACK_DECORATION_SX: SxProps<Theme> = {
-  position: 'absolute',
-  width: { xs: 180, md: 300 },
-  height: { xs: 180, md: 300 },
-  borderRadius: '50%',
-  bgcolor: alpha(palette.orange, 0.07),
-  pointerEvents: 'none',
-};
-
-const FALLBACK_ICON_SX: SxProps<Theme> = {
-  width: 76,
-  height: 76,
-  borderRadius: '24px',
-  display: 'grid',
-  placeItems: 'center',
-  color: palette.white,
-  background: `linear-gradient(135deg, ${palette.navy}, ${alpha(palette.navy, 0.78)})`,
-  boxShadow: `0 14px 32px ${alpha(palette.navy, 0.2)}`,
-  mb: 3,
-};
-
-const FALLBACK_TITLE_SX: SxProps<Theme> = {
-  color: palette.navy,
-  fontWeight: 800,
-  fontSize: 'clamp(2rem, 4vw, 3.2rem)',
-  lineHeight: 1.12,
-  letterSpacing: '-0.04em',
-  maxWidth: 680,
-  mx: 'auto',
-};
-
-const FALLBACK_TEXT_SX: SxProps<Theme> = {
-  color: palette.muted,
-  fontSize: { xs: '1rem', md: '1.1rem' },
-  lineHeight: 1.8,
-  maxWidth: 620,
-  mx: 'auto',
-  mt: 2,
-};
-
-const FALLBACK_FEATURES_SX: SxProps<Theme> = {
-  display: 'grid',
-  gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' },
-  gap: 2,
-  width: '100%',
-  maxWidth: 850,
-  mt: { xs: 5, md: 6 },
-};
-
-const FALLBACK_FEATURE_SX: SxProps<Theme> = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: 1.5,
-  textAlign: 'left',
-  p: 2,
-  borderRadius: '16px',
-  bgcolor: alpha(palette.white, 0.85),
-  border: `1px solid ${alpha(palette.navy, 0.07)}`,
-};
-
-const FALLBACK_FEATURE_ICON_SX: SxProps<Theme> = {
-  color: palette.orange,
-  fontSize: 25,
-  flexShrink: 0,
-};
 
 const STATE_CARD_SX: SxProps<Theme> = {
   maxWidth: 850,
@@ -373,112 +303,6 @@ const STATE_CARD_SX: SxProps<Theme> = {
   boxShadow: shadows.base,
   textAlign: 'center',
 };
-
-const SECTION_LABEL_SX: SxProps<Theme> = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: 1,
-  color: palette.orange,
-  fontWeight: 800,
-  fontSize: '0.75rem',
-  letterSpacing: '0.12em',
-  textTransform: 'uppercase',
-  mb: 2,
-};
-
-const EMPTY_CONTENT_SX: SxProps<Theme> = {
-  color: palette.muted,
-  fontSize: '0.95rem',
-  lineHeight: 1.7,
-  fontStyle: 'italic',
-};
-
-/* ==========================================================================
- * Fallback Components
- * ========================================================================== */
-
-const EmptyState = ({ onBack }: { onBack: () => void }) => (
-  <Section>
-    <SectionWrap>
-      <Box sx={FALLBACK_WRAP_SX}>
-        <Box
-          sx={{
-            ...FALLBACK_DECORATION_SX,
-            top: -100,
-            right: -80,
-          }}
-        />
-
-        <Box
-          sx={{
-            ...FALLBACK_DECORATION_SX,
-            bottom: -160,
-            left: -100,
-            bgcolor: alpha(palette.navy, 0.045),
-          }}
-        />
-
-        <Box
-          sx={{
-            position: 'relative',
-            zIndex: 1,
-            display: 'flex',
-            alignItems: 'center',
-            flexDirection: 'column',
-            textAlign: 'center',
-          }}
-        >
-          <Box sx={FALLBACK_ICON_SX}>
-            <Inventory2Outlined sx={{ fontSize: 38 }} />
-          </Box>
-
-          <Typography sx={SECTION_LABEL_SX}>
-            <TrendingUp sx={{ fontSize: 16 }} />
-            More stories ahead
-          </Typography>
-
-          <Typography component="h2" sx={FALLBACK_TITLE_SX}>
-            More successful deliveries are on the way.
-          </Typography>
-
-          <Typography sx={FALLBACK_TEXT_SX}>
-            We're preparing more case study results to share how Brisbane Logistics helps businesses
-            move forward with reliable logistics and delivery solutions.
-          </Typography>
-
-          <Box sx={FALLBACK_FEATURES_SX}>
-            <Box sx={FALLBACK_FEATURE_SX}>
-              <CheckCircle sx={FALLBACK_FEATURE_ICON_SX} />
-              <Typography sx={{ color: palette.navy, fontWeight: 700, fontSize: '0.9rem' }}>
-                Reliable logistics
-              </Typography>
-            </Box>
-
-            <Box sx={FALLBACK_FEATURE_SX}>
-              <LocalShippingOutlined sx={FALLBACK_FEATURE_ICON_SX} />
-              <Typography sx={{ color: palette.navy, fontWeight: 700, fontSize: '0.9rem' }}>
-                Delivery expertise
-              </Typography>
-            </Box>
-
-            <Box sx={FALLBACK_FEATURE_SX}>
-              <TrendingUp sx={FALLBACK_FEATURE_ICON_SX} />
-              <Typography sx={{ color: palette.navy, fontWeight: 700, fontSize: '0.9rem' }}>
-                Business growth
-              </Typography>
-            </Box>
-          </Box>
-
-          <Box sx={{ mt: 5 }}>
-            <AppButton color="primary" size="large" endIcon={<ArrowForward />} onClick={onBack}>
-              Explore our case studies
-            </AppButton>
-          </Box>
-        </Box>
-      </Box>
-    </SectionWrap>
-  </Section>
-);
 
 const LoadingState = () => (
   <Section>
@@ -516,56 +340,6 @@ const LoadingState = () => (
   </Section>
 );
 
-const ErrorState = ({ onRetry, onBack }: { onRetry: () => void; onBack: () => void }) => (
-  <Section>
-    <SectionWrap>
-      <Box sx={STATE_CARD_SX}>
-        <Box
-          sx={{
-            ...FALLBACK_ICON_SX,
-            mx: 'auto',
-            bgcolor: alpha(palette.orange, 0.12),
-            background: 'none',
-            color: palette.orange,
-            boxShadow: 'none',
-          }}
-        >
-          <Refresh sx={{ fontSize: 38 }} />
-        </Box>
-
-        <Typography
-          component="h2"
-          sx={{ ...FALLBACK_TITLE_SX, fontSize: 'clamp(1.7rem, 3vw, 2.4rem)' }}
-        >
-          We couldn't load the results.
-        </Typography>
-
-        <Typography sx={FALLBACK_TEXT_SX}>
-          Something interrupted the request. Please try again in a moment.
-        </Typography>
-
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'center',
-            flexWrap: 'wrap',
-            gap: 2,
-            mt: 4,
-          }}
-        >
-          <AppButton color="primary" size="large" onClick={onRetry}>
-            Try again
-          </AppButton>
-
-          <AppButton color="outline" size="large" startIcon={<ArrowBack />} onClick={onBack}>
-            Back to case studies
-          </AppButton>
-        </Box>
-      </Box>
-    </SectionWrap>
-  </Section>
-);
-
 /* ==========================================================================
  * Component
  * ========================================================================== */
@@ -580,17 +354,57 @@ export const TheResultSection = () => {
 
   const results: ApiTheResultItem[] = data?.results ?? [];
 
+  /* ========================================================================
+   * Centralized Fallback
+   * ======================================================================== */
+
+  const fallback = useFallback({
+    isError,
+    isEmpty: !isLoading && !isError && results.length === 0,
+
+    onRetry: () => void refetch(),
+
+    error: {
+      icon: <Refresh />,
+      eyebrow: 'The result',
+      title: "We couldn't load the results.",
+      description: 'Something interrupted the request. Please try again in a moment.',
+      secondaryAction: {
+        label: 'Back to case studies',
+        onClick: () => navigate('/case-studies'),
+      },
+    },
+
+    empty: {
+      icon: <Inventory2Outlined />,
+      eyebrow: 'More stories ahead',
+      title: 'More successful deliveries are on the way.',
+      description:
+        "We're preparing more case study results to share how Brisbane Logistics helps businesses move forward with reliable logistics and delivery solutions.",
+      actionLabel: 'Explore our case studies',
+      onAction: () => navigate('/case-studies'),
+    },
+  });
+
+  /* ========================================================================
+   * Loading State
+   * ======================================================================== */
+
   if (isLoading) {
     return <LoadingState />;
   }
 
-  if (isError) {
-    return <ErrorState onRetry={() => void refetch()} onBack={() => navigate('/case-studies')} />;
+  /* ========================================================================
+   * Error / Empty State
+   * ======================================================================== */
+
+  if (fallback) {
+    return <Fallback {...fallback} />;
   }
 
-  if (results.length === 0) {
-    return <EmptyState onBack={() => navigate('/case-studies')} />;
-  }
+  /* ========================================================================
+   * Successful Content
+   * ======================================================================== */
 
   return (
     <>
@@ -607,6 +421,7 @@ export const TheResultSection = () => {
         return (
           <Section key={data.id}>
             <SectionWrap>
+              {/* Gallery */}
               <Box sx={GALLERY_GRID_SX}>
                 {galleryImages.map((img, idx) => {
                   const imageKey = `${data.id}-gallery-${idx}`;
@@ -658,8 +473,10 @@ export const TheResultSection = () => {
                 })}
               </Box>
 
+              {/* Content Layout */}
               <Box sx={LAYOUT_SX}>
                 <Box sx={LEFT_COLUMN_SX}>
+                  {/* Challenge and Response */}
                   <Box sx={CONTENT_CARD_SX}>
                     <Box>
                       <Typography component="h2" sx={TITLE_SX}>
@@ -711,6 +528,7 @@ export const TheResultSection = () => {
                     </Box>
                   </Box>
 
+                  {/* Back Navigation */}
                   <Box>
                     <AppButton
                       color="outline"
@@ -723,6 +541,7 @@ export const TheResultSection = () => {
                   </Box>
                 </Box>
 
+                {/* Result Card */}
                 <Box sx={RESULT_CARD_SX}>
                   <SectionEyebrow>{data.result?.eyebrow || 'The result'}</SectionEyebrow>
 
@@ -762,6 +581,7 @@ export const TheResultSection = () => {
         );
       })}
 
+      {/* Image Lightbox */}
       <Modal
         open={!!activeImage}
         onClose={() => setActiveImage(null)}
@@ -784,7 +604,12 @@ export const TheResultSection = () => {
           </IconButton>
 
           {activeImage && (
-            <Box component="img" src={activeImage} alt="Enlarged case study" sx={LIGHTBOX_IMG_SX} />
+            <Box
+              component="img"
+              src={activeImage}
+              alt="Enlarged case study"
+              sx={LIGHTBOX_IMG_SX}
+            />
           )}
         </Box>
       </Modal>

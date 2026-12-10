@@ -1,9 +1,6 @@
+
 import type { ElementType } from 'react';
 import { Inventory, LocalShipping, Outbox, Warehouse } from '@mui/icons-material';
-import coveredLoadingA2 from '@/assets/hero/covered-loading-a2.png';
-import warehouseInteriorA1 from '@/assets/hero/warehouse-interior-a1.jpg';
-import warehouseInteriorA2 from '@/assets/hero/warehouse-interior-a2.png';
-import warehouseSideA2 from '@/assets/hero/warehouse-side-a2.jpg';
 
 /* =====================================================================
  * Types
@@ -35,14 +32,41 @@ export interface HeroContent {
 }
 
 /* =====================================================================
+ * Constants
+ * ===================================================================== */
+
+const HERO_STORAGE_URL = `${import.meta.env.VITE_API_BASE_URL?.replace(/\/api\/?$/, '')}/storage/main/home/hero`;
+
+/* =====================================================================
  * Data
  * ===================================================================== */
 
 export const heroSlides: HeroSlide[] = [
-  { id: 1, image: coveredLoadingA2, alt: 'Covered Loading Bay A2' },
-  { id: 2, image: warehouseInteriorA1, alt: 'Warehouse Interior A1' },
-  { id: 3, image: warehouseInteriorA2, alt: 'Warehouse Interior A2' },
-  { id: 4, image: warehouseSideA2, alt: 'Warehouse Side A2' },
+  {
+    id: 1,
+    image: `${HERO_STORAGE_URL}/covered-loading-a2.png`,
+    alt: 'Covered Loading Bay A2',
+  },
+  {
+    id: 2,
+    image: `${HERO_STORAGE_URL}/warehouse-interior-a1.jpg`,
+    alt: 'Warehouse Interior A1',
+  },
+  {
+    id: 3,
+    image: `${HERO_STORAGE_URL}/warehouse-interior-a2.png`,
+    alt: 'Warehouse Interior A2',
+  },
+  {
+    id: 4,
+    image: `${HERO_STORAGE_URL}/warehouse-side-a1.jpg`,
+    alt: 'Warehouse Side A1',
+  },
+  {
+    id: 5,
+    image: `${HERO_STORAGE_URL}/warehouse-side-a2.jpg`,
+    alt: 'Warehouse Side A2',
+  },
 ];
 
 export const heroBays: HeroBay[] = [
