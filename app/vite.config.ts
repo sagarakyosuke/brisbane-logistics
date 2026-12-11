@@ -15,10 +15,10 @@ export default defineConfig({
         lintCommand: 'eslint "./src/**/*.{ts,tsx}"',
         useFlatConfig: true,
       },
-      overlay: {
-        initialIsOpen: 'error',
-        position: 'br',
-      },
+      // overlay: {
+      //   initialIsOpen: 'error',
+      //   position: 'br',
+      // },
     }),
   ],
   resolve: {

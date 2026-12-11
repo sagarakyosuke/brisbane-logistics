@@ -20,11 +20,7 @@ import { ProgressBar } from '@/components/extras/progress-bar';
 import { Logo } from '@/components/logo';
 import { SectionWrap } from '@/components/sections';
 import { Reveal } from '@/reusables/animation';
-
-import { QuotationProvider } from '@/reusables/quotation';
 import { useQuotationModal } from '@/reusables/quotation/use-quotation';
-
-import { BookACallProvider } from '@/reusables/book-a-call';
 import { useBookACallModal } from '@/reusables/book-a-call/use-book-a-call';
 
 import { palette } from '@/utilities/themes';
@@ -648,10 +644,4 @@ const NavbarContent = () => {
  * Navbar Wrapper (Provides Contexts)
  * ===================================================================== */
 
-export const Navbar = () => (
-  <QuotationProvider>
-    <BookACallProvider>
-      <NavbarContent />
-    </BookACallProvider>
-  </QuotationProvider>
-);
+export const Navbar = () => <NavbarContent />;

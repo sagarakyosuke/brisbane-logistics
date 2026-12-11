@@ -15,12 +15,12 @@ import { Section, SectionEyebrow, SectionHeader, SectionWrap } from '@/component
 import { audiences } from '@/utilities/data/home/home';
 import Fallback from '@/reusables/fallback';
 import { useFallback } from '@/reusables/fallback/use-fallback';
+import { useQuotationModal } from '@/reusables/quotation/use-quotation';
 
 /* =====================================================================
  * Constants
  * ===================================================================== */
 
-/** Icons shown in the audience tab buttons. */
 const AUD_ICONS: Record<string, typeof Person> = {
   cart: ShoppingCart,
   container: LocalShipping,
@@ -28,7 +28,6 @@ const AUD_ICONS: Record<string, typeof Person> = {
   chart: BarChart,
 };
 
-/** Icons shown in the service chips at the bottom of the panel. */
 const SERVICE_ICONS: Record<string, typeof Person> = {
   ecommerce: ShoppingCart,
   'pick-and-pack': Inventory,
@@ -38,7 +37,6 @@ const SERVICE_ICONS: Record<string, typeof Person> = {
   transport: LocalShipping,
 };
 
-/** Human-readable labels for the service chips. */
 const SERVICE_LABELS: Record<string, string> = {
   ecommerce: 'E-Commerce Fulfilment',
   'pick-and-pack': 'Pick & Pack',
@@ -61,16 +59,12 @@ interface AudienceSectionProps {
  * Static styles
  * ===================================================================== */
 
-/* ── Layout ───────────────────────────────────────────────────────── */
-
 const GRID_SX: SxProps<Theme> = {
   display: 'grid',
   gridTemplateColumns: { xs: '1fr', lg: '320px 1fr' },
   gap: 4,
   alignItems: 'stretch',
 };
-
-/* ── Tab column ───────────────────────────────────────────────────── */
 
 const TABS_COLUMN_SX: SxProps<Theme> = { display: 'grid', gap: 1.5, alignContent: 'start' };
 
@@ -106,8 +100,6 @@ const TAB_ICON_BOX_SX: SxProps<Theme> = {
 };
 
 const TAB_ICON_SX = { fontSize: 20 } as const;
-
-/* ── Panel ────────────────────────────────────────────────────────── */
 
 const PANEL_SX: SxProps<Theme> = {
   bgcolor: 'var(--white)',
@@ -226,6 +218,8 @@ const ServiceChips = ({ services }: { services: string[] }) => (
  * ===================================================================== */
 
 export const AudienceSection = ({ activeAudience, setActiveAudience }: AudienceSectionProps) => {
+  const { openQuotation } = useQuotationModal();
+
   const fallback = useFallback({
     isEmpty: audiences.length === 0,
     empty: {
@@ -252,7 +246,6 @@ export const AudienceSection = ({ activeAudience, setActiveAudience }: AudienceS
         />
 
         <Box sx={GRID_SX}>
-          {/* Tabs */}
           <Box sx={TABS_COLUMN_SX}>
             {audiences.map((item, index) => (
               <AudienceTab
@@ -264,7 +257,6 @@ export const AudienceSection = ({ activeAudience, setActiveAudience }: AudienceS
             ))}
           </Box>
 
-          {/* Panel */}
           <Box sx={PANEL_SX}>
             <Box>
               <Box sx={EYEBROW_WRAPPER_SX}>
@@ -291,7 +283,12 @@ export const AudienceSection = ({ activeAudience, setActiveAudience }: AudienceS
             </Box>
 
             <Box sx={CTA_WRAPPER_SX}>
-              <AppButton color="primary" size="large" endIcon={<ArrowForward />}>
+              <AppButton
+                color="primary"
+                size="large"
+                endIcon={<ArrowForward />}
+                onClick={openQuotation}
+              >
                 Get a 3PL Quote
               </AppButton>
             </Box>

@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Box, type SxProps, type Theme } from '@mui/material';
 import { Footer } from '@/components/footer';
 import { Navbar } from '@/components/navbar';
+import { QuotationProvider } from '@/reusables/quotation';
+import { BookACallProvider } from '@/reusables/book-a-call';
 
 /* =====================================================================
  * Types
@@ -40,12 +42,16 @@ const MAIN_SX: SxProps<Theme> = { flexGrow: 1 };
  * ===================================================================== */
 
 export const Layout = ({ children }: LayoutProps) => (
-  <Box sx={ROOT_SX}>
-    <Navbar />
-    <Box sx={HEADER_SPACER_SX} />
-    <Box component="main" sx={MAIN_SX}>
-      {children}
-    </Box>
-    <Footer />
-  </Box>
+  <QuotationProvider>
+    <BookACallProvider>
+      <Box sx={ROOT_SX}>
+        <Navbar />
+        <Box sx={HEADER_SPACER_SX} />
+        <Box component="main" sx={MAIN_SX}>
+          {children}
+        </Box>
+        <Footer />
+      </Box>
+    </BookACallProvider>
+  </QuotationProvider>
 );
