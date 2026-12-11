@@ -1,4 +1,3 @@
-
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { InfoOutlined } from '@mui/icons-material';
 import { Section, SectionHeader, SectionWrap } from '@/components/sections';

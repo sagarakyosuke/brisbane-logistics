@@ -286,26 +286,19 @@ const TeamVideosContent = ({ data }: TeamVideosContentProps) => (
           return (
             <Box key={video.id} sx={VIDEO_CARD_SX}>
               <Box sx={VIDEO_FRAME_SX}>
-                {video.videoUrl ? (
-                  isDirectFile ? (
-                    <Box component="video" src={video.videoUrl} controls sx={MEDIA_SX} />
-                  ) : (
-                    <Box
-                      component="iframe"
-                      src={video.videoUrl}
-                      title={video.title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      sx={MEDIA_SX}
-                    />
-                  )
+                {video.videoUrl && isDirectFile ? (
+                  <Box component="video" src={video.videoUrl} controls sx={MEDIA_SX} />
                 ) : (
                   <>
                     <Box className="play-btn" sx={PLAY_BTN_SX}>
                       <PlayArrow sx={{ fontSize: 36 }} />
                     </Box>
 
-                    <Box sx={VIDEO_BADGE_SX}>Video to be supplied</Box>
+                    <Box sx={VIDEO_BADGE_SX}>
+                      {video.videoUrl
+                        ? 'Embedded video temporarily disabled'
+                        : 'Video to be supplied'}
+                    </Box>
                   </>
                 )}
               </Box>
@@ -314,6 +307,36 @@ const TeamVideosContent = ({ data }: TeamVideosContentProps) => (
                 {video.title}
               </Typography>
             </Box>
+            // <Box key={video.id} sx={VIDEO_CARD_SX}>
+            //   <Box sx={VIDEO_FRAME_SX}>
+            //     {video.videoUrl ? (
+            //       isDirectFile ? (
+            //         <Box component="video" src={video.videoUrl} controls sx={MEDIA_SX} />
+            //       ) : (
+            //         <Box
+            //           component="iframe"
+            //           src={video.videoUrl}
+            //           title={video.title}
+            //           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            //           allowFullScreen
+            //           sx={MEDIA_SX}
+            //         />
+            //       )
+            //     ) : (
+            //       <>
+            //         <Box className="play-btn" sx={PLAY_BTN_SX}>
+            //           <PlayArrow sx={{ fontSize: 36 }} />
+            //         </Box>
+
+            //         <Box sx={VIDEO_BADGE_SX}>Video to be supplied</Box>
+            //       </>
+            //     )}
+            //   </Box>
+
+            //   <Typography component="h3" sx={CAPTION_SX}>
+            //     {video.title}
+            //   </Typography>
+            // </Box>
           );
         })}
       </Box>

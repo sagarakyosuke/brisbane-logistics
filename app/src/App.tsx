@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { Outlet, useLocation } from 'react-router';
 import { Layout } from '@/components/layout';
 import { OverlayLoader } from '@/components/extras/overlay-loader';
@@ -68,7 +68,7 @@ const AppLayout = () => {
       isLoading: queries.some((query) => query?.status === 'pending'),
       isError: queries.some((query) => query?.status === 'rejected'),
     };
-  });
+  }, shallowEqual);
 
   useEffect(() => {
     window.scrollTo(0, 0);

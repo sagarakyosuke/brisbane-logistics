@@ -1,13 +1,5 @@
-
 import { useState, createElement, type ElementType } from 'react';
-import {
-  Box,
-  Typography,
-  IconButton,
-  Skeleton,
-  type SxProps,
-  type Theme,
-} from '@mui/material';
+import { Box, Typography, IconButton, Skeleton, type SxProps, type Theme } from '@mui/material';
 import {
   ArrowBack,
   CheckCircle,
@@ -604,12 +596,7 @@ export const TheResultSection = () => {
           </IconButton>
 
           {activeImage && (
-            <Box
-              component="img"
-              src={activeImage}
-              alt="Enlarged case study"
-              sx={LIGHTBOX_IMG_SX}
-            />
+            <Box component="img" src={activeImage} alt="Enlarged case study" sx={LIGHTBOX_IMG_SX} />
           )}
         </Box>
       </Modal>

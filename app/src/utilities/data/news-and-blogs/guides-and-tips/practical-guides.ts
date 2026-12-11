@@ -8,3 +8,6 @@ export interface PracticalGuidesData {
   title: string;
   items: PracticalGuideItem[];
 }
+
+/* API response wrapper — matches ApiData.practicalGuides: PracticalGuidesResponse */
+export type PracticalGuidesResponse = PracticalGuidesData;

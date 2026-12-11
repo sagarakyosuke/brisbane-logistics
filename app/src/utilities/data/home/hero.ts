@@ -1,4 +1,3 @@
-
 import type { ElementType } from 'react';
 import { Inventory, LocalShipping, Outbox, Warehouse } from '@mui/icons-material';
 

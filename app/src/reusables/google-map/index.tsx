@@ -15,15 +15,9 @@ const ROOT_SX = {
 
 const HEADER_SX = {
   display: 'flex',
-  flexDirection: {
-    xs: 'column',
-    sm: 'row',
-  },
+  flexDirection: { xs: 'column', sm: 'row' },
   justifyContent: 'space-between',
-  alignItems: {
-    xs: 'flex-start',
-    sm: 'flex-end',
-  },
+  alignItems: { xs: 'flex-start', sm: 'flex-end' },
   gap: 2,
   mb: 3,
 };
@@ -40,10 +34,7 @@ const EYEBROW_SX = {
 
 const TITLE_SX = {
   color: palette.white,
-  fontSize: {
-    xs: '1.45rem',
-    md: '1.85rem',
-  },
+  fontSize: { xs: '1.45rem', md: '1.85rem' },
   fontWeight: 800,
   lineHeight: 1.2,
   mb: 1,
@@ -59,11 +50,7 @@ const DESCRIPTION_SX = {
 const MAP_CARD_SX = {
   position: 'relative',
   width: '100%',
-  height: {
-    xs: 280,
-    sm: 340,
-    md: 400,
-  },
+  height: { xs: 280, sm: 340, md: 400 },
   overflow: 'hidden',
   borderRadius: `${radii.base + 4}px`,
   border: `1px solid ${palette.navySoft}`,
@@ -88,9 +75,7 @@ const MAP_LINK_SX = {
   textDecoration: 'none',
   transition: 'color 0.2s ease',
 
-  '&:hover': {
-    color: palette.orange2,
-  },
+  '&:hover': { color: palette.orange2 },
 
   '&:focus-visible': {
     outline: `2px solid ${palette.orange}`,

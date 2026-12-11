@@ -2,6 +2,9 @@
 
 export { apiSlice } from '@/utilities/hooks/api/slice';
 
+/* Case study response wrappers live in utilities/data */
+export type { LatestResponse, PreviousResponse } from '@/utilities/data/case-studies/case-studies';
+
 export {
   useGetLatestCaseStudiesQuery,
   useGetPreviousCaseStudiesQuery,
@@ -19,8 +22,13 @@ export {
   type ClientFeedbacksResponse,
   type MoreClientFeedbacksResponse,
   type MoreFeedback,
-  type WhyClientValue,
 } from '@/pages/case-studies/client-testimonials/sections/api-hook';
+
+/* WhyClientsStay types live in utilities/data */
+export type {
+  WhyClientValue,
+  ApiWhyClientsStayResponse,
+} from '@/utilities/data/case-studies/client-testimonials/why-clients-stay-with-us';
 
 export {
   useGetArticlesQuery,
@@ -39,10 +47,20 @@ export {
   useGetPracticalGuidesQuery,
   type FeaturedGuideResponse,
   type ApiFeaturedGuide,
-  type ApiQuoteServiceOption,
-  type BrowseByTopicData,
-  type PracticalGuidesData,
 } from '@/pages/news-and-blogs/guides-and-tips/sections/api-hook';
+
+/* Guides & tips data types live in utilities/data */
+export type {
+  BrowseByTopicData,
+  BrowseByTopicResponse,
+} from '@/utilities/data/news-and-blogs/guides-and-tips/browse-by-topic';
+
+export type {
+  PracticalGuidesData,
+  PracticalGuidesResponse,
+} from '@/utilities/data/news-and-blogs/guides-and-tips/practical-guides';
+
+export type { ApiQuoteServiceOption } from '@/utilities/data/news-and-blogs/guides-and-tips/featured-guide';
 
 export {
   useGetWhatDoYouNeedQuery,

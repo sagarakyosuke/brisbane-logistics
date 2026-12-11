@@ -200,89 +200,46 @@ export const ApiProvider = ({ children }: { children: ReactNode }) => {
 
   const formattedData = useMemo(() => {
     const hasAnyData = queries.some((query) => query.data);
-
     if (!hasAnyData) return null;
 
     return {
       latest: latestQuery.data?.latest ?? null,
 
-      previous: previousQuery.data?.previous ?? [],
+      previous: previousQuery.data?.previous,
 
-      clientFeedbacks: clientFeedbacksQuery.data?.feedbacks ?? [],
+      clientFeedbacks: clientFeedbacksQuery.data?.feedbacks,
 
-      moreClientFeedbacks: moreClientFeedbacksQuery.data?.feedbacks ?? [],
+      moreClientFeedbacks: moreClientFeedbacksQuery.data?.feedbacks,
 
-      whyClientsStay: whyClientsStayQuery.data ?? [],
+      whyClientsStay: whyClientsStayQuery.data,
 
-      articles: articlesQuery.data?.articles ?? [],
+      articles: articlesQuery.data?.articles,
 
-      companyUpdates: companyUpdatesQuery.data?.updates ?? [],
+      companyUpdates: companyUpdatesQuery.data?.updates,
 
       featuredGuide: featuredGuideQuery.data?.guide ?? null,
 
-      browseByTopic: browseByTopicQuery.data ?? {
-        title: '',
-        topics: [],
-      },
+      browseByTopic: browseByTopicQuery.data,
 
-      practicalGuides: practicalGuidesQuery.data ?? {
-        title: '',
-        items: [],
-      },
+      practicalGuides: practicalGuidesQuery.data,
 
-      whatDoYouNeed: whatDoYouNeedQuery.data ?? {
-        title: '',
-        subtitle: '',
-        topics: [],
-      },
+      whatDoYouNeed: whatDoYouNeedQuery.data,
 
-      usefulGuide: usefulGuideQuery.data ?? {
-        eyebrow: '',
-        title: '',
-        guides: [],
-      },
+      usefulGuide: usefulGuideQuery.data,
 
       overview: overviewQuery.data?.overview ?? null,
 
-      whatWeHandle: whatWeHandleQuery.data ?? {
-        eyebrow: '',
-        title: '',
-        items: [],
-      },
+      whatWeHandle: whatWeHandleQuery.data,
 
-      whyChoose: whyChooseQuery.data ?? {
-        eyebrow: '',
-        title: '',
-        values: [],
-      },
+      whyChoose: whyChooseQuery.data,
 
-      ourBeginnings: ourBeginningsQuery.data ?? {
-        eyebrow: '',
-        title: '',
-        description1: '',
-        description2: '',
-        badge: '',
-        values: [],
-      },
+      ourBeginnings: ourBeginningsQuery.data,
 
-      keyMoments: keyMomentsQuery.data ?? {
-        eyebrow: '',
-        title: '',
-        subtitle: '',
-        moments: [],
-      },
+      keyMoments: keyMomentsQuery.data,
 
-      meetOurTeam: meetOurTeamQuery.data ?? {
-        eyebrow: '',
-        title: '',
-        members: [],
-      },
+      meetOurTeam: meetOurTeamQuery.data,
 
-      seeTheTeam: seeTheTeamQuery.data ?? {
-        eyebrow: '',
-        title: '',
-        videos: [],
-      },
+      seeTheTeam: seeTheTeamQuery.data,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [

@@ -13,3 +13,6 @@ export interface WhyClientValue {
 export interface WhyClientsStayData {
   values: WhyClientValue[];
 }
+
+/* API response wrapper — matches ApiData.whyClientsStay: ApiWhyClientsStayResponse[] */
+export type ApiWhyClientsStayResponse = WhyClientValue;

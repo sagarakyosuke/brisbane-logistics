@@ -1,4 +1,3 @@
-
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { AppButton } from '@/components/buttons';
@@ -176,10 +175,10 @@ const FactsRow = () => (
 export const CaseStudySection = ({ openLightbox }: CaseStudySectionProps) => {
   const hasCaseStudyContent = Boolean(
     featuredCaseStudy.eyebrow.trim() ||
-      featuredCaseStudy.title.trim() ||
-      featuredCaseStudy.lead.trim() ||
-      featuredCaseStudy.facts.length > 0 ||
-      featuredCaseStudy.images.length > 0,
+    featuredCaseStudy.title.trim() ||
+    featuredCaseStudy.lead.trim() ||
+    featuredCaseStudy.facts.length > 0 ||
+    featuredCaseStudy.images.length > 0,
   );
 
   const fallback = useFallback({

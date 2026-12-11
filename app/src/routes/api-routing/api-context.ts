@@ -26,25 +26,25 @@ import type {
  * ===================================================================== */
 
 interface ApiData {
-  latest: LatestResponse['latest'];
-  previous: PreviousResponse['previous'];
-  clientFeedbacks: ClientFeedbacksResponse['feedbacks'];
-  moreClientFeedbacks: MoreClientFeedbacksResponse['feedbacks'];
-  whyClientsStay: ApiWhyClientsStayResponse[];
-  articles: ArticlesResponse['articles'];
-  companyUpdates: CompanyUpdatesResponse['updates'];
-  featuredGuide: FeaturedGuideResponse['guide'];
-  browseByTopic: BrowseByTopicResponse;
-  practicalGuides: PracticalGuidesResponse;
-  whatDoYouNeed: FaqsResponse;
-  usefulGuide: UsefulGuideResponse;
-  overview: OverviewResponse['overview'];
-  whatWeHandle: WhatWeHandleResponse;
-  whyChoose: WhyChooseResponse;
-  ourBeginnings: OurBeginningsResponse;
-  keyMoments: KeyMomentsResponse;
-  meetOurTeam: MeetOurTeamResponse;
-  seeTheTeam: SeeTheTeamResponse;
+  latest: LatestResponse['latest'] | null;
+  previous: PreviousResponse['previous'] | undefined;
+  clientFeedbacks: ClientFeedbacksResponse['feedbacks'] | undefined;
+  moreClientFeedbacks: MoreClientFeedbacksResponse['feedbacks'] | undefined;
+  whyClientsStay: ApiWhyClientsStayResponse[] | undefined;
+  articles: ArticlesResponse['articles'] | undefined;
+  companyUpdates: CompanyUpdatesResponse['updates'] | undefined;
+  featuredGuide: FeaturedGuideResponse['guide'] | null;
+  browseByTopic: BrowseByTopicResponse | undefined;
+  practicalGuides: PracticalGuidesResponse | undefined;
+  whatDoYouNeed: FaqsResponse | undefined;
+  usefulGuide: UsefulGuideResponse | undefined;
+  overview: OverviewResponse['overview'] | null;
+  whatWeHandle: WhatWeHandleResponse | undefined;
+  whyChoose: WhyChooseResponse | undefined;
+  ourBeginnings: OurBeginningsResponse | undefined;
+  keyMoments: KeyMomentsResponse | undefined;
+  meetOurTeam: MeetOurTeamResponse | undefined;
+  seeTheTeam: SeeTheTeamResponse | undefined;
 }
 
 export interface ApiContextValue {

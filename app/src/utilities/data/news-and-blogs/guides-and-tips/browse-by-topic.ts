@@ -11,3 +11,6 @@ export interface BrowseByTopicData {
   title: string;
   topics: TopicItem[];
 }
+
+/* API response wrapper — matches ApiData.browseByTopic: BrowseByTopicResponse */
+export type BrowseByTopicResponse = BrowseByTopicData;
