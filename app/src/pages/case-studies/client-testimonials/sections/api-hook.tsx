@@ -1,13 +1,16 @@
 import { apiSlice } from '@/utilities/hooks/api/slice';
 
-import type { ClientFeedbacksResponse } from '@/utilities/data/case-studies/client-testimonials/client-feedbacks';
+import type {
+  ClientFeedback,
+  ClientFeedbacksResponse,
+} from '@/utilities/data/case-studies/client-testimonials/client-feedbacks';
 
 import type {
   MoreFeedback,
   MoreClientFeedbacksResponse,
 } from '@/utilities/data/case-studies/client-testimonials/more-client-feedbacks';
 
-import type { WhyClientValue } from '@/utilities/data/case-studies/client-testimonials/why-clients-stay-with-us';
+import type { WhyClientValue, ApiWhyClientsStayResponse } from '@/utilities/data/case-studies/client-testimonials/why-clients-stay-with-us';
 
 /* =====================================================================
  * API
@@ -25,7 +28,7 @@ export const clientTestimonialsApi = apiSlice.injectEndpoints({
       providesTags: ['CaseStudies'],
     }),
 
-    getWhyClientsStay: builder.query<WhyClientValue[], void>({
+    getWhyClientsStay: builder.query<ApiWhyClientsStayResponse[], void>({
       query: () => '/case-studies/why-clients-stay-with-us',
       providesTags: ['CaseStudies'],
     }),
@@ -46,4 +49,4 @@ export const {
  * Types
  * ===================================================================== */
 
-export type { ClientFeedbacksResponse, MoreClientFeedbacksResponse, MoreFeedback, WhyClientValue };
+export type { ClientFeedback, ClientFeedbacksResponse, MoreClientFeedbacksResponse, MoreFeedback, WhyClientValue };

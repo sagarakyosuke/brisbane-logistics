@@ -1,16 +1,27 @@
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
+
+/* ==============================================================================
+ * Interfaces/Types: Data Values
+ * ============================================================================== */
+import { featuredCaseStudy } from '@/utilities/data/home/home';
+
+/* ==============================================================================
+ * Base Component: Component & Context
+ * ============================================================================== */
 import { AppButton } from '@/components/buttons';
 import { Section, SectionEyebrow, SectionWrap } from '@/components/sections';
+
+/* ==============================================================================
+ * Reusables: Component & Context
+ * ============================================================================== */
 import { Reveal } from '@/reusables/animation';
 import Fallback from '@/reusables/fallback';
 import { useFallback } from '@/reusables/fallback/use-fallback';
-import { featuredCaseStudy } from '@/utilities/data/home/home';
 
-/* =====================================================================
+/* ==============================================================================
  * Types
- * ===================================================================== */
-
+ * ============================================================================== */
 interface CaseStudySectionProps {
   openLightbox: (index: number) => void;
 }

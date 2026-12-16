@@ -1,17 +1,28 @@
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { InfoOutlined } from '@mui/icons-material';
-import { Section, SectionHeader, SectionWrap } from '@/components/sections';
-import { Reveal } from '@/reusables/animation';
-import Fallback from '@/reusables/fallback';
-import { useFallback } from '@/reusables/fallback/use-fallback';
+
+/* =============================================================================================
+ * Interfaces/Types: Data Values
+ * ============================================================================================= */
 import { GETTING_STARTED_DATA } from '@/utilities/data/home/how-it-works/how-it-works';
 
-/* =====================================================================
+/* =============================================================================================
+ * Base Component: Component & Context
+ * ============================================================================================= */
+import { Section, SectionHeader, SectionWrap } from '@/components/sections';
+
+/* =============================================================================================
+ * Reusables: Component & Context
+ * ============================================================================================= */
+import Fallback from '@/reusables/fallback';
+import { Reveal } from '@/reusables/animation';
+import { useFallback } from '@/reusables/fallback/use-fallback';
+
+/* =============================================================================================
  * Static styles
- * ===================================================================== */
+ * ============================================================================================= */
 
 /* ── Layout ───────────────────────────────────────────────────────── */
-
 const GRID_SX: SxProps<Theme> = {
   display: 'grid',
   gridTemplateColumns: { xs: '1fr', lg: '1fr 1.2fr' },

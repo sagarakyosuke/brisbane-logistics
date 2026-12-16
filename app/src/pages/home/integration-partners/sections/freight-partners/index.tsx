@@ -1,12 +1,24 @@
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
-import { Section, SectionHeader, SectionWrap } from '@/components/sections';
-import Fallback from '@/reusables/fallback';
-import { useFallback } from '@/reusables/fallback/use-fallback';
+
+/* ===========================================================================================
+ * Interfaces/Types: Data Values
+ * =========================================================================================== */
 import { freightPartners } from '@/utilities/data/home/freight-partners/freight-partners';
 
-/* =====================================================================
+/* ===========================================================================================
+ * Base Component: Component & Context
+ * =========================================================================================== */
+import { Section, SectionHeader, SectionWrap } from '@/components/sections';
+
+/* ===========================================================================================
+ * Reusables: Component & Context
+ * =========================================================================================== */
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
+
+/* ===========================================================================================
  * Constants
- * ===================================================================== */
+ * =========================================================================================== */
 
 /** Duration of one full marquee cycle. */
 const MARQUEE_DURATION = '40s';
@@ -14,9 +26,9 @@ const MARQUEE_DURATION = '40s';
 /** Card width — fixed so the marquee scroll speed stays constant regardless of card count. */
 const CARD_WIDTH = 220;
 
-/* =====================================================================
+/* ===========================================================================================
  * Static styles
- * ===================================================================== */
+ * =========================================================================================== */
 
 /* ── Marquee viewport ─────────────────────────────────────────────── */
 

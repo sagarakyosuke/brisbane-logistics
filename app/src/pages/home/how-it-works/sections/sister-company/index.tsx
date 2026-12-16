@@ -10,19 +10,29 @@ import {
   OpenInNew,
   Warehouse,
 } from '@mui/icons-material';
+
+/* =============================================================================================
+ * Interfaces/Types: Data Values
+ * ============================================================================================= */
+import { SISTER_COMPANY_DATA } from '@/utilities/data/home/how-it-works/how-it-works';
+
+/* =============================================================================================
+ * Base Component: Component & Context
+ * ============================================================================================= */
 import { AppButton } from '@/components/buttons';
 import { JourneyProgress } from '@/components/extras/journey-progress';
 import { Section, SectionEyebrow, SectionWrap } from '@/components/sections';
-import { Reveal } from '@/reusables/animation';
+
+/* =============================================================================================
+ * Reusables: Component & Context
+ * ============================================================================================= */
 import Fallback from '@/reusables/fallback';
+import { Reveal } from '@/reusables/animation';
 import { useFallback } from '@/reusables/fallback/use-fallback';
-import { SISTER_COMPANY_DATA } from '@/utilities/data/home/how-it-works/how-it-works';
 
-/* =====================================================================
+/* =============================================================================================
  * Constants
- * ===================================================================== */
-
-/** Maps `timeline[].icon` string keys to MUI icon components. */
+ * ============================================================================================= */
 const ICONS: Record<string, ElementType> = {
   ship: DirectionsBoat,
   doc: Description,
@@ -31,12 +41,9 @@ const ICONS: Record<string, ElementType> = {
   truck: LocalShipping,
 };
 
-/* =====================================================================
+/* =============================================================================================
  * Static styles
- * ===================================================================== */
-
-/* ── Intro row (left: brand lockup, right: description + CTA) ─────── */
-
+ * ============================================================================================= */
 const INTRO_GRID_SX: SxProps<Theme> = {
   display: 'grid',
   gridTemplateColumns: { xs: '1fr', md: '1.2fr 1fr' },

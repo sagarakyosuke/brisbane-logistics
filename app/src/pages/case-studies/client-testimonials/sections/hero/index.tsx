@@ -1,5 +1,3 @@
-// src/pages/case-studies/client-testimonials/sections/hero/index.tsx
-
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { SectionEyebrow, SectionWrap } from '@/components/sections';
 import { useAnimation } from '@/reusables/animation/use-animation';

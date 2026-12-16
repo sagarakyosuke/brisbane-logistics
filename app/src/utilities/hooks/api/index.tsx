@@ -3,7 +3,6 @@
 export { apiSlice } from '@/utilities/hooks/api/slice';
 
 /* Case study response wrappers live in utilities/data */
-export type { LatestResponse, PreviousResponse } from '@/utilities/data/case-studies/case-studies';
 
 export {
   useGetLatestCaseStudiesQuery,
@@ -19,16 +18,11 @@ export {
   useGetClientFeedbacksQuery,
   useGetMoreClientFeedbacksQuery,
   useGetWhyClientsStayQuery,
+  type ClientFeedback,
   type ClientFeedbacksResponse,
   type MoreClientFeedbacksResponse,
   type MoreFeedback,
 } from '@/pages/case-studies/client-testimonials/sections/api-hook';
-
-/* WhyClientsStay types live in utilities/data */
-export type {
-  WhyClientValue,
-  ApiWhyClientsStayResponse,
-} from '@/utilities/data/case-studies/client-testimonials/why-clients-stay-with-us';
 
 export {
   useGetArticlesQuery,

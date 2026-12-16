@@ -1,9 +1,9 @@
+
 import { useState, useEffect, useCallback } from 'react';
 import {
   Box,
   Typography,
   IconButton,
-  Button,
   Skeleton,
   type SxProps,
   type Theme,
@@ -15,10 +15,27 @@ import {
   MessageOutlined,
   Refresh,
 } from '@mui/icons-material';
+
+/* ======================================================================================
+ * API Hooks: API & Context
+ * ====================================================================================== */
+import { useGetClientFeedbacksQuery, type ClientFeedback } from '@/utilities/hooks/api';
+
+/* ======================================================================================
+ * Base Component: Component & Context
+ * ====================================================================================== */
 import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
+
+/* ======================================================================================
+ * Reusables: Component & Context
+ * ====================================================================================== */
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
+
+/* ======================================================================================
+ * Themes: Theme Palette Context
+ * ====================================================================================== */
 import { palette } from '@/utilities/themes';
-import { useGetClientFeedbacksQuery } from '@/utilities/hooks/api';
-import type { ClientFeedback } from '@/utilities/data/case-studies/client-testimonials/client-feedbacks';
 
 /* =====================================================================
  * Constants
@@ -146,43 +163,6 @@ const DISCLAIMER_SX: SxProps<Theme> = {
   color: palette.muted,
 };
 
-const FALLBACK_CARD_SX: SxProps<Theme> = {
-  ...CARD_SX,
-  minHeight: 300,
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-  textAlign: 'center',
-  gap: 2,
-  borderLeft: `4px solid ${palette.orange}`,
-};
-
-const FALLBACK_ICON_SX: SxProps<Theme> = {
-  width: 68,
-  height: 68,
-  borderRadius: '50%',
-  bgcolor: palette.mist,
-  color: palette.navy,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  mb: 1,
-};
-
-const FALLBACK_TITLE_SX: SxProps<Theme> = {
-  fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)',
-  fontWeight: 800,
-  color: palette.navy,
-};
-
-const FALLBACK_DESCRIPTION_SX: SxProps<Theme> = {
-  color: palette.muted,
-  fontSize: '1rem',
-  lineHeight: 1.7,
-  maxWidth: 480,
-};
-
 const LOADING_CARD_SX: SxProps<Theme> = {
   ...CARD_SX,
   minHeight: 300,
@@ -219,6 +199,88 @@ export const ClientFeedbacksSection = () => {
     return () => clearInterval(timer);
   }, [currentIndex, handleNext, total]);
 
+  /* ======================================================================================
+   * Centralized Fallback
+   * ====================================================================================== */
+
+  const fallback = useFallback({
+    isError,
+    isEmpty: !isLoading && !isError && total === 0,
+    onRetry: refetch,
+    error: {
+      icon: <Refresh />,
+      eyebrow: 'Client Feedback',
+      title: "We couldn't load client feedback.",
+      description:
+        'We could not retrieve the client testimonials right now. Please try again in a moment.',
+    },
+    empty: {
+      icon: <MessageOutlined />,
+      eyebrow: 'Client Feedback',
+      title: 'Client feedback is coming soon.',
+      description:
+        "We're preparing client stories that highlight the support and service we provide. Please check back soon.",
+    },
+  });
+
+  /* ======================================================================================
+   * Loading State
+   * ====================================================================================== */
+
+  if (isLoading) {
+    return (
+      <Section skipAlternate={false}>
+        <SectionWrap>
+          <Box sx={HEADER_WRAPPER_SX}>
+            <SectionEyebrow>Client Feedback</SectionEyebrow>
+            <Typography component="h2" sx={TITLE_SX}>
+              What our clients appreciate.
+            </Typography>
+          </Box>
+
+          <Box sx={LOADING_CARD_SX}>
+            <Skeleton
+              variant="circular"
+              width={56}
+              height={56}
+              sx={{ mb: 3 }}
+            />
+
+            <Skeleton variant="text" width="85%" height={42} />
+
+            <Skeleton
+              variant="text"
+              width="65%"
+              height={42}
+              sx={{ mb: 3 }}
+            />
+
+            <Box sx={DIVIDER_SX} />
+
+            <Skeleton
+              variant="text"
+              width={180}
+              height={24}
+              sx={{ alignSelf: 'flex-start' }}
+            />
+          </Box>
+        </SectionWrap>
+      </Section>
+    );
+  }
+
+  /* ======================================================================================
+   * Error / Empty State
+   * ====================================================================================== */
+
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
+
+  /* ======================================================================================
+   * Successful Content
+   * ====================================================================================== */
+
   return (
     <Section skipAlternate={false}>
       <SectionWrap>
@@ -229,136 +291,67 @@ export const ClientFeedbacksSection = () => {
           </Typography>
         </Box>
 
-        {/* Loading State */}
-        {isLoading && (
-          <Box sx={LOADING_CARD_SX}>
-            <Skeleton variant="circular" width={56} height={56} sx={{ mb: 3 }} />
+        <Box sx={CARD_SX}>
+          <FormatQuote sx={QUOTE_ICON_SX} />
 
-            <Skeleton variant="text" width="85%" height={42} />
+          <Box sx={VIEWPORT_SX}>
+            <Box sx={trackSx(activeIndex, total)}>
+              {feedbacks.map((feedback) => (
+                <Box key={feedback.id} sx={slideSx(total)}>
+                  <Typography sx={QUOTE_TEXT_SX}>
+                    {feedback.quote}
+                  </Typography>
 
-            <Skeleton variant="text" width="65%" height={42} sx={{ mb: 3 }} />
-
-            <Box sx={DIVIDER_SX} />
-
-            <Skeleton variant="text" width={180} height={24} sx={{ alignSelf: 'flex-start' }} />
-          </Box>
-        )}
-
-        {/* Error State */}
-        {!isLoading && isError && (
-          <Box sx={FALLBACK_CARD_SX}>
-            <Box sx={FALLBACK_ICON_SX}>
-              <Refresh sx={{ fontSize: 34 }} />
+                  <Typography sx={META_TEXT_SX}>
+                    {feedback.meta}
+                  </Typography>
+                </Box>
+              ))}
             </Box>
-
-            <Typography component="h3" sx={FALLBACK_TITLE_SX}>
-              Unable to load client feedback.
-            </Typography>
-
-            <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We couldn't retrieve the client testimonials right now. Please try again.
-            </Typography>
-
-            <Button
-              variant="outlined"
-              color="primary"
-              startIcon={<Refresh />}
-              onClick={() => refetch()}
-              sx={{ mt: 1, textTransform: 'none', fontWeight: 700 }}
-            >
-              Try Again
-            </Button>
           </Box>
-        )}
 
-        {/* Empty State */}
-        {!isLoading && !isError && total === 0 && (
-          <Box sx={FALLBACK_CARD_SX}>
-            <Box sx={FALLBACK_ICON_SX}>
-              <MessageOutlined sx={{ fontSize: 36 }} />
-            </Box>
+          <Box sx={DIVIDER_SX} />
 
-            <Typography component="h3" sx={FALLBACK_TITLE_SX}>
-              Client feedback is coming soon.
-            </Typography>
+          <Box sx={CONTROLS_ROW_SX}>
+            <Box sx={NAV_GROUP_SX}>
+              <IconButton
+                onClick={handlePrev}
+                aria-label="Previous testimonial"
+                size="small"
+                sx={NAV_BUTTON_SX}
+              >
+                <ChevronLeft fontSize="small" />
+              </IconButton>
 
-            <Typography sx={FALLBACK_DESCRIPTION_SX}>
-              We're preparing client stories that highlight the support and service we provide.
-            </Typography>
-
-            <Typography
-              sx={{
-                mt: 1,
-                color: palette.muted,
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-              }}
-            >
-              Client Feedback
-            </Typography>
-          </Box>
-        )}
-
-        {/* Testimonials Carousel */}
-        {!isLoading && !isError && total > 0 && (
-          <Box sx={CARD_SX}>
-            <FormatQuote sx={QUOTE_ICON_SX} />
-
-            <Box sx={VIEWPORT_SX}>
-              <Box sx={trackSx(activeIndex, total)}>
-                {feedbacks.map((feedback) => (
-                  <Box key={feedback.id} sx={slideSx(total)}>
-                    <Typography sx={QUOTE_TEXT_SX}>{feedback.quote}</Typography>
-
-                    <Typography sx={META_TEXT_SX}>{feedback.meta}</Typography>
-                  </Box>
+              <Box sx={DOTS_GROUP_SX}>
+                {feedbacks.map((feedback, index) => (
+                  <Box
+                    key={feedback.id}
+                    component="button"
+                    type="button"
+                    onClick={() => setCurrentIndex(index)}
+                    aria-label={`Go to testimonial ${index + 1}`}
+                    aria-current={index === activeIndex}
+                    sx={dotSx(index === activeIndex)}
+                  />
                 ))}
               </Box>
+
+              <IconButton
+                onClick={handleNext}
+                aria-label="Next testimonial"
+                size="small"
+                sx={NAV_BUTTON_SX}
+              >
+                <ChevronRight fontSize="small" />
+              </IconButton>
             </Box>
 
-            <Box sx={DIVIDER_SX} />
-
-            <Box sx={CONTROLS_ROW_SX}>
-              <Box sx={NAV_GROUP_SX}>
-                <IconButton
-                  onClick={handlePrev}
-                  aria-label="Previous testimonial"
-                  size="small"
-                  sx={NAV_BUTTON_SX}
-                >
-                  <ChevronLeft fontSize="small" />
-                </IconButton>
-
-                <Box sx={DOTS_GROUP_SX}>
-                  {feedbacks.map((feedback, index) => (
-                    <Box
-                      key={feedback.id}
-                      component="button"
-                      type="button"
-                      onClick={() => setCurrentIndex(index)}
-                      aria-label={`Go to testimonial ${index + 1}`}
-                      aria-current={index === activeIndex}
-                      sx={dotSx(index === activeIndex)}
-                    />
-                  ))}
-                </Box>
-
-                <IconButton
-                  onClick={handleNext}
-                  aria-label="Next testimonial"
-                  size="small"
-                  sx={NAV_BUTTON_SX}
-                >
-                  <ChevronRight fontSize="small" />
-                </IconButton>
-              </Box>
-
-              <Typography sx={DISCLAIMER_SX}>Client identities remain private.</Typography>
-            </Box>
+            <Typography sx={DISCLAIMER_SX}>
+              Client identities remain private.
+            </Typography>
           </Box>
-        )}
+        </Box>
       </SectionWrap>
     </Section>
   );

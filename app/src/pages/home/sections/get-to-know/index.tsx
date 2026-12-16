@@ -1,14 +1,26 @@
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { Link } from 'react-router';
-import { Section, SectionHeader, SectionWrap } from '@/components/sections';
+
+/* =================================================================================
+ * Interfaces/Types: Data Values
+ * ================================================================================= */
 import { helpfulLinks } from '@/utilities/data/home/home';
+
+/* =================================================================================
+ * Base Component: Component & Context
+ * ================================================================================= */
+import { Section, SectionHeader, SectionWrap } from '@/components/sections';
+
+/* =================================================================================
+ * Reusables: Component & Context
+ * ================================================================================= */
 import Fallback from '@/reusables/fallback';
 import { useFallback } from '@/reusables/fallback/use-fallback';
 
-/* =====================================================================
+/* =================================================================================
  * Static styles
- * ===================================================================== */
+ * ================================================================================= */
 
 /* ── Grid ─────────────────────────────────────────────────────────── */
 

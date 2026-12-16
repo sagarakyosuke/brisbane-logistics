@@ -1,7 +1,5 @@
 import { createContext, useContext } from 'react';
 import type {
-  LatestResponse,
-  PreviousResponse,
   ClientFeedbacksResponse,
   MoreClientFeedbacksResponse,
   ApiWhyClientsStayResponse,
@@ -26,8 +24,6 @@ import type {
  * ===================================================================== */
 
 interface ApiData {
-  latest: LatestResponse['latest'] | null;
-  previous: PreviousResponse['previous'] | undefined;
   clientFeedbacks: ClientFeedbacksResponse['feedbacks'] | undefined;
   moreClientFeedbacks: MoreClientFeedbacksResponse['feedbacks'] | undefined;
   whyClientsStay: ApiWhyClientsStayResponse[] | undefined;

@@ -1,16 +1,29 @@
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
+
+
+/* ======================================================================================
+ * Interfaces/Types: Data Values
+ * ====================================================================================== */
+import { HERO_DATA } from '@/utilities/data/home/how-it-works/how-it-works';
+import { palette } from '@/utilities/themes';
+ 
+/* ======================================================================================
+ * Base Component: Component & Context
+ * ====================================================================================== */
 import { AppButton } from '@/components/buttons';
-import { TruckDeliveryLoader } from '@/components/extras/truck-delivery-loader';
 import { SectionWrap } from '@/components/sections';
+import { TruckDeliveryLoader } from '@/components/extras/truck-delivery-loader';
+
+/* ======================================================================================
+ * Reusables: Component & Context
+ * ====================================================================================== */
 import { useAnimation } from '@/reusables/animation/use-animation';
 import { Breadcrumbs } from '@/reusables/breadcrumbs';
-import { palette } from '@/utilities/themes';
-import { HERO_DATA } from '@/utilities/data/home/how-it-works/how-it-works';
 
-/* =====================================================================
+/* ======================================================================================
  * Static styles
- * ===================================================================== */
+ * ====================================================================================== */
 
 const SECTION_SX: SxProps<Theme> = {
   position: 'relative',

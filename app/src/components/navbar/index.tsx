@@ -420,22 +420,9 @@ const NavbarContent = () => {
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const getLinkActiveState = (parentPath: string, items?: { path?: string }[]): boolean => {
-    const isChildActive =
-      items?.some((item) => {
-        if (!item.path) return false;
-
-        return currentPath === item.path || currentPath.startsWith(`${item.path}/`);
-      }) ?? false;
-
-    if (isChildActive) return true;
-
-    if (parentPath === '/') {
-      return currentPath === '/' || currentPath.startsWith('/home/');
-    }
-
-    return currentPath === parentPath || currentPath.startsWith(`${parentPath}/`);
+  
+  const getLinkActiveState = (parentPath: string): boolean => {
+    return currentPath === parentPath;
   };
 
   return (
@@ -520,8 +507,9 @@ const NavbarContent = () => {
             <Box component="nav" aria-label="Main navigation" sx={DESKTOP_NAV_SX}>
               {navLinks.map((link) => {
                 const hasDropdown = !!link.items?.length;
-                const parentPath = link.path ?? labelToPath(link.label);
-                const isActive = getLinkActiveState(parentPath, link.items);
+                const parentPath = link.path ?? labelToPath(link.label);               
+    
+                const isActive = getLinkActiveState(parentPath);
 
                 return (
                   <Box key={link.label} sx={NAV_ITEM_WRAPPER_SX}>
@@ -548,10 +536,8 @@ const NavbarContent = () => {
                       >
                         {link.items!.map((item) => {
                           const Icon = item.icon;
-                          const itemPath = item.path ?? parentPath;
-
-                          const isItemActive =
-                            currentPath === itemPath || currentPath.startsWith(`${itemPath}/`);
+                          const itemPath = item.path ?? parentPath;                          
+                          const isItemActive = currentPath === itemPath;
 
                           return (
                             <Box

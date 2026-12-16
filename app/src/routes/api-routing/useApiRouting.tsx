@@ -204,21 +204,13 @@ export const ApiProvider = ({ children }: { children: ReactNode }) => {
 
     return {
       latest: latestQuery.data?.latest ?? null,
-
       previous: previousQuery.data?.previous,
-
       clientFeedbacks: clientFeedbacksQuery.data?.feedbacks,
-
       moreClientFeedbacks: moreClientFeedbacksQuery.data?.feedbacks,
-
       whyClientsStay: whyClientsStayQuery.data,
-
       articles: articlesQuery.data?.articles,
-
       companyUpdates: companyUpdatesQuery.data?.updates,
-
       featuredGuide: featuredGuideQuery.data?.guide ?? null,
-
       browseByTopic: browseByTopicQuery.data,
 
       practicalGuides: practicalGuidesQuery.data,

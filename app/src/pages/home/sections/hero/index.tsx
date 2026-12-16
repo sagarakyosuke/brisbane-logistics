@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { Link } from 'react-router';
-import { AppButton } from '@/components/buttons';
-import { Section, SectionWrap } from '@/components/sections';
-import { Carousel } from '@/reusables/carousel';
+
+/* =====================================================================
+ * Interfaces/Types: Data Values
+ * ===================================================================== */
 import {
   heroBays,
   heroContent,
@@ -13,6 +14,20 @@ import {
   type HeroContent,
 } from '@/utilities/data/home/hero';
 
+/* =====================================================================
+ * Base Component: Component & Context
+ * ===================================================================== */
+import { AppButton } from '@/components/buttons';
+import { Section, SectionWrap } from '@/components/sections';
+
+/* =====================================================================
+ * Reusables: Component & Context
+ * ===================================================================== */
+import { Carousel } from '@/reusables/carousel';
+
+/* =====================================================================
+ * Types: Export Component
+ * ===================================================================== */
 export type { HeroBay, HeroContent };
 
 const HERO_WRAPPER_SX: SxProps<Theme> = {

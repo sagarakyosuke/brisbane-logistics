@@ -10,17 +10,28 @@ import {
   SyncAlt,
   Warehouse,
 } from '@mui/icons-material';
+
+/* ============================================================================================
+ * Interfaces/Types: Data Values
+ * ============================================================================================ */
+import { audiences } from '@/utilities/data/home/home';
+
+/* ============================================================================================
+ * Base Component: Component & Context
+ * ============================================================================================ */
 import { AppButton } from '@/components/buttons';
 import { Section, SectionEyebrow, SectionHeader, SectionWrap } from '@/components/sections';
-import { audiences } from '@/utilities/data/home/home';
+
+/* ============================================================================================
+ * Reusables: Component & Context
+ * ============================================================================================ */
 import Fallback from '@/reusables/fallback';
 import { useFallback } from '@/reusables/fallback/use-fallback';
 import { useQuotationModal } from '@/reusables/quotation/use-quotation';
 
-/* =====================================================================
+/* ============================================================================================
  * Constants
- * ===================================================================== */
-
+ * ============================================================================================ */
 const AUD_ICONS: Record<string, typeof Person> = {
   cart: ShoppingCart,
   container: LocalShipping,

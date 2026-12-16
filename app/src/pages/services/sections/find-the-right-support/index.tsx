@@ -66,8 +66,8 @@ const cardSx = (isActive: boolean): SxProps<Theme> => ({
   transition: 'all 0.3s ease',
   opacity: isActive ? 1 : 0.4,
   textAlign: 'left',
-  textDecoration: 'none', // Remove underline from Link
-  cursor: 'pointer', // Explicit pointer cursor
+  textDecoration: 'none',
+  cursor: 'pointer',
   '&:hover': {
     transform: 'translateY(-6px)',
     boxShadow: 'var(--shadow)',

@@ -1,19 +1,29 @@
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
-import { Section, SectionHeader, SectionWrap } from '@/components/sections';
-import Fallback from '@/reusables/fallback';
-import { useFallback } from '@/reusables/fallback/use-fallback';
+
+/* ======================================================================================
+ * Interfaces/Types: Data Values
+ * ====================================================================================== */
 import {
   integrationPartners,
   integrationSteps,
 } from '@/utilities/data/home/integration-partners/integration-partners';
 
-/* =====================================================================
+/* ======================================================================================
+ * Base Component: Component & Context
+ * ====================================================================================== */
+import { Section, SectionHeader, SectionWrap } from '@/components/sections';
+
+/* ======================================================================================
+ * Reusables: Component & Context
+ * ====================================================================================== */
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
+
+/* ======================================================================================
  * Static styles
- * ===================================================================== */
+ * ====================================================================================== */
 
 /* ── Shared card base ─────────────────────────────────────────────── */
-
-/** Common card shell — border, radius, hover lift. Extended by both card types. */
 const CARD_BASE_SX: SxProps<Theme> = {
   bgcolor: 'var(--white)',
   border: '1px solid var(--line)',
@@ -27,7 +37,6 @@ const CARD_BASE_SX: SxProps<Theme> = {
 };
 
 /* ── Platform cards (top grid) ────────────────────────────────────── */
-
 const PARTNERS_GRID_SX: SxProps<Theme> = {
   display: 'grid',
   gridTemplateColumns: {
@@ -149,9 +158,9 @@ const StepCard = ({ step }: { step: (typeof integrationSteps)[number] }) => {
   );
 };
 
-/* =====================================================================
+/* ======================================================================================
  * IntegrationPartnersSection
- * ===================================================================== */
+ * ====================================================================================== */
 
 export const IntegrationPartnersSection = () => {
   const fallback = useFallback({

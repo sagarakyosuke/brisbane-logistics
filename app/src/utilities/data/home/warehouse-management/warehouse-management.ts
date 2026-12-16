@@ -37,3 +37,5 @@ export const WMS_PARTNER_DATA: WmsPartnerData = {
     note: 'Integration requirements are confirmed per business.',
   },
 };
+
+// export const WMS_PARTNER_DATA: WmsPartnerData | [] = [];

@@ -1,15 +1,31 @@
-// src/pages/home/integration-partners/sections/warehouse-management/index.tsx
 
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
 import { ArrowForward, ViewInAr } from '@mui/icons-material';
+
+/* ===================================================================================================
+ * Interfaces/Types: Data Values
+ * =================================================================================================== */
+import {
+  WMS_PARTNER_DATA,
+  type WmsPartnerData,
+} from '@/utilities/data/home/warehouse-management/warehouse-management';
+
+/* ===================================================================================================
+ * Base Component: Component & Context
+ * =================================================================================================== */
 import { AppButton } from '@/components/buttons';
 import { Section, SectionEyebrow, SectionWrap } from '@/components/sections';
-import { Reveal } from '@/reusables/animation';
-import { WMS_PARTNER_DATA } from '@/utilities/data/home/warehouse-management/warehouse-management';
 
-/* =====================================================================
+/* ===================================================================================================
+ * Reusables: Component & Context
+ * =================================================================================================== */
+import Fallback from '@/reusables/fallback';
+import { Reveal } from '@/reusables/animation';
+import { useFallback } from '@/reusables/fallback/use-fallback';
+
+/* ===================================================================================================
  * Static styles
- * ===================================================================== */
+ * =================================================================================================== */
 
 const GRID_SX: SxProps<Theme> = {
   display: 'grid',
@@ -100,40 +116,40 @@ const CARD_NOTE_SX: SxProps<Theme> = {
  * Sub-components
  * ===================================================================== */
 
-const TextColumn = () => (
+const TextColumn = ({ data }: { data: WmsPartnerData }) => (
   <Box sx={TEXT_COLUMN_SX}>
-    <SectionEyebrow>{WMS_PARTNER_DATA.eyebrow}</SectionEyebrow>
+    <SectionEyebrow>{data.eyebrow}</SectionEyebrow>
 
     <Typography component="h2" sx={TITLE_SX}>
-      {WMS_PARTNER_DATA.titleLine1}
+      {data.titleLine1}
       <br />
       <Box component="span" sx={TITLE_ACCENT_SX}>
-        {WMS_PARTNER_DATA.titleLine2}
+        {data.titleLine2}
       </Box>
     </Typography>
 
-    <Typography sx={DESCRIPTION_SX}>{WMS_PARTNER_DATA.description}</Typography>
+    <Typography sx={DESCRIPTION_SX}>{data.description}</Typography>
 
     <AppButton color="primary" size="large" endIcon={<ArrowForward />}>
-      {WMS_PARTNER_DATA.cta}
+      {data.cta}
     </AppButton>
   </Box>
 );
 
-const PartnerCard = () => (
+const PartnerCard = ({ data }: { data: WmsPartnerData }) => (
   <Box sx={CARD_SX}>
     <Box sx={CARD_HEADER_SX}>
       <Box sx={CARD_ICON_BOX_SX}>
         <ViewInAr sx={CARD_ICON_SX} />
       </Box>
-      <Typography sx={CARD_TITLE_SX}>{WMS_PARTNER_DATA.partner.name}</Typography>
+      <Typography sx={CARD_TITLE_SX}>{data.partner.name}</Typography>
     </Box>
 
-    <Typography sx={CARD_DESCRIPTION_SX}>{WMS_PARTNER_DATA.partner.description}</Typography>
+    <Typography sx={CARD_DESCRIPTION_SX}>{data.partner.description}</Typography>
 
     <Box sx={CARD_DIVIDER_SX} />
 
-    <Typography sx={CARD_NOTE_SX}>{WMS_PARTNER_DATA.partner.note}</Typography>
+    <Typography sx={CARD_NOTE_SX}>{data.partner.note}</Typography>
   </Box>
 );
 
@@ -141,18 +157,38 @@ const PartnerCard = () => (
  * WarehouseManagementSection
  * ===================================================================== */
 
-export const WarehouseManagementSection = () => (
-  <Section delay={100}>
-    <SectionWrap>
-      <Box sx={GRID_SX}>
-        <Reveal delay={100}>
-          <TextColumn />
-        </Reveal>
+export const WarehouseManagementSection = () => {
+  const isEmpty = Array.isArray(WMS_PARTNER_DATA);
 
-        <Reveal delay={200}>
-          <PartnerCard />
-        </Reveal>
-      </Box>
-    </SectionWrap>
-  </Section>
-);
+  const fallback = useFallback({
+    isEmpty,
+    empty: {
+      eyebrow: 'Warehouse management',
+      title: 'Warehouse management information is coming soon.',
+      description:
+        'We are preparing information about our warehouse management system and stock visibility capabilities. Please check back soon.',
+    },
+  });
+
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
+
+  const data = WMS_PARTNER_DATA as WmsPartnerData;
+
+  return (
+    <Section delay={100}>
+      <SectionWrap>
+        <Box sx={GRID_SX}>
+          <Reveal delay={100}>
+            <TextColumn data={data} />
+          </Reveal>
+
+          <Reveal delay={200}>
+            <PartnerCard data={data} />
+          </Reveal>
+        </Box>
+      </SectionWrap>
+    </Section>
+  );
+};

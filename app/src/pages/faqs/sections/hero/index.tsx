@@ -7,15 +7,31 @@ import {
   type Theme,
 } from '@mui/material';
 import { Search } from '@mui/icons-material';
-import { SectionEyebrow, SectionWrap } from '@/components/sections';
-import { useAnimation } from '@/reusables/animation/use-animation';
-import { Breadcrumbs } from '@/reusables/breadcrumbs';
-import { palette } from '@/utilities/themes';
+
+/* ======================================================================================
+ * Interfaces/Types: Data Values
+ * ====================================================================================== */
 import { faqsHeroData } from '@/utilities/data/faqs/hero';
 
-/* =====================================================================
+/* ======================================================================================
+ * Base Component: Component & Context
+ * ====================================================================================== */
+import { SectionEyebrow, SectionWrap } from '@/components/sections';
+
+/* ======================================================================================
+ * Reusables: Component & Context
+ * ====================================================================================== */
+import { useAnimation } from '@/reusables/animation/use-animation';
+import { Breadcrumbs } from '@/reusables/breadcrumbs';
+
+/* ======================================================================================
+ * Themes: Theme Pallete Context
+ * ====================================================================================== */
+import { palette } from '@/utilities/themes';
+
+/* ======================================================================================
  * Static styles
- * ===================================================================== */
+ * ====================================================================================== */
 
 const SECTION_SX: SxProps<Theme> = {
   position: 'relative',

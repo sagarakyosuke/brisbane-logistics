@@ -1,15 +1,53 @@
-import { useMemo, createElement, type ElementType } from 'react';
-import { Box, Typography, type SxProps, type Theme } from '@mui/material';
-import { ArrowForward, Description, Inventory, ShoppingCart } from '@mui/icons-material';
+
+import { createElement, type ElementType } from 'react';
+import { Box, Typography, Skeleton, type SxProps, type Theme } from '@mui/material';
+import {
+  ArrowForward,
+  Description,
+  Inventory,
+  ShoppingCart,
+  Refresh,
+  MessageOutlined,
+} from '@mui/icons-material';
 import { Link } from 'react-router';
-import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
-import { palette, shadows } from '@/utilities/themes';
-import { useGetUsefulGuideQuery } from '@/pages/faqs/sections/api-hook';
+
+/* ======================================================================================
+ * API Hooks: API & Context
+ * ====================================================================================== */
+import { useGetUsefulGuideQuery } from '@/utilities/hooks/api';
+
+/* ======================================================================================
+ * Interfaces/Types: Data Values
+ * ====================================================================================== */
 import type { UsefulGuideItem } from '@/utilities/data/faqs/useful-guide';
 
-/* =====================================================================
+/* ======================================================================================
+ * Base Component: Component & Context
+ * ====================================================================================== */
+import { Section, SectionWrap, SectionEyebrow } from '@/components/sections';
+
+/* ======================================================================================
+ * Reusables: Component & Context
+ * ====================================================================================== */
+import Fallback from '@/reusables/fallback';
+import { useFallback } from '@/reusables/fallback/use-fallback';
+
+/* ======================================================================================
+ * Themes: Theme Pallete Context
+ * ====================================================================================== */
+import { palette, shadows } from '@/utilities/themes';
+
+/* ======================================================================================
+ * Static styles
+ * ====================================================================================== */
+
+const HEADER_WRAP_SX: SxProps<Theme> = {
+  mb: 6,
+};
+
+/* ======================================================================================
  * Icon Mapping
- * ===================================================================== */
+ * ====================================================================================== */
 
 const ICONS: Record<string, ElementType> = {
   description: Description,
@@ -20,14 +58,6 @@ const ICONS: Record<string, ElementType> = {
 const DynamicIcon = ({ iconKey, sx }: { iconKey: string; sx?: SxProps<Theme> }) => {
   const Icon = ICONS[iconKey] || Description;
   return createElement(Icon, { sx });
-};
-
-/* =====================================================================
- * Static styles
- * ===================================================================== */
-
-const HEADER_WRAP_SX: SxProps<Theme> = {
-  mb: 6,
 };
 
 const TITLE_SX: SxProps<Theme> = {
@@ -113,35 +143,120 @@ const ARROW_SX: SxProps<Theme> = {
 };
 
 /* =====================================================================
+ * Loading State
+ * ===================================================================== */
+
+const LoadingState = () => (
+  <Section skipAlternate={false}>
+    <SectionWrap>
+      <Box sx={HEADER_WRAP_SX}>
+        <Skeleton width={180} height={22} />
+        <Skeleton width="55%" height={48} sx={{ mt: 1.5 }} />
+      </Box>
+
+      <Box sx={GRID_SX}>
+        {[1, 2, 3].map((item) => (
+          <Box
+            key={item}
+            sx={{
+              ...CARD_SX,
+              pointerEvents: 'none',
+              '&:hover': {
+                transform: 'none',
+                boxShadow: 'none',
+                borderColor: palette.line,
+              },
+            }}
+          >
+            <Skeleton variant="rounded" width={56} height={56} sx={{ mb: 3 }} />
+            <Skeleton width="75%" height={28} />
+            <Skeleton width="100%" height={20} sx={{ mt: 1 }} />
+            <Skeleton width="90%" height={20} />
+            <Skeleton width={100} height={22} sx={{ mt: 3 }} />
+          </Box>
+        ))}
+      </Box>
+    </SectionWrap>
+  </Section>
+);
+
+/* =====================================================================
  * Component
  * ===================================================================== */
 
 export const UsefulGuideSection = () => {
-  const { data } = useGetUsefulGuideQuery();
+  const { data, isLoading, isError, refetch } = useGetUsefulGuideQuery();
 
-  const usefulGuideData = useMemo(() => {
-    if (!data) return null;
-    return data as unknown as {
-      eyebrow: string;
-      title: string;
-      guides: (UsefulGuideItem & { iconKey: string })[];
-    };
-  }, [data]);
+  const usefulGuideData = data as
+    | {
+        eyebrow: string;
+        title: string;
+        guides: (UsefulGuideItem & { iconKey: string })[];
+      }
+    | undefined;
 
-  if (!usefulGuideData || usefulGuideData.guides.length === 0) return null;
+  const guides = usefulGuideData?.guides ?? [];
+
+  /* =====================================================================
+   * Centralized Fallback
+   * ===================================================================== */
+
+  const fallback = useFallback({
+    isError,
+    isEmpty: !isLoading && !isError && guides.length === 0,
+
+    onRetry: () => void refetch(),
+
+    error: {
+      icon: <Refresh />,
+      eyebrow: 'Useful guides',
+      title: "We couldn't load the useful guides.",
+      description:
+        'Something interrupted the request. Please try again in a moment.',
+    },
+
+    empty: {
+      icon: <MessageOutlined />,
+      eyebrow: 'Useful guides',
+      title: 'Helpful resources are on the way.',
+      description:
+        'We are preparing practical guides and helpful resources to support your warehousing and logistics decisions. Please check back soon.',
+    },
+  });
+
+  /* =====================================================================
+   * Loading State
+   * ===================================================================== */
+
+  if (isLoading) {
+    return <LoadingState />;
+  }
+
+  /* =====================================================================
+   * Error / Empty State
+   * ===================================================================== */
+
+  if (fallback) {
+    return <Fallback {...fallback} />;
+  }
+
+  /* =====================================================================
+   * Successful Content
+   * ===================================================================== */
 
   return (
     <Section skipAlternate={false}>
       <SectionWrap>
         <Box sx={HEADER_WRAP_SX}>
-          <SectionEyebrow>{usefulGuideData.eyebrow}</SectionEyebrow>
+          <SectionEyebrow>{usefulGuideData?.eyebrow}</SectionEyebrow>
+
           <Typography component="h2" sx={TITLE_SX}>
-            {usefulGuideData.title}
+            {usefulGuideData?.title}
           </Typography>
         </Box>
 
         <Box sx={GRID_SX}>
-          {usefulGuideData.guides.map((guide) => (
+          {guides.map((guide) => (
             <Box key={guide.id} component={Link} to={guide.path} sx={CARD_SX}>
               <Box className="icon-box" sx={ICON_BOX_SX}>
                 <DynamicIcon iconKey={guide.iconKey} sx={{ fontSize: 24 }} />
