@@ -49,4 +49,4 @@ export const {
  * Types
  * ===================================================================== */
 
-export type { ClientFeedback, ClientFeedbacksResponse, MoreClientFeedbacksResponse, MoreFeedback, WhyClientValue };
+export type { ClientFeedback, ClientFeedbacksResponse, MoreClientFeedbacksResponse, MoreFeedback, WhyClientValue, ApiWhyClientsStayResponse };

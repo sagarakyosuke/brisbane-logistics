@@ -22,6 +22,8 @@ export {
   type ClientFeedbacksResponse,
   type MoreClientFeedbacksResponse,
   type MoreFeedback,
+  type WhyClientValue,
+  type ApiWhyClientsStayResponse,
 } from '@/pages/case-studies/client-testimonials/sections/api-hook';
 
 export {
