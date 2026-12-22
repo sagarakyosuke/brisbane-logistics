@@ -13,7 +13,7 @@ class WarehouseGalleryResource extends JsonResource
             'id' => $this->id,
             'key' => $this->key,
             'label' => $this->label,
-            'image' => $this->image ? asset('storage/' . $this->image) : null,
+            'image' => $this->image ? asset('storage/'.$this->image) : null,
             'gridArea' => $this->grid_area,
         ];
     }

@@ -3,18 +3,15 @@
 namespace App\Http\Controllers\Faqs;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\JsonResponse;
-
+use App\Http\Resources\Faqs\UsefulGuideResource;
 /* ── Models ───────────────────────────────────────────────────────── */
 use App\Models\Faqs\Faq;
 use App\Models\Faqs\UsefulGuide;
-
 /* ── Resources ────────────────────────────────────────────────────── */
-use App\Http\Resources\Faqs\UsefulGuideResource;
+use Illuminate\Http\JsonResponse;
 
 class FaqsController extends Controller
 {
-    
     public function whatDoYouNeed(): JsonResponse
     {
         $faqs = Faq::all();
@@ -44,7 +41,6 @@ class FaqsController extends Controller
             'topics' => $topics,
         ]);
     }
-
 
     public function usefulGuide(): JsonResponse
     {

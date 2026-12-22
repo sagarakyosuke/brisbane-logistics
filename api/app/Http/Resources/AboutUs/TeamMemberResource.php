@@ -15,7 +15,7 @@ class TeamMemberResource extends JsonResource
             'role' => $this->role,
             'initials' => $this->initials,
             'color' => $this->color,
-            'image' => $this->image ? asset('storage/' . $this->image) : null,
+            'image' => $this->image ? asset('storage/'.$this->image) : null,
         ];
     }
 }

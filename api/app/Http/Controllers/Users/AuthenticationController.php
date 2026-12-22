@@ -33,9 +33,9 @@ class AuthenticationController extends Controller
         // Generate a rate-limit key using username and IP address.
         $username = mb_strtolower(trim($validated['username']));
 
-        $rateLimitKey = 'login:' . hash(
+        $rateLimitKey = 'login:'.hash(
             'sha256',
-            $username . '|' . $request->ip()
+            $username.'|'.$request->ip()
         );
 
         // Check whether the login attempts have exceeded the limit.
@@ -66,7 +66,7 @@ class AuthenticationController extends Controller
         ];
 
         // Authenticate credentials.
-        if (!$guard->attempt(
+        if (! $guard->attempt(
             $credentials,
             (bool) ($validated['remember'] ?? false)
         )) {
@@ -122,12 +122,12 @@ class AuthenticationController extends Controller
         $duration = [];
 
         if ($minutes > 0) {
-            $duration[] = $minutes . ' ' .
+            $duration[] = $minutes.' '.
                 ($minutes === 1 ? 'minute' : 'minutes');
         }
 
         if ($remainingSeconds > 0) {
-            $duration[] = $remainingSeconds . ' ' .
+            $duration[] = $remainingSeconds.' '.
                 ($remainingSeconds === 1 ? 'second' : 'seconds');
         }
 
@@ -144,7 +144,7 @@ class AuthenticationController extends Controller
         $user = $request->user();
 
         // Handle unauthenticated requests.
-        if (!$user) {
+        if (! $user) {
             throw new ErrorHandlerException(
                 'Unauthenticated.',
                 Response::HTTP_UNAUTHORIZED

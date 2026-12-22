@@ -17,7 +17,7 @@ class PreviousCaseStudyResource extends JsonResource
             'description' => $this->description,
             'status' => $this->status,
             'iconKey' => $this->icon_key,
-            'image' => $this->image ? asset('storage/' . $this->image) : null,
+            'image' => $this->image ? asset('storage/'.$this->image) : null,
             'path' => $this->path,
         ];
     }

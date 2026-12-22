@@ -22,7 +22,7 @@ class CookiesService
         $isValidToken = is_string($visitorToken)
             && preg_match('/\A[A-Za-z0-9]{64}\z/', $visitorToken) === 1;
 
-        $shouldSetCookie = !$isValidToken;
+        $shouldSetCookie = ! $isValidToken;
 
         if ($shouldSetCookie) {
             $visitorToken = Str::random(64);

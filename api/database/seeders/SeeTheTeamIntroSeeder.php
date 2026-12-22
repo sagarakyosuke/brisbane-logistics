@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\AboutUs\SeeTheTeamIntro;
+use Illuminate\Database\Seeder;
 
 class SeeTheTeamIntroSeeder extends Seeder
 {

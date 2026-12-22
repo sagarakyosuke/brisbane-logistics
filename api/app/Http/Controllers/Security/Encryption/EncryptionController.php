@@ -12,8 +12,7 @@ class EncryptionController extends Controller
 {
     public function __construct(
         protected ApiEncryptionService $encryptionService
-    ) {
-    }
+    ) {}
 
     /*
     * Encrypt
@@ -37,7 +36,6 @@ class EncryptionController extends Controller
             return response()->json([
                 'encrypted_data' => $encrypted,
             ]);
-
         } catch (Throwable $exception) {
             return response()->json([
                 'error' => 'Unable to encrypt payload.',
@@ -55,7 +53,7 @@ class EncryptionController extends Controller
     {
         $payload = $request->input('payload');
 
-        if (!is_string($payload) || $payload === '') {
+        if (! is_string($payload) || $payload === '') {
             return response()->json([
                 'error' => 'Please provide an encrypted payload to decrypt.',
             ], 422);
@@ -73,7 +71,6 @@ class EncryptionController extends Controller
             return response()->json([
                 'decrypted_data' => $decrypted,
             ]);
-
         } catch (Throwable $exception) {
             return response()->json([
                 'error' => 'Unable to decrypt payload.',

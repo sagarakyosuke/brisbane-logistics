@@ -11,7 +11,7 @@ return [
     'paths' => ['api/*', 'invoke/csrf', 'sanctum/csrf-cookie'],
 
     'allowed_methods' => ['*'],
-    
+
     'allowed_origins' => [
         'http://localhost:5173',
         'http://localhost:4173',
@@ -27,7 +27,7 @@ return [
     'exposed_headers' => [],
 
     'max_age' => 0,
-    
+
     'supports_credentials' => true,
 
 ];

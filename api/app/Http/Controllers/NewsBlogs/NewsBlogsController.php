@@ -3,21 +3,19 @@
 namespace App\Http\Controllers\NewsBlogs;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\JsonResponse;
-
-/* ── Models ───────────────────────────────────────────────────────── */
-use App\Models\NewsBlogs\Article;
-use App\Models\NewsBlogs\BrowseTopic;
-use App\Models\NewsBlogs\CompanyUpdates;
-use App\Models\NewsBlogs\GuideTips;
-use App\Models\NewsBlogs\PracticalGuides;
-
-/* ── Resources ────────────────────────────────────────────────────── */
 use App\Http\Resources\NewsBlogs\ArticleResource;
+/* ── Models ───────────────────────────────────────────────────────── */
 use App\Http\Resources\NewsBlogs\BrowseTopicResource;
 use App\Http\Resources\NewsBlogs\CompanyUpdatesResource;
 use App\Http\Resources\NewsBlogs\GuideTipsResource;
 use App\Http\Resources\NewsBlogs\PracticalGuidesResource;
+use App\Models\NewsBlogs\Article;
+/* ── Resources ────────────────────────────────────────────────────── */
+use App\Models\NewsBlogs\BrowseTopic;
+use App\Models\NewsBlogs\CompanyUpdates;
+use App\Models\NewsBlogs\GuideTips;
+use App\Models\NewsBlogs\PracticalGuides;
+use Illuminate\Http\JsonResponse;
 
 class NewsBlogsController extends Controller
 {
@@ -47,7 +45,7 @@ class NewsBlogsController extends Controller
     public function browseByTopic(): JsonResponse
     {
         return response()->json([
-            'title'  => 'Browse by topic',
+            'title' => 'Browse by topic',
             'topics' => BrowseTopicResource::collection(BrowseTopic::all()),
         ]);
     }

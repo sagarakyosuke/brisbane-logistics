@@ -56,7 +56,7 @@ class ErrorHandlerException extends RuntimeException
      */
     public function render(Request $request): ?JsonResponse
     {
-        if (!$request->is('api/*')) {
+        if (! $request->is('api/*')) {
             return null;
         }
 
@@ -64,7 +64,7 @@ class ErrorHandlerException extends RuntimeException
             'message' => $this->getMessage(),
         ];
 
-        if (!empty($this->errors)) {
+        if (! empty($this->errors)) {
             $response['errors'] = $this->errors;
         }
 

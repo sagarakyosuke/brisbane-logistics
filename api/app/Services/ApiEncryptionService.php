@@ -40,7 +40,7 @@ class ApiEncryptionService
             throw new RuntimeException('Unsupported API encryption cipher.');
         }
 
-        if (!is_string($encodedKey) || $encodedKey === '') {
+        if (! is_string($encodedKey) || $encodedKey === '') {
             throw new RuntimeException('API encryption key is not configured.');
         }
 
@@ -102,7 +102,6 @@ class ApiEncryptionService
             return base64_encode(
                 json_encode($payload, JSON_THROW_ON_ERROR)
             );
-
         } catch (JsonException $exception) {
             throw new RuntimeException(
                 'Unable to encode API encryption payload.',
@@ -150,16 +149,16 @@ class ApiEncryptionService
 
         // Validate the encrypted envelope.
         if (
-            !is_array($envelope) ||
+            ! is_array($envelope) ||
             ($envelope['version'] ?? null) !== 1 ||
-            !isset(
+            ! isset(
                 $envelope['nonce'],
                 $envelope['tag'],
                 $envelope['ciphertext']
             ) ||
-            !is_string($envelope['nonce']) ||
-            !is_string($envelope['tag']) ||
-            !is_string($envelope['ciphertext'])
+            ! is_string($envelope['nonce']) ||
+            ! is_string($envelope['tag']) ||
+            ! is_string($envelope['ciphertext'])
         ) {
             throw new InvalidArgumentException('Invalid encrypted payload structure.');
         }

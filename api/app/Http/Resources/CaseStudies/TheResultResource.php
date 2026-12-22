@@ -43,15 +43,15 @@ class TheResultResource extends JsonResource
 
             'images' => [
                 'main' => $this->main_image
-                    ? asset('storage/' . $this->main_image)
+                    ? asset('storage/'.$this->main_image)
                     : null,
 
                 'topRight' => $this->top_right_image
-                    ? asset('storage/' . $this->top_right_image)
+                    ? asset('storage/'.$this->top_right_image)
                     : null,
 
                 'bottomRight' => $this->bottom_right_image
-                    ? asset('storage/' . $this->bottom_right_image)
+                    ? asset('storage/'.$this->bottom_right_image)
                     : null,
             ],
         ];

@@ -97,7 +97,7 @@ class CookieController extends Controller
         JsonResponse $response,
         array $visitor
     ): JsonResponse {
-        if (!$visitor['shouldSetCookie']) {
+        if (! $visitor['shouldSetCookie']) {
             return $response;
         }
 

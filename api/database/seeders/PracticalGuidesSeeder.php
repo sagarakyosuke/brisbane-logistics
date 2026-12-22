@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\NewsBlogs\PracticalGuides;
+use Illuminate\Database\Seeder;
 
 class PracticalGuidesSeeder extends Seeder
 {

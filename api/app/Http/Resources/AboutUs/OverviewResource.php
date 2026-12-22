@@ -16,7 +16,7 @@ class OverviewResource extends JsonResource
             'description' => $this->description,
             'ctaLabel' => $this->cta_label,
             'ctaPath' => $this->cta_path,
-            'image' => $this->image ? asset('storage/' . $this->image) : null,
+            'image' => $this->image ? asset('storage/'.$this->image) : null,
             'imageAlt' => $this->image_alt,
         ];
     }

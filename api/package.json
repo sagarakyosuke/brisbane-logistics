@@ -4,11 +4,13 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "format:php-header": "node -e \"const fs=require('fs');const fg=require('fast-glob');for(const f of fg.sync(['**/*.php','!vendor/**','!node_modules/**'])){const s=fs.readFileSync(f,'utf8');const n=s.replace(/^\\uFEFF?[\\t \\r\\n]*(?=<\\?php)/,'');if(n!==s){fs.writeFileSync(f,n);console.log('Fixed:',f);}}\""
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
         "concurrently": "^10.0.3",
+        "fast-glob": "^3.3.3",
         "laravel-vite-plugin": "^3.1",
         "tailwindcss": "^4.0.0",
         "vite": "^8.0.0"

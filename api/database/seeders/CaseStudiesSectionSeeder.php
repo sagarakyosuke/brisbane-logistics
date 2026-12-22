@@ -29,7 +29,7 @@ class CaseStudiesSectionSeeder extends Seeder
         );
 
         $featured->points()->delete();
-        
+
         $featured->points()->createMany([
             ['label' => 'Challenge', 'desc' => 'Fragile tile cases needed at a hotel project on short notice.', 'icon_key' => 'description'],
             ['label' => 'Approach', 'desc' => 'Dedicated vehicle, secured freight and careful manual unloading.', 'icon_key' => 'light_mode'],

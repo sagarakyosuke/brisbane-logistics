@@ -67,8 +67,7 @@ class AddCaseStudySeeder extends Seeder
                 [
                     'challenge_title' => 'The challenge',
 
-                    'challenge_description' =>
-                        'The client needed additional warehouse capacity and a more organized way to manage inventory.',
+                    'challenge_description' => 'The client needed additional warehouse capacity and a more organized way to manage inventory.',
 
                     'response_title' => 'Our response',
 
@@ -93,8 +92,7 @@ class AddCaseStudySeeder extends Seeder
 
                     'result_title' => 'Improved warehousing',
 
-                    'result_subtitle' =>
-                        'A more organized and flexible storage operation.',
+                    'result_subtitle' => 'A more organized and flexible storage operation.',
 
                     'result_points' => [
                         'Improved stock organization.',

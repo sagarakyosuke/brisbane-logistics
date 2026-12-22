@@ -5,7 +5,4 @@ namespace App\Services;
 /**
  * Class TestService.
  */
-class TestService
-{
-
-}
+class TestService {}

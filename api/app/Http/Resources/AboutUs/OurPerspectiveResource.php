@@ -17,7 +17,7 @@ class OurPerspectiveResource extends JsonResource
             'authorName' => $this->author_name,
             'authorRole' => $this->author_role,
             'initials' => $this->initials,
-            'image' => $this->image ? asset('storage/' . $this->image) : null,
+            'image' => $this->image ? asset('storage/'.$this->image) : null,
         ];
     }
 }

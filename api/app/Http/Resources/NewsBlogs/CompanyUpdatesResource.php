@@ -16,7 +16,7 @@ class CompanyUpdatesResource extends JsonResource
             'desc' => $this->desc,
             'linkLabel' => $this->link_label,
             'linkPath' => $this->link_path,
-            'image' => $this->image ? asset('storage/' . $this->image) : null,
+            'image' => $this->image ? asset('storage/'.$this->image) : null,
             'iconKey' => $this->icon_key,
         ];
     }

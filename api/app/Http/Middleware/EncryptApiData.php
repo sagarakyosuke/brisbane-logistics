@@ -2,13 +2,12 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\ApiEncryptionService;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Throwable;
-
 /* ── Services ─────────────────────────────────────────────────────── */
-use App\Services\ApiEncryptionService;
+use Throwable;
 
 class EncryptApiData
 {
@@ -25,7 +24,7 @@ class EncryptApiData
     public function handle(Request $request, Closure $next): Response
     {
         // 1. Check whether API encryption is enabled.
-        if (!config('api-encryption.enabled')) {
+        if (! config('api-encryption.enabled')) {
             return $next($request);
         }
 
@@ -39,7 +38,7 @@ class EncryptApiData
             $payload = $request->input('payload');
 
             // Reject invalid payload types.
-            if (!is_string($payload) || $payload === '') {
+            if (! is_string($payload) || $payload === '') {
                 return $this->errorResponse(
                     'Invalid encrypted payload.',
                     400
@@ -104,7 +103,6 @@ class EncryptApiData
             $request->replace($this->normalizePayload($decrypted));
 
             return null;
-
         } catch (Throwable $exception) {
             return $this->errorResponse(
                 'Unable to decrypt request payload.',
@@ -121,7 +119,7 @@ class EncryptApiData
      */
     private function encryptResponse(Response $response): Response
     {
-        if (!$this->isSuccessfulJsonResponse($response)) {
+        if (! $this->isSuccessfulJsonResponse($response)) {
             return $response;
         }
 
@@ -151,7 +149,6 @@ class EncryptApiData
             // Return the original response, preserving Set-Cookie
             // and all other existing headers.
             return $response;
-
         } catch (Throwable $exception) {
             return $this->errorResponse(
                 'Unable to encrypt response payload.',

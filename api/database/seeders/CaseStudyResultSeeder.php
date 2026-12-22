@@ -19,8 +19,7 @@ class CaseStudyResultSeeder extends Seeder
             [
                 'challenge_title' => 'The challenge',
 
-                'challenge_description' =>
-                    'The client needed fragile tile cases on site early the next morning after other providers were unable to complete the delivery. Each case weighed about 32 kilograms and needed careful handling and manual unloading.',
+                'challenge_description' => 'The client needed fragile tile cases on site early the next morning after other providers were unable to complete the delivery. Each case weighed about 32 kilograms and needed careful handling and manual unloading.',
 
                 'response_title' => 'Our response',
 
@@ -45,8 +44,7 @@ class CaseStudyResultSeeder extends Seeder
 
                 'result_title' => 'Around 2 hours early',
 
-                'result_subtitle' =>
-                    'Delivery completed at about 7:20 am.',
+                'result_subtitle' => 'Delivery completed at about 7:20 am.',
 
                 'result_points' => [
                     'All cases arrived safely and intact.',

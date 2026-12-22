@@ -3,21 +3,19 @@
 namespace App\Http\Controllers\CaseStudies;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\JsonResponse;
-
-/* ── Resources ────────────────────────────────────────────────────── */
 use App\Http\Resources\CaseStudies\CaseStudyResource;
-use App\Http\Resources\CaseStudies\PreviousCaseStudyResource;
-use App\Http\Resources\CaseStudies\TheResultResource;
+/* ── Resources ────────────────────────────────────────────────────── */
 use App\Http\Resources\CaseStudies\ClientFeedbackResource;
 use App\Http\Resources\CaseStudies\MoreClientFeedbackResource;
+use App\Http\Resources\CaseStudies\PreviousCaseStudyResource;
+use App\Http\Resources\CaseStudies\TheResultResource;
 use App\Http\Resources\CaseStudies\WhyClientsStayResource;
-
-/* ── Models ───────────────────────────────────────────────────────── */
 use App\Models\CaseStudies\CaseStudy;
+/* ── Models ───────────────────────────────────────────────────────── */
 use App\Models\CaseStudies\ClientFeedback;
 use App\Models\CaseStudies\MoreClientFeedback;
 use App\Models\CaseStudies\WhyClientValue;
+use Illuminate\Http\JsonResponse;
 
 class CaseStudiesController extends Controller
 {
@@ -41,7 +39,7 @@ class CaseStudiesController extends Controller
             'previous' => PreviousCaseStudyResource::collection($previous),
         ]);
     }
-    
+
     public function theResult(): JsonResponse
     {
         $results = CaseStudy::with('result')
@@ -72,7 +70,7 @@ class CaseStudiesController extends Controller
     public function whyClientsStayWithUs(): JsonResponse
     {
         $values = WhyClientValue::all();
-        
+
         return response()->json(WhyClientsStayResource::collection($values));
     }
 }

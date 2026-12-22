@@ -16,32 +16,32 @@ class DatabaseSeeder extends Seeder
          * Toggle true/false to choose which seeders run.
          * ===================================================================== */
 
-        $seedUser                    = true;
-        $seedCaseStudies             = true;
-        $seedCaseStudyResults        = true;
-        $seedArticles                = true;
-        $seedCompanyUpdates          = true;
-        $seedGuideTips               = true;
-        $seedBrowseTopics            = true;
-        $seedPracticalGuides         = true;
-        $seedFaqs                    = true;
-        $seedUsefulGuides            = true;
-        $seedOverview                = true;
+        $seedUser = true;
+        $seedCaseStudies = true;
+        $seedCaseStudyResults = true;
+        $seedArticles = true;
+        $seedCompanyUpdates = true;
+        $seedGuideTips = true;
+        $seedBrowseTopics = true;
+        $seedPracticalGuides = true;
+        $seedFaqs = true;
+        $seedUsefulGuides = true;
+        $seedOverview = true;
         $seedWhatWeHandleIntroSeeder = true;
-        $seedWhatWeHandleSeeder      = true;
-        $seedWhyChooseIntroSeeder    = true;
-        $seedWhyChooseSeeder         = true;
-        $seedOurPerspective          = true;
+        $seedWhatWeHandleSeeder = true;
+        $seedWhyChooseIntroSeeder = true;
+        $seedWhyChooseSeeder = true;
+        $seedOurPerspective = true;
         $seedOurBeginningIntroSeeder = true;
-        $seedOurBeginnings           = true;
-        $seedKeyMomentIntroSeeder    = true;
-        $seedKeyMoments              = true;
-        $seedTeamIntroSeeder         = true;
-        $seedTeamMembers             = true;
-        $seedSeeTheTeamIntroSeeder   = true;
-        $seedTeamVideos              = true;
-        $seedWarehouseGalleries      = true;
-        $seedWarehouseDetails        = true;
+        $seedOurBeginnings = true;
+        $seedKeyMomentIntroSeeder = true;
+        $seedKeyMoments = true;
+        $seedTeamIntroSeeder = true;
+        $seedTeamMembers = true;
+        $seedSeeTheTeamIntroSeeder = true;
+        $seedTeamVideos = true;
+        $seedWarehouseGalleries = true;
+        $seedWarehouseDetails = true;
 
         /* =====================================================================
          * Fresh Seeder
