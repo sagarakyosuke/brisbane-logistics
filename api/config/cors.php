@@ -1,4 +1,28 @@
+
 <?php
+
+$allowedOrigins = match (env('APP_ENV')) {
+    'production' => [
+        'https://brisbanelogistics.com.au',
+    ],
+
+    'staging' => [
+        'http://192.168.254.180:4173',
+    ],
+
+    default => [
+        // Local development
+        'http://localhost:5173',
+        'http://localhost:4173',
+        'http://127.0.0.1:5173',
+        'http://127.0.0.1:4173',
+        'http://localhost:3000',
+        'http://127.0.0.1:3000',
+
+        // Ubuntu LAN
+        'http://192.168.254.180:4173',
+    ],
+};
 
 return [
 
@@ -8,18 +32,15 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'paths' => ['api/*', 'invoke/csrf', 'sanctum/csrf-cookie'],
+    'paths' => [
+        'api/*',
+        'invoke/csrf',
+        'sanctum/csrf-cookie',
+    ],
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [
-        'http://localhost:5173',
-        'http://localhost:4173',
-        'http://127.0.0.1:5173',
-        'http://localhost:3000',
-        'http://127.0.0.1:3000',
-        'http://192.168.254.180:5173',
-    ],
+    'allowed_origins' => $allowedOrigins,
 
     'allowed_origins_patterns' => [],
 

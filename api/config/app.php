@@ -26,7 +26,7 @@ return [
     |
     */
 
-    'env' => env('APP_ENV', 'production'),
+    'env' => env('APP_ENV'),
 
     /*
     |--------------------------------------------------------------------------
@@ -52,7 +52,11 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => match (env('APP_ENV')) {
+        'production' => 'https://brisbanelogistics.com.au',
+        'staging' => 'http://192.168.254.180:8000',
+        default => env('APP_URL'),
+    },
 
     /*
     |--------------------------------------------------------------------------
