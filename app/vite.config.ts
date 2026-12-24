@@ -1,20 +1,11 @@
+
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import babel from '@rolldown/plugin-babel';
 import checker from 'vite-plugin-checker';
 import { defineConfig } from 'vite';
 import { fileURLToPath, URL } from 'node:url';
-import { readFileSync } from 'node:fs';
 
 // https://vite.dev/config/
-
-const https = {
-  cert: readFileSync(
-    fileURLToPath(new URL('../192.168.254.180+2.pem', import.meta.url)),
-  ),
-  key: readFileSync(
-    fileURLToPath(new URL('../192.168.254.180+2-key.pem', import.meta.url)),
-  ),
-};
 
 const proxy = {
   '/api': {
@@ -59,13 +50,11 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
-    https,
     proxy,
   },
   preview: {
     host: '0.0.0.0',
     port: 4173,
-    https,
     proxy,
   },
 });
